@@ -1,0 +1,58 @@
+--- # 监控中心配置
+spring.boot.admin.client:
+  # 增加客户端开关
+  enabled: true
+  url: http://192.168.10.152:40001/admin-monitor
+  username: revopoint-monitor
+  password: Revopoint3D@monitor
+
+
+--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+spring.data:
+  redis:
+    # 地址
+    host: 192.168.10.152
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 0
+    # 密码(如没有密码请注释掉)
+    password: ENC(P+lnABAtBUZ3OGfZAPQWQiMqAtpJfnzb8DkPj24dBSWsIAL3CQaB3A==)
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl.enabled: false
+
+
+--- # 数据源配置
+spring:
+  datasource:
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:classpath:sharding-${spring.profiles.active}.yaml
+    hikari:
+      keepalive-time: 60000
+      max-lifetime: 1500000
+      maximum-pool-size: 10
+      minimum-idle: 1
+
+--- # 一些自定义的配置
+revopoint:
+  notify:
+    # 对后台系统开放接口的加密密钥
+    api-secret: A7ViWLjIQkw*x)u*r#^GfF@^wSM(^hu8
+    # 全局配置项更新通知地址
+    config-update-notify: http://127.0.0.1:20000/infra/open/adminsys/refreshConfigCache
+    # 区域更新通知地址
+    area-update-notify: http://localhost:20000/global/open/adminsys/refreshAreaCache,http://localhost:20200/infra/open/adminsys/refreshAreaCache
+
+jasypt:
+  encryptor:
+    password: Revopoint^3d_Bmsys
+
+# Sa-Token配置
+sa-token:
+  # jwt秘钥
+  jwt-secret-key: Ae6FR4xIvwVLVvJIwFrj0d5b3SwVQTN0RpC8KRv
+
+
+r.n: revopoint-cloud

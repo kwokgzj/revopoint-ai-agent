@@ -1,0 +1,7 @@
+com.revopoint.cloud.bmsys.common.core.config.ApplicationConfig
+com.revopoint.cloud.bmsys.common.core.config.AsyncConfig
+com.revopoint.cloud.bmsys.common.core.config.CloudBmsysConfig
+com.revopoint.cloud.bmsys.common.core.config.ThreadPoolConfig
+com.revopoint.cloud.bmsys.common.core.config.ValidatorConfig
+com.revopoint.cloud.bmsys.common.core.config.JacksonConfig
+com.revopoint.cloud.bmsys.common.core.utils.SpringUtils

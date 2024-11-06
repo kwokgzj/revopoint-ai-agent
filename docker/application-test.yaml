@@ -1,0 +1,51 @@
+--- # 监控中心配置
+spring.boot.admin.client:
+  # 增加客户端开关
+  enabled: true
+  url: http://192.168.198.134:40001/admin-monitor
+  username: revopoint-monitor
+  password: ENC(4ScebXbGXoOdmVp4MGpp2WlG+Wwp96fKp1D+h6pfCOl6cg4s6ernEA==)
+
+
+--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+spring.data:
+  redis:
+    # 地址
+    host: 192.168.198.134
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 3
+    # 密码(如没有密码请注释掉)
+    password: ENC(apY0ncjK5dTP3JQJz7FLOTOtPINkkxEUqz+FXMMf1ag3cmp9BQC5/Q==)
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl.enabled: false
+
+
+--- # 数据源配置
+spring:
+  datasource:
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:absolutepath:/cloud/sharding.yaml
+    hikari:
+      keepalive-time: 60000
+      max-lifetime: 1500000
+      maximum-pool-size: 10
+      minimum-idle: 1
+
+--- # 一些自定义的配置
+revopoint:
+  notify:
+    # 对后台系统开放接口的加密密钥
+    api-secret: ENC(JRuMKrTF5muMm+sZa3BzAB3klFIjpdvk6lxLYatFRzg3hqiGKgoLtdYxWNsPy6gz50d1g1bJXLQ=)
+    # 全局配置项更新通知地址
+    config-update-notify: http://192.168.198.134:20000/infra/open/adminsys/refreshConfigCache
+    # 区域更新通知地址
+    area-update-notify: http://192.168.198.134:20000/global/open/adminsys/refreshAreaCache,http://192.168.198.134:20000/infra/open/adminsys/refreshAreaCache
+
+# Sa-Token配置
+sa-token:
+  # jwt秘钥
+  jwt-secret-key: ENC(1FXY2/cJ4tPiFRW4QQJoBYS17Vt0AFPvKaP4zckoMqOHoQimToWaCg0v9uXPUgjx7LWWM9wS3lE=)

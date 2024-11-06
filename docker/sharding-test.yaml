@@ -1,0 +1,77 @@
+mode:
+  type: Standalone
+  repository:
+    type: JDBC
+
+dataSources:
+  # 后台源
+  ds_admin:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    jdbcUrl: jdbc:mysql://192.168.198.134:3306/revopoint_admin?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: RootRevopoint%@_2024
+  # 全局源
+  ds_global:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    jdbcUrl: jdbc:mysql://192.168.198.134:3306/revopoint_global?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: RootRevopoint%@_2024
+  # 中国源
+  ds_CN:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    jdbcUrl: jdbc:mysql://192.168.198.134:3306/revopoint_cloud?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: RootRevopoint%@_2024
+  # 欧盟源
+  ds_EU:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    jdbcUrl: jdbc:mysql://192.168.198.134:3306/revopoint_cloud_eu?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: RootRevopoint%@_2024
+  # 美国源
+  ds_US:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    jdbcUrl: jdbc:mysql://192.168.198.134:3306/revopoint_cloud_us?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: RootRevopoint%@_2024
+
+
+rules:
+  # 单表
+  - !SINGLE
+    tables:
+      - ds_admin.*
+      - ds_global.*
+  # 分片
+  - !SHARDING
+    tables:
+      # 用户信息表
+      user_info:
+        actualDataNodes: ds_CN.user_info,ds_US.user_info,ds_EU.user_info
+        databaseStrategy:
+          standard:
+            shardingColumn: dzone
+            shardingAlgorithmName: t_zone_inline
+
+      # 用户活跃日志表
+      user_activity_log:
+        actualDataNodes: ds_CN.user_activity_log,ds_US.user_activity_log,ds_EU.user_activity_log
+        databaseStrategy:
+          standard:
+            shardingColumn: dzone
+            shardingAlgorithmName: t_zone_inline
+
+    shardingAlgorithms:
+      # 通过zone字段分库的策略
+      t_zone_inline:
+        type: INLINE
+        props:
+          algorithm-expression: ds_${dzone}
+
+props:
+  sql-show: true

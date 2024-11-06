@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.revopoint.cloud.bmsys</groupId>
+        <artifactId>revopoint-cloud-bmsys</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>cloud-bmsys-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        common 通用模块
+    </description>
+    <modules>
+        <module>bmsys-common-bom</module>
+        <module>bmsys-common-core</module>
+        <module>bmsys-common-excel</module>
+        <module>bmsys-common-idempotent</module>
+        <module>bmsys-common-redis</module>
+        <module>bmsys-common-log</module>
+        <module>bmsys-common-satoken</module>
+        <module>bmsys-common-mybatis</module>
+        <module>bmsys-common-web</module>
+        <module>bmsys-common-ratelimiter</module>
+    </modules>
+
+
+</project>

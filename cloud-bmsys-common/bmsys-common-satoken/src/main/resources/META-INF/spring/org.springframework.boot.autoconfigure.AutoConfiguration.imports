@@ -1,0 +1,3 @@
+com.revopoint.cloud.bmsys.common.satoken.config.SaTokenConfig
+com.revopoint.cloud.bmsys.common.security.handler.AllUrlHandler
+com.revopoint.cloud.bmsys.common.security.config.SecurityConfig

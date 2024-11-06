@@ -1,0 +1,24 @@
+#docker-compose 文件所用版本号 这个需要注意 不同版本写法还是有点小区别的
+version: '3'
+services:
+  ##################### 后台管理系统 #####################
+  cloud-bmsys:
+    image: registry.us-west-1.aliyuncs.com/revopoint-cloud/cloud-bmsys:1.0.0.001
+    container_name: cloud-bmsys
+    restart: always
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: test
+      SERVER_PORT: 9889
+      # JASYPT参数加密的密钥
+      JASYPT_PASSWORD: "Revopoint^3d_Bmsys"
+      JVM_XMX: 128m
+      JVM_XMS: 128m
+      JVM_XSS: 256k
+      CLOUD_VERSION: 1.0.0.001
+    volumes:
+      # 配置文件
+      - /docker/cloud/logs/:/logs
+      - /docker/cloud/cloud-bmsys/application-test.yaml:/cloud/application-docker.yaml
+      - /docker/cloud/cloud-bmsys/sharding-test.yaml:/cloud/sharding.yaml
+    network_mode: host

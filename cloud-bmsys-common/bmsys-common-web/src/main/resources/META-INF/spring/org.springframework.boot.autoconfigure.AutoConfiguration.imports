@@ -1,0 +1,5 @@
+com.revopoint.cloud.bmsys.common.web.config.CaptchaConfig
+com.revopoint.cloud.bmsys.common.web.config.FilterConfig
+com.revopoint.cloud.bmsys.common.web.config.I18nConfig
+com.revopoint.cloud.bmsys.common.web.config.ResourcesConfig
+#com.revopoint.cloud.bmsys.common.web.config.UndertowConfig

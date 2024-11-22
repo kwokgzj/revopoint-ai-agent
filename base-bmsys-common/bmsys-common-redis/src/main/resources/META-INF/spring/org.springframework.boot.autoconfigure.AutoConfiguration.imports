@@ -1,0 +1,2 @@
+com.revopoint.base.bmsys.common.redis.config.RedisConfig
+com.revopoint.base.bmsys.common.redis.config.CacheConfig

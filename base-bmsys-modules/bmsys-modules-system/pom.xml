@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.revopoint.base.bmsys</groupId>
+        <artifactId>base-bmsys-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>bmsys-modules-system</artifactId>
+
+    <description>
+        系统模块 RBAC权限 日志等等基础后台功能
+    </description>
+
+
+    <dependencies>
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-mybatis</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-log</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-satoken</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-idempotent</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-excel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.revopoint.base.bmsys</groupId>
+            <artifactId>bmsys-common-ratelimiter</artifactId>
+        </dependency>
+
+
+        <!-- velocity代码生成使用模板 -->
+        <dependency>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity-engine-core</artifactId>
+        </dependency>
+
+    </dependencies>
+
+
+</project>

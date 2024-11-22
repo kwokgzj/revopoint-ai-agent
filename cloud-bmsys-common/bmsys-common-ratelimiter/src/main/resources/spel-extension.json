@@ -1,7 +1,0 @@
-{
-  "com.revopoint.cloud.bmsys.common.ratelimiter.annotation.RateLimiter@key": {
-    "method": {
-      "parameters": true
-    }
-  }
-}

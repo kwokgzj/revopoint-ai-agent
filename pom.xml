@@ -4,15 +4,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.revopoint.cloud.bmsys</groupId>
-    <artifactId>revopoint-cloud-bmsys</artifactId>
+    <groupId>com.revopoint.base.bmsys</groupId>
+    <artifactId>revopoint-base-bmsys</artifactId>
     <version>${revision}</version>
 
     <name>云服务后台管理系统</name>
     <modules>
-        <module>cloud-bmsys-common</module>
-        <module>cloud-bmsys-admin</module>
-        <module>cloud-bmsys-modules</module>
+        <module>base-bmsys-common</module>
+        <module>base-bmsys-admin</module>
+        <module>base-bmsys-modules</module>
     </modules>
     <packaging>pom</packaging>
 
@@ -87,7 +87,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.revopoint.cloud.bmsys</groupId>
+                <groupId>com.revopoint.base.bmsys</groupId>
                 <artifactId>bmsys-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>

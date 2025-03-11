@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
     <packaging>jar</packaging>
     <parent>
-        <groupId>com.revopoint.base.bmsys</groupId>
-        <artifactId>revopoint-base-bmsys</artifactId>
+        <groupId>com.revopoint.ai.agent.bmsys</groupId>
+        <artifactId>revopoint-ai-agent</artifactId>
         <version>${revision}</version>
     </parent>
 
@@ -17,12 +17,12 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.revopoint.base.bmsys</groupId>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
             <artifactId>bmsys-common-core</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>com.revopoint.base.bmsys</groupId>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
             <artifactId>bmsys-modules-system</artifactId>
         </dependency>
 

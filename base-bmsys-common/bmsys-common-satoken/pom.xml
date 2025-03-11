@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.revopoint.base.bmsys</groupId>
+        <groupId>com.revopoint.ai.agent.bmsys</groupId>
         <artifactId>base-bmsys-common</artifactId>
         <version>${revision}</version>
     </parent>
@@ -13,13 +13,13 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.revopoint.base.bmsys</groupId>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
             <artifactId>bmsys-common-core</artifactId>
         </dependency>
 
         <!--  Common Redis-->
         <dependency>
-            <groupId>com.revopoint.base.bmsys</groupId>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
             <artifactId>bmsys-common-redis</artifactId>
         </dependency>
 

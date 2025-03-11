@@ -18,7 +18,7 @@ admin/Bmsys_Revopoint3d
 
 ### 项目名修改
 
-全局查找`revopoint-base-bmsys`并替换为新项目名
+全局查找`revopoint-ai-agent`并替换为新项目名
 
 ### 模块名修改
 
@@ -27,7 +27,7 @@ admin/Bmsys_Revopoint3d
 ### 包名修改
 
 1. 在`base-bmsys-admin`模块中，使用`Refactor -> Rename`修改包名，修改时选择“所有目录”。
-2. 全局查找`com.revopoint.base.bmsys`并替换为新包名。
+2. 全局查找`com.revopoint.ai.agent.bmsys`并替换为新包名。
 
 ## 多数据源与但数据源切换
 

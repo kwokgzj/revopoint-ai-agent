@@ -6,19 +6,16 @@ package ${packageName}.domain;
 #end
 #end
 #if($IsTenant==1)
-import com.revopoint.base.bmsys.common.tenant.core.TenantEntity;
+import com.revopoint.ai.agent.bmsys.common.tenant.core.TenantEntity;
 #else
-import com.revopoint.base.bmsys.common.mybatis.core.domain.BaseEntity;
 #end
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-#foreach ($import in $importList)
+    #foreach ($import in $importList)
 import ${import};
 #end
 
 import java.io.Serial;
-import java.io.Serializable;
 
 /**
  * ${functionName}对象 ${tableName}

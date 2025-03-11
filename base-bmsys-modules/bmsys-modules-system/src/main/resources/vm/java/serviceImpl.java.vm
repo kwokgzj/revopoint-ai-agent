@@ -1,10 +1,9 @@
 package ${packageName}.service.impl;
 
-import com.revopoint.base.bmsys.common.core.utils.MapstructUtils;
-import com.revopoint.base.bmsys.common.core.utils.StringUtils;
-#if($table.crud)
-import com.revopoint.base.bmsys.common.mybatis.core.page.TableDataInfo;
-import com.revopoint.base.bmsys.common.mybatis.core.page.PageQuery;
+import com.revopoint.ai.agent.bmsys.common.core.utils.MapstructUtils;
+    #if($table.crud)
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 #end
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

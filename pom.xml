@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.revopoint.base.bmsys</groupId>
-    <artifactId>revopoint-base-bmsys</artifactId>
+    <groupId>com.revopoint.ai.agent.bmsys</groupId>
+    <artifactId>revopoint-ai-agent</artifactId>
     <version>${revision}</version>
 
-    <name>云服务后台管理系统</name>
+    <name>AI Agent平台</name>
     <modules>
         <module>base-bmsys-common</module>
         <module>base-bmsys-admin</module>
@@ -59,6 +59,7 @@
         <jaxb-impl.version>2.1</jaxb-impl.version>
         <jakarta.xml.bind-api.version>4.0.0</jakarta.xml.bind-api.version>
         <jasypt-spring-boot-starter.version>3.0.5</jasypt-spring-boot-starter.version>
+        <dingtalk.version>2.0.0</dingtalk.version>
     </properties>
 
 
@@ -87,7 +88,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.revopoint.base.bmsys</groupId>
+                <groupId>com.revopoint.ai.agent.bmsys</groupId>
                 <artifactId>bmsys-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
@@ -287,6 +288,13 @@
                 <groupId>com.github.ulisesbocchio</groupId>
                 <artifactId>jasypt-spring-boot-starter</artifactId>
                 <version>${jasypt-spring-boot-starter.version}</version>
+            </dependency>
+
+            <!--钉钉旧版SDK-->
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>alibaba-dingtalk-service-sdk</artifactId>
+                <version>${dingtalk.version}</version>
             </dependency>
 
         </dependencies>

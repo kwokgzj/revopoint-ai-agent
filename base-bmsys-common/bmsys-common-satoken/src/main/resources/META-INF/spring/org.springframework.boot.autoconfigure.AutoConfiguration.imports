@@ -1,3 +1,3 @@
-com.revopoint.base.bmsys.common.satoken.config.SaTokenConfig
-com.revopoint.base.bmsys.common.security.handler.AllUrlHandler
-com.revopoint.base.bmsys.common.security.config.SecurityConfig
+com.revopoint.ai.agent.bmsys.common.satoken.config.SaTokenConfig
+com.revopoint.ai.agent.bmsys.common.security.handler.AllUrlHandler
+com.revopoint.ai.agent.bmsys.common.security.config.SecurityConfig

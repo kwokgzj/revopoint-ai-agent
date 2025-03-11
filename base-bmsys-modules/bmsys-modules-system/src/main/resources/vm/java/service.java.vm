@@ -3,8 +3,8 @@ package ${packageName}.service;
 import ${packageName}.domain.vo.${ClassName}Vo;
 import ${packageName}.domain.bo.${ClassName}Bo;
 #if($table.crud)
-import com.revopoint.base.bmsys.common.mybatis.core.page.TableDataInfo;
-import com.revopoint.base.bmsys.common.mybatis.core.page.PageQuery;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 #end
 
 import java.util.Collection;

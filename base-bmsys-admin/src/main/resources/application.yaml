@@ -36,7 +36,7 @@ spring:
 server:
   port: 19885
   servlet:
-    context-path: /bmsys-api
+    context-path: /ai-agent-bmsys-api
   # undertow 配置
   undertow:
     # HTTP post内容的最大大小。当值为-1时，默认值为大小是无限的
@@ -63,12 +63,12 @@ logging:
 # MyBatisPlus配置
 # https://baomidou.com/config/
 mybatis-plus:
-  # 多包名使用 例如 com.revopoint.base.bmsys.**.mapper,org.xxx.**.mapper
-  mapperPackage: com.revopoint.base.bmsys.**.mapper
+  # 多包名使用 例如 com.revopoint.ai.agent.bmsys.**.mapper,org.xxx.**.mapper
+  mapperPackage: com.revopoint.ai.agent.bmsys.**.mapper
   # 对应的 XML 文件位置
   mapperLocations: classpath*:mapper/**/*Mapper.xml
   # 实体扫描，多个package用逗号或者分号分隔
-  typeAliasesPackage: com.revopoint.base.bmsys.**.domain
+  typeAliasesPackage: com.revopoint.ai.agent.bmsys.**.domain
   global-config:
     dbConfig:
       # 主键类型

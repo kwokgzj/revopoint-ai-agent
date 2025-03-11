@@ -1,5 +1,5 @@
 {
-  "com.revopoint.base.bmsys.common.ratelimiter.annotation.RateLimiter@key": {
+  "com.revopoint.ai.agent.bmsys.common.ratelimiter.annotation.RateLimiter@key": {
     "method": {
       "parameters": true
     }

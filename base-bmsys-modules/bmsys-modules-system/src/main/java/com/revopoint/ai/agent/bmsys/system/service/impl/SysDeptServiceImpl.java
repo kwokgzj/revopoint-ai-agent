@@ -7,6 +7,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkDeptService;
 import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.CacheNames;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
@@ -28,9 +29,11 @@ import com.revopoint.ai.agent.bmsys.system.mapper.SysDeptMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysRoleMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysUserMapper;
 import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,6 +44,7 @@ import java.util.List;
  *
  * @author Lion Li
  */
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class SysDeptServiceImpl implements ISysDeptService, DeptService {
@@ -48,6 +52,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     private final SysDeptMapper baseMapper;
     private final SysRoleMapper roleMapper;
     private final SysUserMapper userMapper;
+    private final DingtalkDeptService dingtalkDeptService;
 
     /**
      * 查询部门管理数据
@@ -103,10 +108,10 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
             return CollUtil.newArrayList();
         }
         return TreeBuildUtils.build(depts, (dept, tree) ->
-            tree.setId(dept.getDeptId())
-                .setParentId(dept.getParentId())
-                .setName(dept.getDeptName())
-                .setWeight(dept.getOrderNum()));
+                tree.setId(dept.getDeptId())
+                        .setParentId(dept.getParentId())
+                        .setName(dept.getDeptName())
+                        .setWeight(dept.getOrderNum()));
     }
 
     /**
@@ -135,7 +140,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
             return null;
         }
         SysDeptVo parentDept = baseMapper.selectVoOne(new LambdaQueryWrapper<SysDept>()
-            .select(SysDept::getDeptName).eq(SysDept::getDeptId, dept.getParentId()));
+                .select(SysDept::getDeptName).eq(SysDept::getDeptId, dept.getParentId()));
         dept.setParentName(ObjectUtil.isNotNull(parentDept) ? parentDept.getDeptName() : null);
         return dept;
     }
@@ -143,9 +148,9 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public List<SysDeptVo> selectDeptByIds(List<Long> deptIds) {
         return baseMapper.selectDeptList(new LambdaQueryWrapper<SysDept>()
-            .select(SysDept::getDeptId, SysDept::getDeptName, SysDept::getLeader)
-            .eq(SysDept::getStatus, UserConstants.DEPT_NORMAL)
-            .in(CollUtil.isNotEmpty(deptIds), SysDept::getDeptId, deptIds));
+                .select(SysDept::getDeptId, SysDept::getDeptName, SysDept::getLeader)
+                .eq(SysDept::getStatus, UserConstants.DEPT_NORMAL)
+                .in(CollUtil.isNotEmpty(deptIds), SysDept::getDeptId, deptIds));
     }
 
     /**
@@ -175,8 +180,8 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public long selectNormalChildrenDeptById(Long deptId) {
         return baseMapper.selectCount(new LambdaQueryWrapper<SysDept>()
-            .eq(SysDept::getStatus, UserConstants.DEPT_NORMAL)
-            .apply(DataBaseHelper.findInSet(deptId, "ancestors")));
+                .eq(SysDept::getStatus, UserConstants.DEPT_NORMAL)
+                .apply(DataBaseHelper.findInSet(deptId, "ancestors")));
     }
 
     /**
@@ -188,7 +193,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public boolean hasChildByDeptId(Long deptId) {
         return baseMapper.exists(new LambdaQueryWrapper<SysDept>()
-            .eq(SysDept::getParentId, deptId));
+                .eq(SysDept::getParentId, deptId));
     }
 
     /**
@@ -200,7 +205,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public boolean checkDeptExistUser(Long deptId) {
         return userMapper.exists(new LambdaQueryWrapper<SysUser>()
-            .eq(SysUser::getDeptId, deptId));
+                .eq(SysUser::getDeptId, deptId));
     }
 
     /**
@@ -212,9 +217,9 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public boolean checkDeptNameUnique(SysDeptBo dept) {
         boolean exist = baseMapper.exists(new LambdaQueryWrapper<SysDept>()
-            .eq(SysDept::getDeptName, dept.getDeptName())
-            .eq(SysDept::getParentId, dept.getParentId())
-            .ne(ObjectUtil.isNotNull(dept.getDeptId()), SysDept::getDeptId, dept.getDeptId()));
+                .eq(SysDept::getDeptName, dept.getDeptName())
+                .eq(SysDept::getParentId, dept.getParentId())
+                .ne(ObjectUtil.isNotNull(dept.getDeptId()), SysDept::getDeptId, dept.getDeptId()));
         return !exist;
     }
 
@@ -227,8 +232,8 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public boolean checkDeptCategoryUnique(SysDeptBo dept) {
         boolean exist = baseMapper.exists(new LambdaQueryWrapper<SysDept>()
-            .eq(SysDept::getDeptCategory, dept.getDeptCategory())
-            .ne(ObjectUtil.isNotNull(dept.getDeptId()), SysDept::getDeptId, dept.getDeptId()));
+                .eq(SysDept::getDeptCategory, dept.getDeptCategory())
+                .ne(ObjectUtil.isNotNull(dept.getDeptId()), SysDept::getDeptId, dept.getDeptId()));
         return !exist;
     }
 
@@ -292,7 +297,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
         }
         int result = baseMapper.updateById(dept);
         if (UserConstants.DEPT_NORMAL.equals(dept.getStatus()) && StringUtils.isNotEmpty(dept.getAncestors())
-            && !StringUtils.equals(UserConstants.DEPT_NORMAL, dept.getAncestors())) {
+                && !StringUtils.equals(UserConstants.DEPT_NORMAL, dept.getAncestors())) {
             // 如果该部门是启用状态，则启用该部门的所有上级部门
             updateParentDeptStatusNormal(dept);
         }
@@ -308,8 +313,8 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
         String ancestors = dept.getAncestors();
         Long[] deptIds = Convert.toLongArray(ancestors);
         baseMapper.update(null, new LambdaUpdateWrapper<SysDept>()
-            .set(SysDept::getStatus, UserConstants.DEPT_NORMAL)
-            .in(SysDept::getDeptId, Arrays.asList(deptIds)));
+                .set(SysDept::getStatus, UserConstants.DEPT_NORMAL)
+                .in(SysDept::getDeptId, Arrays.asList(deptIds)));
     }
 
     /**
@@ -321,7 +326,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
      */
     private void updateDeptChildren(Long deptId, String newAncestors, String oldAncestors) {
         List<SysDept> children = baseMapper.selectList(new LambdaQueryWrapper<SysDept>()
-            .apply(DataBaseHelper.findInSet(deptId, "ancestors")));
+                .apply(DataBaseHelper.findInSet(deptId, "ancestors")));
         List<SysDept> list = new ArrayList<>();
         for (SysDept child : children) {
             SysDept dept = new SysDept();
@@ -348,4 +353,85 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
         return baseMapper.deleteById(deptId);
     }
 
+
+    /**
+     * 从钉钉同步部门及下级部门的数据
+     *
+     * @param deptId 部门ID
+     * @return 同步结果
+     */
+    @Override
+    @CacheEvict(cacheNames = CacheNames.SYS_DEPT, allEntries = true)
+    @Transactional
+    public boolean syncDeptFromDingtalk(Long deptId) {
+        log.info("开始同步部门数据，部门ID: {}", deptId);
+        try {
+            // 1. 从钉钉获取指定部门及其所有子部门
+            List<SysDept> dingtalkDepts = dingtalkDeptService.getAllDepartmentList(deptId);
+            if (CollUtil.isEmpty(dingtalkDepts)) {
+                throw new ServiceException("未从钉钉获取到部门数据");
+            }
+
+            log.info("从钉钉获取到部门数据数量: {}", dingtalkDepts.size());
+
+            // 2. 获取数据库中现有的部门数据和其子部门
+            List<SysDept> existingDepts = baseMapper.selectList(new LambdaQueryWrapper<SysDept>()
+                    .apply(DataBaseHelper.findInSet(deptId, "ancestors"))
+                    .or()
+                    .eq(SysDept::getDeptId, deptId));
+
+            log.info("数据库中现有的部门数据数量: {}", existingDepts.size());
+
+            // 3. 遍历钉钉部门数据进行更新或新增
+            for (SysDept dingtalkDept : dingtalkDepts) {
+                SysDept existingDept = existingDepts.stream()
+                        .filter(dept -> dept.getDeptId().equals(dingtalkDept.getDeptId()))
+                        .findFirst()
+                        .orElse(null);
+
+                dingtalkDept.setStatus(UserConstants.DEPT_NORMAL);
+                dingtalkDept.setDelFlag("0");
+                if (existingDept != null) {
+                    // 更新现有部门
+                    if (ObjectUtil.isNotNull(existingDept.getLeader())) {
+                        dingtalkDept.setLeader(existingDept.getLeader());
+                    }
+                    if (StringUtils.isNotEmpty(existingDept.getDeptCategory())) {
+                        dingtalkDept.setDeptCategory(existingDept.getDeptCategory());
+                    }
+                    baseMapper.updateById(dingtalkDept);
+                    log.info("更新部门: {}, {}", dingtalkDept.getDeptId(), dingtalkDept.getDeptName());
+                } else {
+                    // 新增部门
+                    baseMapper.insert(dingtalkDept);
+                    log.info("新增部门: {}, {}", dingtalkDept.getDeptId(), dingtalkDept.getDeptName());
+                }
+            }
+
+            // 4. 处理在钉钉中已不存在的部门(设置为停用状态)
+            List<Long> dingtalkDeptIds = dingtalkDepts.stream()
+                    .map(SysDept::getDeptId)
+                    .toList();
+
+            List<SysDept> deletedDepts = existingDepts.stream()
+                    .filter(dept -> !dingtalkDeptIds.contains(dept.getDeptId()))
+                    .toList();
+
+            if (CollUtil.isNotEmpty(deletedDepts)) {
+                List<Long> deletedDeptIds = deletedDepts.stream()
+                        .map(SysDept::getDeptId)
+                        .toList();
+
+                baseMapper.update(null, new LambdaUpdateWrapper<SysDept>()
+                        .set(SysDept::getStatus, UserConstants.DEPT_DISABLE)
+                        .in(SysDept::getDeptId, deletedDeptIds));
+                log.info("停用部门数量: {}, IDs = {}", deletedDeptIds.size(), deletedDeptIds);
+            }
+
+            return true;
+        } catch (Exception e) {
+            log.error("同步钉钉部门数据失败", e);
+            throw new ServiceException("同步钉钉部门数据失败: " + e.getMessage());
+        }
+    }
 }

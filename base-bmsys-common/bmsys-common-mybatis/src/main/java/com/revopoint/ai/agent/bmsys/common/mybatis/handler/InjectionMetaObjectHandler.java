@@ -29,18 +29,18 @@ public class InjectionMetaObjectHandler implements MetaObjectHandler {
                     ? baseEntity.getCreateTime() : new Date();
                 baseEntity.setCreateTime(current);
                 baseEntity.setUpdateTime(current);
-                if (ObjectUtil.isNull(baseEntity.getCreateBy())) {
-                    LoginUser loginUser = getLoginUser();
-                    if (ObjectUtil.isNotNull(loginUser)) {
-                        Long userId = loginUser.getUserId();
-                        // 当前已登录 且 创建人为空 则填充
-                        baseEntity.setCreateBy(userId);
-                        // 当前已登录 且 更新人为空 则填充
-                        baseEntity.setUpdateBy(userId);
-                        baseEntity.setCreateDept(ObjectUtil.isNotNull(baseEntity.getCreateDept())
-                            ? baseEntity.getCreateDept() : loginUser.getDeptId());
-                    }
-                }
+//                if (ObjectUtil.isNull(baseEntity.getCreateBy())) {
+//                    LoginUser loginUser = getLoginUser();
+//                    if (ObjectUtil.isNotNull(loginUser)) {
+//                        Long userId = loginUser.getUserId();
+//                        // 当前已登录 且 创建人为空 则填充
+//                        baseEntity.setCreateBy(userId);
+//                        // 当前已登录 且 更新人为空 则填充
+//                        baseEntity.setUpdateBy(userId);
+////                        baseEntity.setCreateDept(ObjectUtil.isNotNull(baseEntity.getCreateDept())
+////                            ? baseEntity.getCreateDept() : loginUser.getDeptId());
+//                    }
+//                }
             }
         } catch (Exception e) {
             throw new ServiceException("自动注入异常 => " + e.getMessage(), HttpStatus.HTTP_UNAUTHORIZED);

@@ -32,9 +32,14 @@ public class LoginUser implements Serializable {
     private Long userId;
 
     /**
-     * 部门ID
+     * 部门ID，第一个部门为主部门
      */
     private Long deptId;
+
+    /**
+     * 部门ID列表
+     */
+    private String deptIds;
 
     /**
      * 部门类别编码

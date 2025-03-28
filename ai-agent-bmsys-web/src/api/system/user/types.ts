@@ -15,6 +15,7 @@ export interface UserInfo {
  */
 export interface UserQuery extends PageQuery {
   userName?: string;
+  nickName?: string;
   phonenumber?: string;
   status?: string;
   deptId?: string | number;
@@ -27,7 +28,7 @@ export interface UserQuery extends PageQuery {
 export interface UserVO extends BaseEntity {
   userId: string | number;
   tenantId: string;
-  deptId: number;
+  deptId: string;
   userName: string;
   nickName: string;
   userType: string;
@@ -54,7 +55,8 @@ export interface UserVO extends BaseEntity {
 export interface UserForm {
   id?: string;
   userId?: string;
-  deptId?: number;
+  deptId?: string;
+  deptIds?: number[];
   userName: string;
   nickName?: string;
   password: string;

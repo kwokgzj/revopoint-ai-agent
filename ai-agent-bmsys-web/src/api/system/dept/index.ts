@@ -60,3 +60,11 @@ export const delDept = (deptId: number | string) => {
     method: 'delete'
   });
 };
+
+// 同步部门
+export const syncDept = (deptId: number | string) => {
+  return request({
+    url: '/system/dept/sync/' + deptId,
+    method: 'post'
+  });
+};

@@ -12,6 +12,8 @@ import com.revopoint.ai.agent.bmsys.common.core.xss.Xss;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 
+import java.util.List;
+
 /**
  * 用户信息业务对象 sys_user
  *
@@ -30,9 +32,9 @@ public class SysUserBo extends BaseEntity {
     private Long userId;
 
     /**
-     * 部门ID
+     * 部门ID 列表
      */
-    private Long deptId;
+    private String deptId;
 
     /**
      * 用户账号

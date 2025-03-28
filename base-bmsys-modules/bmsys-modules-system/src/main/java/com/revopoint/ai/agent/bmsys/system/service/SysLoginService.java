@@ -4,6 +4,7 @@ import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.common.core.utils.DateUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.MessageUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.ServletUtils;
@@ -11,6 +12,7 @@ import com.revopoint.ai.agent.bmsys.common.core.utils.SpringUtils;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysDeptVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysRoleVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
+import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import com.revopoint.ai.agent.bmsys.common.core.constant.Constants;
@@ -101,17 +103,21 @@ public class SysLoginService {
         LoginUser loginUser = new LoginUser();
         loginUser.setTenantId(user.getTenantId());
         loginUser.setUserId(user.getUserId());
-        loginUser.setDeptId(user.getDeptId());
+
         loginUser.setUsername(user.getUserName());
         loginUser.setNickname(user.getNickName());
         loginUser.setUserType(user.getUserType());
         loginUser.setMenuPermission(permissionService.getMenuPermission(user.getUserId()));
         loginUser.setRolePermission(permissionService.getRolePermission(user.getUserId()));
 
+        // TODO 这里暂时使用第一个部门为主部门
         SysDeptVo dept = null;
         if (ObjectUtil.isNotNull(user.getDeptId())) {
-            dept = deptService.selectDeptById(user.getDeptId());
+            Long mainDeptId = UserDeptUtils.getMainDeptId(user.getDeptId());
+            dept = deptService.selectDeptById(mainDeptId);
+            loginUser.setDeptId(mainDeptId);
         }
+
         loginUser.setDeptName(ObjectUtil.isNull(dept) ? "" : dept.getDeptName());
         loginUser.setDeptCategory(ObjectUtil.isNull(dept) ? "" : dept.getDeptCategory());
         List<SysRoleVo> roles = roleService.selectRolesByUserId(user.getUserId());

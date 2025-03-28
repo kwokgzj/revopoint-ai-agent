@@ -130,4 +130,12 @@ public interface ISysDeptService {
      * @return 结果
      */
     int deleteDeptById(Long deptId);
+
+
+    /**
+     * 从钉钉同步部门及下级部门的数据
+     * @param deptId 部门ID
+     * @return
+     */
+    boolean syncDeptFromDingtalk(Long deptId);
 }

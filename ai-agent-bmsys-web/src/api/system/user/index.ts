@@ -73,6 +73,16 @@ export const delUser = (userId: Array<string | number> | string | number) => {
 };
 
 /**
+ * 从钉钉同步用户
+ */
+export const syncUser = () => {
+  return request({
+    url: '/system/user/sync',
+    method: 'post'
+  });
+};
+
+/**
  * 用户密码重置
  * @param userId 用户ID
  * @param password 密码
@@ -216,6 +226,7 @@ export default {
   addUser,
   updateUser,
   delUser,
+  syncUser,
   resetUserPwd,
   changeUserStatus,
   getUserProfile,

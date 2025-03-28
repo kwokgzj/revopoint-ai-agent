@@ -10,6 +10,7 @@ import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
 import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
 import com.revopoint.ai.agent.bmsys.system.service.ISysRoleService;
 import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
+import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
@@ -38,8 +39,11 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+
 import org.springframework.web.bind.annotation.*;
+
 /**
  * 用户信息
  *
@@ -114,6 +118,7 @@ public class SysUserController extends BaseController {
         loginUserInfoVo.setUser(user);
         loginUserInfoVo.setPermissions(loginUser.getMenuPermission());
         loginUserInfoVo.setRoles(loginUser.getRolePermission());
+        loginUserInfoVo.setDeptIds(new HashSet<>(UserDeptUtils.getLongCollectDeptIds(user.getDeptId())));
         return R.ok(loginUserInfoVo);
     }
 
@@ -135,7 +140,7 @@ public class SysUserController extends BaseController {
             SysUserVo sysUser = userService.selectUserById(userId);
             userInfoVo.setUser(sysUser);
             userInfoVo.setRoleIds(roleService.selectRoleListByUserId(userId));
-            Long deptId = sysUser.getDeptId();
+            Long deptId = UserDeptUtils.getMainDeptId(sysUser.getDeptId());
             if (ObjectUtil.isNotNull(deptId)) {
                 SysPostBo postBo = new SysPostBo();
                 postBo.setDeptId(deptId);
@@ -153,7 +158,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
     public R<Void> add(@Validated @RequestBody SysUserBo user) {
-        deptService.checkDeptDataScope(user.getDeptId());
+        deptService.checkDeptDataScope(UserDeptUtils.getMainDeptId(user.getDeptId()));
         if (!userService.checkUserNameUnique(user)) {
             return R.fail("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
         } else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
@@ -175,7 +180,7 @@ public class SysUserController extends BaseController {
     public R<Void> edit(@Validated @RequestBody SysUserBo user) {
         userService.checkUserAllowed(user.getUserId());
         userService.checkUserDataScope(user.getUserId());
-        deptService.checkDeptDataScope(user.getDeptId());
+        deptService.checkDeptDataScope(UserDeptUtils.getMainDeptId(user.getDeptId()));
         if (!userService.checkUserNameUnique(user)) {
             return R.fail("修改用户'" + user.getUserName() + "'失败，登录账号已存在");
         } else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
@@ -287,6 +292,20 @@ public class SysUserController extends BaseController {
     @GetMapping("/list/dept/{deptId}")
     public R<List<SysUserVo>> listByDept(@PathVariable @NotNull Long deptId) {
         return R.ok(userService.selectUserListByDept(deptId));
+    }
+
+
+    /**
+     * 从钉钉同步用户
+     *
+     * @param deptId 可选的部门ID
+     */
+    @SaCheckPermission("system:user:sync")
+    @Log(title = "用户同步", businessType = BusinessType.IMPORT)
+    @PostMapping("/sync")
+    public R<Void> syncUserFromDingtalk(@RequestParam(required = false) Long deptId) {
+        userService.syncUserFromDingtalk(deptId);
+        return R.ok();
     }
 
 }

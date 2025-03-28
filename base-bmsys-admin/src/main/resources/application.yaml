@@ -61,7 +61,6 @@ logging:
       file-name-pattern: ${user.home}/logs/${spring.application.name}/his/sys-all-%d{yyyy-MM-dd}.%i.log.gz
 
 # MyBatisPlus配置
-# https://baomidou.com/config/
 mybatis-plus:
   # 多包名使用 例如 com.revopoint.ai.agent.bmsys.**.mapper,org.xxx.**.mapper
   mapperPackage: com.revopoint.ai.agent.bmsys.**.mapper
@@ -187,3 +186,9 @@ spring.boot.admin.client:
       active: ${spring.profiles.active}
       app-name: ${spring.application.name}
       cloud_version: ${CLOUD_VERSION:0.0.0.000}
+
+
+
+dingtalk:
+  app-key: dingibplvuvff3cmxszt
+  app-secret: kUPiI6rsZJcABRie4DB6hgZ290olFouectRP0lXJuUJZs-wU1K46H-MKJODEPNnV

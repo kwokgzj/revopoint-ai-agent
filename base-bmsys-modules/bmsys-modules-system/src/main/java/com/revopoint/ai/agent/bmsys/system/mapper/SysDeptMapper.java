@@ -43,4 +43,10 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
      */
     List<Long> selectDeptListByRoleId(@Param("roleId") Long roleId, @Param("deptCheckStrictly") boolean deptCheckStrictly);
 
+    /**
+     * 根据部门ID查询所有子部门（包括自己）的ID列表
+     * @param deptId 部门ID
+     * @return
+     */
+    List<Long> getAllChildrenDeptId(@Param("deptId") Long deptId);
 }

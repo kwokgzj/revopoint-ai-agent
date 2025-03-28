@@ -24,8 +24,11 @@
           <div v-show="showSearch" class="mb-[10px]">
             <el-card shadow="hover">
               <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-                <el-form-item label="用户名称" prop="userName">
+                <el-form-item label="登录账号" prop="userName">
                   <el-input v-model="queryParams.userName" placeholder="请输入用户名称" clearable @keyup.enter="handleQuery" />
+                </el-form-item>
+                <el-form-item label="昵称" prop="nickName">
+                  <el-input v-model="queryParams.nickName" placeholder="请输入昵称" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
                 <el-form-item label="手机号码" prop="phonenumber">
                   <el-input v-model="queryParams.phonenumber" placeholder="请输入手机号码" clearable @keyup.enter="handleQuery" />
@@ -72,6 +75,9 @@
                 </el-button>
               </el-col>
               <el-col :span="1.5">
+                <el-button v-has-permi="['system:user:sync']" type="warning" plain icon="Refresh" @click="handleSync()"> 从钉钉同步 </el-button>
+              </el-col>
+              <el-col v-if="false" :span="1.5">
                 <el-dropdown class="mt-[1px]">
                   <el-button plain type="info">
                     更多
@@ -152,7 +158,8 @@
           <el-col :span="12">
             <el-form-item label="归属部门" prop="deptId">
               <el-tree-select
-                v-model="form.deptId"
+                v-model="form.deptIds"
+                multiple
                 :data="deptOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' }"
                 value-key="id"
@@ -293,6 +300,7 @@ import { treeselect } from '@/api/system/dept';
 import { globalHeaders } from '@/utils/request';
 import { to } from 'await-to-js';
 import { optionselect } from '@/api/system/post';
+import { th, tr } from 'element-plus/es/locale/index.mjs';
 
 const router = useRouter();
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -349,7 +357,7 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: UserForm = {
   userId: undefined,
-  deptId: undefined,
+  deptIds: [],
   userName: '',
   nickName: undefined,
   password: '',
@@ -474,6 +482,21 @@ const handleDelete = async (row?: UserVO) => {
     await api.delUser(userIds);
     await getList();
     proxy?.$modal.msgSuccess('删除成功');
+  }
+};
+
+/** 从钉钉同步用户按钮操作 */
+const handleSync = async () => {
+  const [err] = await to(proxy?.$modal.confirm('是否确认开始从钉钉同步用户信息？') as any);
+  if (!err) {
+    loading.value = true;
+    try {
+      await api.syncUser();
+      await getList();
+      proxy?.$modal.msgSuccess('同步完成');
+    } finally {
+      loading.value = false;
+    }
   }
 };
 
@@ -609,12 +632,15 @@ const handleUpdate = async (row?: UserForm) => {
   form.value.postIds = data.postIds;
   form.value.roleIds = data.roleIds;
   form.value.password = '';
+  form.value.deptIds = data.user.deptId ? data.user.deptId.split(',').map(Number) : [];
 };
 
 /** 提交按钮 */
 const submitForm = () => {
   userFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
+      // 这里把部门ID变成字符串
+      form.value.deptId = form.value.deptIds ? form.value.deptIds.join(',') : '';
       form.value.userId ? await api.updateUser(form.value) : await api.addUser(form.value);
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;

@@ -19,9 +19,12 @@
 
 package com.revopoint.ai.agent.bmsys;
 
+import org.mybatis.spring.annotation.MapperScan;
+import org.mybatis.spring.annotation.MapperScans;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 /**
  * 云服务后台管理Web启动入口
@@ -29,7 +32,9 @@ import org.springframework.boot.context.metrics.buffering.BufferingApplicationSt
  * @author Jian Zhang
  * @date 2024/08/01 13:36
  **/
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.revopoint.ai.agent.bmsys")
+@EnableConfigurationProperties
+@MapperScan("com.revopoint.ai.agent.bmsys.**.mapper")
 public class AiAgentBmsysApplication {
 
     public static void main(String[] args) {

@@ -219,4 +219,11 @@ public interface ISysUserService {
      * @return 结果
      */
     List<SysUserVo> selectUserListByDept(Long deptId);
+
+    /**
+     * 通过部门id从钉钉同步用户
+     *
+     * @param deptId 部门ID
+     */
+    void syncUserFromDingtalk(Long deptId);
 }

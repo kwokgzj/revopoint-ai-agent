@@ -4,14 +4,24 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ArrayUtil;
+import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.dingtalk.api.response.OapiV2UserListResponse;
+import com.revopoint.ai.agent.bmsys.system.dingtalk.domain.DingtalkUser;
+import com.revopoint.ai.agent.bmsys.system.dingtalk.mapper.DingtalkUserMapper;
+import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkUserService;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.*;
 import com.revopoint.ai.agent.bmsys.system.mapper.*;
+import com.revopoint.ai.agent.bmsys.system.service.ISysConfigService;
+import com.revopoint.ai.agent.bmsys.system.service.UserSyncService;
+import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import com.revopoint.ai.agent.bmsys.common.core.constant.CacheNames;
@@ -32,19 +42,14 @@ import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUserPost;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUserRole;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysUserBo;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysPostVo;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysRoleVo;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserExportVo;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
 import com.revopoint.ai.agent.bmsys.system.mapper.*;
 import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户 业务层处理
@@ -62,6 +67,11 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
     private final SysPostMapper postMapper;
     private final SysUserRoleMapper userRoleMapper;
     private final SysUserPostMapper userPostMapper;
+    private final DingtalkUserService dingtalkUserService;
+    private final DingtalkUserMapper dingtalkUserMapper;
+
+    private final UserSyncService userSyncService;
+    private final ISysConfigService configService;
 
     @Override
     public TableDataInfo<SysUserVo> selectPageUserList(SysUserBo user, PageQuery pageQuery) {
@@ -69,11 +79,18 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         // 填充部门信息
         List<SysUserVo> records = page.getRecords();
         if (CollUtil.isNotEmpty(records)) {
-            List<Long> deptIds = StreamUtils.toList(records, SysUserVo::getDeptId);
+            // 获取部门列表
+            Set<Long> deptIds = new HashSet<>();
+            records.stream().map(SysUserVo::getDeptId).forEach(idsStr -> {
+                if (StrUtil.isNotBlank(idsStr)) {
+                    deptIds.addAll(UserDeptUtils.getLongCollectDeptIds(idsStr));
+                }
+            });
             List<SysDept> depts = deptMapper.selectBatchIds(deptIds);
             Map<Long, String> deptMap = StreamUtils.toMap(depts, SysDept::getDeptId, SysDept::getDeptName);
             records.forEach(userVo -> {
-                String dept = deptMap.get(userVo.getDeptId());
+                Collection<Long> userDeptIds = UserDeptUtils.getLongCollectDeptIds(userVo.getDeptId());
+                String dept = userDeptIds.stream().map(deptMap::get).collect(Collectors.joining(","));
                 userVo.setDeptName(dept);
             });
         }
@@ -94,21 +111,30 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
     private Wrapper<SysUser> buildQueryWrapper(SysUserBo user) {
         Map<String, Object> params = user.getParams();
         QueryWrapper<SysUser> wrapper = Wrappers.query();
+
+        HashSet<Long> queryDeptIds = new HashSet<>();
+        if (StrUtil.isNotBlank(user.getDeptId())) {
+            // 添加查询传递过来的的部门
+            queryDeptIds.addAll(UserDeptUtils.getLongCollectDeptIds(user.getDeptId()));
+        }
+
+
         wrapper.eq("u.del_flag", UserConstants.USER_NORMAL)
                 .eq(ObjectUtil.isNotNull(user.getUserId()), "u.user_id", user.getUserId())
                 .like(StringUtils.isNotBlank(user.getUserName()), "u.user_name", user.getUserName())
+                .like(StringUtils.isNotBlank(user.getNickName()), "u.nick_name", user.getNickName())
                 .eq(StringUtils.isNotBlank(user.getStatus()), "u.status", user.getStatus())
                 .like(StringUtils.isNotBlank(user.getPhonenumber()), "u.phonenumber", user.getPhonenumber())
                 .between(params.get("beginTime") != null && params.get("endTime") != null,
                         "u.create_time", params.get("beginTime"), params.get("endTime"))
-                .and(ObjectUtil.isNotNull(user.getDeptId()), w -> {
-                    List<SysDept> deptList = deptMapper.selectList(new LambdaQueryWrapper<SysDept>()
-                            .select(SysDept::getDeptId)
-                            .apply(DataBaseHelper.findInSet(user.getDeptId(), "ancestors")));
-                    List<Long> ids = StreamUtils.toList(deptList, SysDept::getDeptId);
-                    ids.add(user.getDeptId());
-                    w.in("u.dept_id", ids);
-                }).orderByAsc("u.user_id");
+                .and(
+                        !queryDeptIds.isEmpty(), queryWrapper -> {
+                            for (Long deptId : queryDeptIds) {
+                                queryWrapper.or().apply("find_in_set({0}, u.dept_id)", deptId);
+                            }
+                        }
+                )
+                .orderByAsc("u.user_id");
         if (StringUtils.isNotBlank(user.getExcludeUserIds())) {
             wrapper.notIn("u.user_id", StringUtils.splitList(user.getExcludeUserIds()));
         }
@@ -191,10 +217,11 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         user.setRoles(roleMapper.selectRolesByUserId(user.getUserId()));
         // 设置部门
         if (ObjectUtil.isNotNull(user.getDeptId())) {
-            SysDept dept = deptMapper.selectById(user.getDeptId());
-            if (dept != null) {
-                user.setDeptName(dept.getDeptName());
-            }
+            Collection<Long> userDeptIds = UserDeptUtils.getLongCollectDeptIds(user.getDeptId());
+            List<SysDeptVo> sysDeptVos = deptMapper.selectDeptList(new LambdaQueryWrapper<SysDept>().in(SysDept::getDeptId, userDeptIds));
+            String deptNames = sysDeptVos.stream().map(SysDeptVo::getDeptName).collect(Collectors.joining(","));
+            user.setDeptName(deptNames);
+            user.setDepts(sysDeptVos);
         }
         return user;
     }
@@ -665,4 +692,20 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         return StreamUtils.toList(userRoles, SysUserRole::getUserId);
     }
 
+    /**
+     * 通过部门id从钉钉同步用户
+     *
+     * @param deptId 部门ID
+     */
+    @Override
+    public void syncUserFromDingtalk(Long deptId) {
+        if (deptId == null) {
+            // 填充根节点
+            String rootIdStr = configService.selectConfigByKey("sys.dept.rootId");
+            log.info("同步用户部门ID为空，填充根部门ID={}", rootIdStr);
+            deptId = NumberUtil.parseLong(rootIdStr);
+        }
+        log.info("开始同步部门ID为{}的用户", deptId);
+        userSyncService.syncUserFromDingtalk(deptId);
+    }
 }

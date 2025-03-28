@@ -76,7 +76,8 @@ public class SysDept  extends BaseEntity  {
     private String delFlag;
 
     /**
-     * 祖级列表
+     * 祖级列表,以逗号分隔
+     * 如1,100,102
      */
     private String ancestors;
 

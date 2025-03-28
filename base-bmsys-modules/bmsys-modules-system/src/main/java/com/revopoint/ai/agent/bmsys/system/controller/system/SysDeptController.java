@@ -12,6 +12,7 @@ import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysDeptBo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysDeptVo;
 import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -21,6 +22,7 @@ import java.util.List;
  *
  * @author Lion Li
  */
+@Slf4j
 @Validated
 @RequiredArgsConstructor
 @RestController
@@ -133,6 +135,20 @@ public class SysDeptController extends BaseController {
     @GetMapping("/optionselect")
     public R<List<SysDeptVo>> optionselect(@RequestParam(required = false) Long[] deptIds) {
         return R.ok(deptService.selectDeptByIds(deptIds == null ? null : List.of(deptIds)));
+    }
+
+
+    /**
+     * 同步部门
+     *
+     * @param deptId 部门ID
+     */
+    @SaCheckPermission("system:dept:sync")
+    @Log(title = "部门同步", businessType = BusinessType.IMPORT)
+    @PostMapping("/sync/{deptId}")
+    public R<Void> syncFromDingtalk(@PathVariable Long deptId) {
+        deptService.syncDeptFromDingtalk(deptId);
+        return R.ok();
     }
 
 }

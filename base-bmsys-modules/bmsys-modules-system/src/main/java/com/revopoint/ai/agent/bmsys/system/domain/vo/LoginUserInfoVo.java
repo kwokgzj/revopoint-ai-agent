@@ -27,4 +27,9 @@ public class LoginUserInfoVo {
      */
     private Set<String> roles;
 
+    /**
+     * 部门列表
+     */
+    private Set<Long> deptIds;
+
 }

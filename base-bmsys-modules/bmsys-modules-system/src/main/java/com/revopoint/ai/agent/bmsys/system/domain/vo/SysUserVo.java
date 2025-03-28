@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 
+import com.revopoint.ai.agent.bmsys.system.domain.SysDept;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
+import com.revopoint.ai.agent.bmsys.system.domain.SysUserDept;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 
@@ -37,9 +39,9 @@ public class SysUserVo implements Serializable {
     private String tenantId;
 
     /**
-     * 部门ID
+     * 部门ID，第一个部门ID作为主部门ID
      */
-    private Long deptId;
+    private String deptId;
 
     /**
      * 用户账号
@@ -132,5 +134,10 @@ public class SysUserVo implements Serializable {
      * 数据权限 当前角色ID
      */
     private Long roleId;
+
+    /**
+     * 用户的部门信息
+     */
+    private List<SysDeptVo> depts;
 
 }

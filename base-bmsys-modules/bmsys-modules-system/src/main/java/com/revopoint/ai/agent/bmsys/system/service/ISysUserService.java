@@ -226,4 +226,10 @@ public interface ISysUserService {
      * @param deptId 部门ID
      */
     void syncUserFromDingtalk(Long deptId);
+
+    /**
+     * 获取用户简要信息列表（userid/username/nickname）
+     * @return
+     */
+    List<SysUserVo> selectBriefUserList();
 }

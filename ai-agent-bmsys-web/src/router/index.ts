@@ -2,6 +2,8 @@ import { createWebHistory, createRouter, RouteRecordRaw } from 'vue-router';
 /* Layout */
 import Layout from '@/layout/index.vue';
 
+import AgentChat from '@/views/agent/agent-chat/index.vue';
+import AgentList from '@/views/agent/agent-list/index.vue';
 /**
  * Note: 路由配置项
  *
@@ -59,9 +61,23 @@ export const constantRoutes: RouteRecordRaw[] = [
     children: [
       {
         path: '/index',
-        component: () => import('@/views/index.vue'),
-        name: 'Index',
-        meta: { title: '首页', icon: 'dashboard', affix: true }
+        component: AgentList,
+        name: 'AgentList',
+        meta: { title: '智能体', icon: 'category', affix: true }
+      }
+    ]
+  },
+  {
+    path: '/agent-chat',
+    component: Layout,
+    hidden: true,
+    redirect: 'noredirect',
+    children: [
+      {
+        path: '/agent-chat/:appcode',
+        component: AgentChat,
+        name: 'AgentChat',
+        meta: { title: '智能体聊天', noCache: false }
       }
     ]
   },

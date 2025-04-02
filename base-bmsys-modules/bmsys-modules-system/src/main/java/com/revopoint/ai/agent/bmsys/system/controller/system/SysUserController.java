@@ -308,4 +308,13 @@ public class SysUserController extends BaseController {
         return R.ok();
     }
 
+    /**
+     * 获取用户ID和姓名列表
+     */
+    @SaCheckPermission("system:user:list")
+    @GetMapping("/list-brief")
+    public R<List<SysUserVo>> listBrief() {
+        return R.ok(userService.selectBriefUserList());
+    }
+
 }

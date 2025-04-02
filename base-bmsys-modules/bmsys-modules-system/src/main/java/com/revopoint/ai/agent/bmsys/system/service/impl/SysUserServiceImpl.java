@@ -708,4 +708,20 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         log.info("开始同步部门ID为{}的用户", deptId);
         userSyncService.syncUserFromDingtalk(deptId);
     }
+
+    /**
+     * 获取用户简要信息列表（userid/username/nickname）
+     *
+     * @return
+     */
+    @Override
+    public List<SysUserVo> selectBriefUserList() {
+        List<SysUserVo> sysUsers = baseMapper.selectVoList(
+                new LambdaQueryWrapper<SysUser>()
+                        .select(SysUser::getUserId, SysUser::getUserName, SysUser::getNickName)
+                        .eq(SysUser::getDelFlag, UserConstants.USER_NORMAL)
+                        .eq(SysUser::getStatus, UserConstants.NORMAL)
+        );
+        return sysUsers;
+    }
 }

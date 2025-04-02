@@ -219,8 +219,20 @@ export const deptTreeSelect = (): AxiosPromise<DeptVO[]> => {
   });
 };
 
+/**
+ * 查询用户简要信息列表
+ * @param query
+ */
+export const listUserBrief = (): AxiosPromise<UserVO[]> => {
+  return request({
+    url: '/system/user/list-brief',
+    method: 'get'
+  });
+};
+
 export default {
   listUser,
+  listUserBrief,
   getUser,
   optionSelect,
   addUser,

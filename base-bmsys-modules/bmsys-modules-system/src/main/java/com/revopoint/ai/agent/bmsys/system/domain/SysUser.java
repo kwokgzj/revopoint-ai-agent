@@ -28,7 +28,7 @@ public class SysUser  extends BaseEntity  {
     private Long userId;
 
     /**
-     * 部门ID 列表，逗号分割
+     * 部门ID 列表，逗号分割,eg:1,1001,1003
      */
     private String deptId;
 

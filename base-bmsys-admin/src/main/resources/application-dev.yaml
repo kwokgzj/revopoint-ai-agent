@@ -67,4 +67,12 @@ sa-token:
   jwt-secret-key: H9E4ny#&FH4!S3wzwm#0Gg#B$rKFt4&i
 
 
+# Dify配置
+dify:
+  admin-api-key: vH&Sv8#1NGMp&Dj8eM4BBggSBeu%GVGC
+  base-api-url: http://127.0.0.1:5001
+  base-web-url: http://127.0.0.1:3000
+  default-work-space-id: 8a215a80-1044-41f3-958d-eb05d1fd0152
+  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
+
 r.n: revopoint-cloud

@@ -20,6 +20,11 @@ public enum UserType {
     SYS_USER("sys_user"),
 
     /**
+     * 钉钉用户端
+     */
+    DINGTALK_USER("dingtalk_user"),
+
+    /**
      * app端
      */
     APP_USER("app_user");

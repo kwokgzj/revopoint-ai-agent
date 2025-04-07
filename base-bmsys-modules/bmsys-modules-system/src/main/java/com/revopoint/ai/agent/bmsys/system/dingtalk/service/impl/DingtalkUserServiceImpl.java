@@ -19,8 +19,16 @@
 
 package com.revopoint.ai.agent.bmsys.system.dingtalk.service.impl;
 
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import com.aliyun.dingtalkcontact_1_0.models.GetUserHeaders;
+import com.aliyun.dingtalkcontact_1_0.models.GetUserResponse;
+import com.aliyun.dingtalkcontact_1_0.models.GetUserResponseBody;
+import com.aliyun.dingtalkoauth2_1_0.models.GetUserTokenRequest;
+import com.aliyun.dingtalkoauth2_1_0.models.GetUserTokenResponse;
+import com.aliyun.dingtalkoauth2_1_0.models.GetUserTokenResponseBody;
+import com.aliyun.tea.TeaException;
+import com.aliyun.teaopenapi.models.Config;
+import com.aliyun.teautil.models.RuntimeOptions;
 import com.dingtalk.api.DefaultDingTalkClient;
 import com.dingtalk.api.DingTalkClient;
 import com.dingtalk.api.request.OapiV2UserListRequest;
@@ -28,11 +36,9 @@ import com.dingtalk.api.response.OapiV2UserListResponse;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkService;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkUserService;
-import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysDeptMapper;
 import com.taobao.api.ApiException;
 import jakarta.annotation.Resource;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -66,6 +72,7 @@ public class DingtalkUserServiceImpl implements DingtalkUserService {
     public List<OapiV2UserListResponse.ListUserResponse> getUserInDept(Long deptId) {
         return fetchDingtalkUserByDept(deptId);
     }
+
     /**
      * 获取某个部门与其所有子部门的用户（递归查询）
      * 该方法递归获取指定部门及其所有子部门的用户，并通过unionId进行去重
@@ -120,6 +127,73 @@ public class DingtalkUserServiceImpl implements DingtalkUserService {
         return result;
     }
 
+    /**
+     * 通过免登码获取用户信息
+     *
+     * @param authCode
+     * @return
+     */
+    @Override
+    public GetUserResponseBody getUserByAuthCode(String authCode) {
+        Config config = new Config();
+        config.protocol = "https";
+        config.regionId = "central";
+
+        GetUserTokenResponse userTokenRsp = null;
+        try {
+            com.aliyun.dingtalkoauth2_1_0.Client client = new com.aliyun.dingtalkoauth2_1_0.Client(config);
+            GetUserTokenRequest getUserTokenRequest = new GetUserTokenRequest()
+                    .setClientId(dingtalkService.getDingtalkProperties().getAppKey())
+                    .setClientSecret(dingtalkService.getDingtalkProperties().getAppSecret())
+                    .setCode(authCode)
+                    .setGrantType("authorization_code");
+            log.info("开始获取钉钉用户User Token, authCode: {}", authCode);
+            userTokenRsp = client.getUserToken(getUserTokenRequest);
+        } catch (TeaException err) {
+            if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+                log.error("获取钉钉用户User Token发生异常, 错误码: {}, 错误信息: {}", err.code, err.message);
+                throw new ServiceException("获取钉钉用户User Token发生异常");
+            }
+        } catch (Exception e) {
+            log.error("获取钉钉用户User Token发生异常", e);
+            throw new ServiceException("获取钉钉用户User Token发生异常");
+        }
+        if (userTokenRsp == null || userTokenRsp.getStatusCode() != 200) {
+            log.error("获取钉钉用户User Token失败, 错误信息: {}", userTokenRsp == null ? "" : userTokenRsp.getBody());
+            throw new ServiceException("获取钉钉用户User Token失败");
+        }
+        GetUserTokenResponseBody userToken = userTokenRsp.getBody();
+        log.info("获取钉钉用户User Token成功, {}", userToken);
+
+        // 下面开始获取用户信息
+        GetUserHeaders getUserHeaders = new GetUserHeaders();
+        getUserHeaders.xAcsDingtalkAccessToken = userToken.getAccessToken();
+        GetUserResponse userInfoRsp = null;
+        try {
+            com.aliyun.dingtalkcontact_1_0.Client userInfoClient = new com.aliyun.dingtalkcontact_1_0.Client(config);
+            userInfoRsp = userInfoClient.getUserWithOptions("me", getUserHeaders, new RuntimeOptions());
+        } catch (TeaException err) {
+            if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+                log.error("获取钉钉用户信息发生异常, 错误码: {}, 错误信息: {}", err.code, err.message);
+                throw new ServiceException("获取钉钉用户信息发生异常");
+            }
+        } catch (Exception _err) {
+            TeaException err = new TeaException(_err.getMessage(), _err);
+            if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+                log.error("获取钉钉用户信息发生异常, 错误码: {}, 错误信息: {}", err.code, err.message);
+                throw new ServiceException("获取钉钉用户信息发生异常");
+            }
+        }
+
+        GetUserResponseBody userInfoRspBody = userInfoRsp.getBody();
+        if (userInfoRsp == null || userInfoRsp.getStatusCode() != 200) {
+            log.error("获取钉钉用户信息失败, 错误信息: {}", userInfoRsp == null ? "" : userInfoRspBody);
+            throw new ServiceException("获取钉钉用户User Token失败");
+        }
+        log.info("获取钉钉用户信息成功, {}", userInfoRspBody);
+
+        return userInfoRspBody;
+    }
 
     /**
      * 从钉钉服务器获取某个部门下的用户

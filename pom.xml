@@ -60,6 +60,7 @@
         <jakarta.xml.bind-api.version>4.0.0</jakarta.xml.bind-api.version>
         <jasypt-spring-boot-starter.version>3.0.5</jasypt-spring-boot-starter.version>
         <dingtalk.version>2.0.0</dingtalk.version>
+        <dingtalk.new.version>2.2.10</dingtalk.new.version>
     </properties>
 
 
@@ -295,6 +296,12 @@
                 <groupId>com.aliyun</groupId>
                 <artifactId>alibaba-dingtalk-service-sdk</artifactId>
                 <version>${dingtalk.version}</version>
+            </dependency>
+            <!--钉钉新版SDK-->
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>dingtalk</artifactId>
+                <version>${dingtalk.new.version}</version>
             </dependency>
 
 

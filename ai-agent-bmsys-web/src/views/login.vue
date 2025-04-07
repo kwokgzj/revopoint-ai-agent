@@ -1,11 +1,10 @@
 <template>
   <div class="login">
     <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-      <h3 class="title">云服务管理系统</h3>
+      <h3 class="title">Revopoint 智能体</h3>
       <el-form-item v-if="tenantEnabled" prop="tenantId">
         <el-select v-model="loginForm.tenantId" filterable placeholder="请选择/输入公司名称" style="width: 100%">
-          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName"
-            :value="item.tenantId"></el-option>
+          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"></el-option>
           <template #prefix><svg-icon icon-class="company" class="el-input__icon input-icon" /></template>
         </el-select>
       </el-form-item>
@@ -15,14 +14,12 @@
         </el-input>
       </el-form-item>
       <el-form-item prop="password">
-        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" placeholder="密码"
-          @keyup.enter="handleLogin">
+        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" placeholder="密码" @keyup.enter="handleLogin">
           <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
       <el-form-item v-if="captchaEnabled" prop="code">
-        <el-input v-model="loginForm.code" size="large" auto-complete="off" placeholder="验证码" style="width: 63%"
-          @keyup.enter="handleLogin">
+        <el-input v-model="loginForm.code" size="large" auto-complete="off" placeholder="验证码" style="width: 63%" @keyup.enter="handleLogin">
           <template #prefix><svg-icon icon-class="validCode" class="el-input__icon input-icon" /></template>
         </el-input>
         <div class="login-code">
@@ -33,23 +30,37 @@
 
       <el-form-item style="width: 100%">
         <el-button :loading="loading" size="large" type="primary" style="width: 100%" @click.prevent="handleLogin">
-          <span v-if="!loading">登 录</span>
+          <span v-if="!loading">密 码 登 录</span>
           <span v-else>登 录 中...</span>
         </el-button>
         <div v-if="register" style="float: right">
           <router-link class="link-type" :to="'/register'">立即注册</router-link>
         </div>
       </el-form-item>
+      <el-popover />
+      <el-divider content-position="center">其他方式</el-divider>
+      <el-form-item style="width: 100%">
+        <el-button
+          :loading="dingtalkLoading"
+          size="large"
+          type="primary"
+          style="width: 100%; background-color: #1296db"
+          @click.prevent="handleDingtalkLogin"
+        >
+          <span v-if="!dingtalkLoading">钉 钉 登 录</span>
+          <span v-else>登 录 中...</span>
+        </el-button>
+      </el-form-item>
     </el-form>
     <!--  底部  -->
     <div class="el-login-footer">
-      <span>CLOUD v{{ cloudVersion }}</span>
+      <span>Revopoint Agent v{{ cloudVersion }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getCodeImg } from '@/api/login';
+import { getCodeImg, getDingtalkLoginUrl } from '@/api/login';
 import { authBinding } from '@/api/system/social/auth';
 import { useUserStore } from '@/store/modules/user';
 import { LoginData } from '@/api/types';
@@ -78,6 +89,7 @@ const loginRules: ElFormRules = {
 
 const codeUrl = ref('');
 const loading = ref(false);
+const dingtalkLoading = ref(false);
 // 验证码开关
 const captchaEnabled = ref(true);
 // 租户开关
@@ -97,7 +109,6 @@ watch(
   },
   { immediate: true }
 );
-
 
 const handleLogin = () => {
   loginRef.value?.validate(async (valid: boolean, fields: any) => {
@@ -157,9 +168,52 @@ const getLoginData = () => {
   } as LoginData;
 };
 
+// 钉钉登录，获取地址
+const handleDingtalkLogin = async () => {
+  dingtalkLoading.value = true;
+  try {
+    const redirectUrl = redirect.value || '/';
+    const loginUrl = await getDingtalkLoginUrl(redirectUrl);
+    console.log('loginUrl', loginUrl.data);
+    // 跳转到钉钉登录页面
+    window.location.href = loginUrl.data;
+  } catch (err) {
+    console.error('钉钉登录失败', err);
+  } finally {
+    dingtalkLoading.value = false;
+  }
+};
 
-
-onMounted(() => {
+onMounted(async () => {
+  console.log('router', router.currentRoute.value);
+  const query = router.currentRoute.value.query;
+  // 检查是否有钉钉登录的回调参数（state=DINGTALK_LOGIN，code=xxx）
+  if (query.state === 'DINGTALK_LOGIN' && query.code) {
+    // 调用钉钉登录接口
+    console.log('钉钉登录回调参数', {
+      code: query.code,
+      state: query.state,
+      redirect: query.redirect
+    });
+    dingtalkLoading.value = true;
+    // 调用action的登录方法
+    const [err] = await to(
+      userStore.login({
+        code: Array.isArray(query.code) ? query.code[0] : query.code,
+        uuid: Array.isArray(query.state) ? query.state[0] : query.state,
+        grantType: 'dingtalk',
+        clientId: null,
+        tenantId: '000000'
+      })
+    );
+    if (!err) {
+      const redirectUrl = redirect.value || '/';
+      await router.push(redirectUrl);
+      dingtalkLoading.value = false;
+    } else {
+      dingtalkLoading.value = false;
+    }
+  }
   getCode();
   getLoginData();
 });

@@ -19,8 +19,8 @@
 
 package com.revopoint.ai.agent.bmsys.system.dingtalk.service;
 
+import com.aliyun.dingtalkcontact_1_0.models.GetUserResponseBody;
 import com.dingtalk.api.response.OapiV2UserListResponse;
-import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 
 import java.util.List;
 
@@ -48,5 +48,15 @@ public interface DingtalkUserService {
      * @return
      */
     List<OapiV2UserListResponse.ListUserResponse> getAllUserInDept(Long deptId);
+
+
+    /**
+     * 通过免登码获取用户信息
+     *
+     * @param authCode
+     * @return
+     */
+    GetUserResponseBody getUserByAuthCode(String authCode);
+
 
 }

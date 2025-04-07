@@ -1,6 +1,6 @@
 spring:
   application:
-    name: cloud-bmsys-base
+    name: revopoint-ai-agent
   profiles:
     active: @profiles.active@
   config:
@@ -181,14 +181,13 @@ jasypt:
 spring.boot.admin.client:
   # 增加客户端开关
   instance:
-    service-host-type: IP
+    name: ${spring.application.name}
+    service-host-type: ip
+    service-url: http://192.168.10.153:${server.port}
+    service-path: ${management.endpoints.web.base-path}
+    service-base-url: ${spring.boot.admin.client.instance.service-url}${server.servlet.context-path}
+    management-base-url: ${spring.boot.admin.client.instance.service-base-url}
     metadata:
       active: ${spring.profiles.active}
       app-name: ${spring.application.name}
       cloud_version: ${CLOUD_VERSION:0.0.0.000}
-
-
-
-dingtalk:
-  app-key: dingibplvuvff3cmxszt
-  app-secret: kUPiI6rsZJcABRie4DB6hgZ290olFouectRP0lXJuUJZs-wU1K46H-MKJODEPNnV

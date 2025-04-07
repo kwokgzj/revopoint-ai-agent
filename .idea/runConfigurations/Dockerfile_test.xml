@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Dockerfile-test" type="docker-deploy" factoryName="dockerfile" server-name="Dockerfile-153">
+    <deployment type="dockerfile">
+      <settings>
+        <option name="imageTag" value="ai_agent_bmsys:1.0.0" />
+        <option name="buildOnly" value="true" />
+        <option name="containerName" value="ai_agent_bmsys" />
+        <option name="sourceFilePath" value="Dockerfile" />
+      </settings>
+    </deployment>
+    <method v="2">
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-DskipTests=true package" />
+    </method>
+  </configuration>
+</component>

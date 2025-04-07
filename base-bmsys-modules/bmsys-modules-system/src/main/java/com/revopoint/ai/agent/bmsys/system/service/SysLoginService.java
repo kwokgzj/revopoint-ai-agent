@@ -4,11 +4,11 @@ import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.common.core.utils.DateUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.MessageUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.ServletUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.SpringUtils;
+import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkService;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysDeptVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysRoleVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
@@ -21,15 +21,12 @@ import com.revopoint.ai.agent.bmsys.common.core.domain.dto.RoleDTO;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
 import com.revopoint.ai.agent.bmsys.common.core.enums.LoginType;
 import com.revopoint.ai.agent.bmsys.common.core.exception.user.UserException;
-import com.revopoint.ai.agent.bmsys.common.core.utils.*;
 import com.revopoint.ai.agent.bmsys.common.log.event.LogininforEvent;
 import com.revopoint.ai.agent.bmsys.common.mybatis.helper.DataPermissionHelper;
 import com.revopoint.ai.agent.bmsys.common.redis.utils.RedisUtils;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.*;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysUserMapper;
-import com.revopoint.ai.agent.bmsys.system.service.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -58,6 +55,7 @@ public class SysLoginService {
     private final ISysDeptService deptService;
     private final SysUserMapper userMapper;
 
+    private final DingtalkService dingtalkService;
 
     /**
      * 退出登录
@@ -172,5 +170,16 @@ public class SysLoginService {
 
         // 登录成功 清空错误次数
         RedisUtils.deleteObject(errorKey);
+    }
+
+    /**
+     * 获取钉钉登录的url
+     *
+     * @param redirectUrl 登录成功后的跳转页面信息
+     * @return
+     */
+    public String getDingtalkLoginUrl(String redirectUrl) {
+        String loginPage = dingtalkService.getDingtalkProperties().getLoginPage() + "?redirect=" + redirectUrl;
+        return dingtalkService.getDingtalkLoginUrl(loginPage);
     }
 }

@@ -1,0 +1,94 @@
+--- # 监控中心配置
+spring.boot.admin.client:
+  # 增加客户端开关
+  enabled: true
+  url: http://192.168.10.153:40001/admin-monitor
+  username: revopoint-monitor
+  password: Revopoint3D@monitor
+  instance:
+    name: ${spring.application.name}
+    service-host-type: ip
+    service-url: http://192.168.10.153:${server.port}
+    service-path: ${management.endpoints.web.base-path}
+    service-base-url: ${spring.boot.admin.client.instance.service-url}${server.servlet.context-path}
+    management-base-url: ${spring.boot.admin.client.instance.service-base-url}
+    metadata:
+      active: ${spring.profiles.active}
+      app-name: ${spring.application.name}
+      cloud_version: ${CLOUD_VERSION:0.0.0.000}
+
+--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+spring.data:
+  redis:
+    # 地址
+    host: 192.168.10.153
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 4
+    # 密码(如没有密码请注释掉)
+    password: ENC(P+lnABAtBUZ3OGfZAPQWQiMqAtpJfnzb8DkPj24dBSWsIAL3CQaB3A==)
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl.enabled: false
+
+
+--- # 数据源配置
+# 若使用sharding-jdbc请将下面取消注释并把sharding-jdbc配置文件放在resources目录下
+#spring.datasource:
+#    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+#    url: jdbc:shardingsphere:classpath:sharding-${spring.profiles.active}.yaml
+#    hikari:
+#      keepalive-time: 60000
+#      max-lifetime: 1500000
+#      maximum-pool-size: 10
+#      minimum-idle: 1
+
+# 数据源配置（单数据源）Hikari
+spring.datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.10.153:3306/revopoint_ai_agent_test?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
+    username: test_ai_agent_bmsys
+    password: Revopoint_Test1234
+    hikari:
+      keepalive-time: 60000
+      max-lifetime: 1500000
+      maximum-pool-size: 10
+      minimum-idle: 1
+
+--- # 一些自定义的配置
+revopoint:
+  notify:
+    # 对后台系统开放接口的加密密钥
+    api-secret: 1234567
+    # 全局配置项更新通知地址
+    config-update-notify: ""
+    # 区域更新通知地址
+    area-update-notify: ""
+
+jasypt:
+  encryptor:
+    password: Revopoint^3d_Bmsys
+
+# Sa-Token配置
+sa-token:
+  # jwt秘钥
+  jwt-secret-key: a1E4ny#&FH4!S3wzwm#0Gg#B$rKFt4&K
+
+
+# Dify配置
+dify:
+  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
+  base-api-url: http://192.168.10.153:9880
+  base-web-url: http://192.168.10.153:9880
+  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
+  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
+
+
+dingtalk:
+  app-key: dingibplvuvff3cmxszt
+  app-secret: kUPiI6rsZJcABRie4DB6hgZ290olFouectRP0lXJuUJZs-wU1K46H-MKJODEPNnV
+  login-page: http://192.168.10.153/ai-agent/login
+
+r.n: revopoint-cloud

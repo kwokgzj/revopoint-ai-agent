@@ -61,8 +61,7 @@ const navbarRef = ref<InstanceType<typeof Navbar>>();
 const settingRef = ref<InstanceType<typeof Settings>>();
 
 onMounted(() => {
-  nextTick(() => {
-  });
+  nextTick(() => {});
 });
 
 onMounted(() => {

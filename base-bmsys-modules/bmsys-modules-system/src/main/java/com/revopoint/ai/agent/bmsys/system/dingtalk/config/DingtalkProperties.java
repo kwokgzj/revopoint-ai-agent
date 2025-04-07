@@ -44,4 +44,9 @@ public class DingtalkProperties {
      */
     private String appSecret;
 
+    /**
+     * 钉钉登录时，接收code回调的地址
+     */
+    private String loginPage;
+
 }

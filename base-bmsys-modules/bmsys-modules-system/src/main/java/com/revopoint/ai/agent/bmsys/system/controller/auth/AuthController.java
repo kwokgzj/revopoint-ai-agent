@@ -6,6 +6,7 @@ import cn.hutool.json.JSONUtil;
 import com.revopoint.ai.agent.bmsys.common.core.utils.MessageUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.ValidatorUtils;
+import com.revopoint.ai.agent.bmsys.system.domain.bo.DingtalkLoginBo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
@@ -60,6 +61,16 @@ public class AuthController {
         return R.ok(loginVo);
     }
 
+    /**
+     * 获取钉钉登录授权地址
+     *
+     * @param redirectUrl 登录成功后的跳转页面信息
+     * @return
+     */
+    @GetMapping("/dingtalkLoginUrl")
+    public R<String> getDingtalkLoginUrl(String redirectUrl) {
+        return R.ok("SUCCESS", loginService.getDingtalkLoginUrl(redirectUrl));
+    }
 
     /**
      * 退出登录

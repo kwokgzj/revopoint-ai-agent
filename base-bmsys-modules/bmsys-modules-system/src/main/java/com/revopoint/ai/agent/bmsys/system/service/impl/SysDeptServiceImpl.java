@@ -148,7 +148,7 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
     @Override
     public List<SysDeptVo> selectDeptByIds(List<Long> deptIds) {
         return baseMapper.selectDeptList(new LambdaQueryWrapper<SysDept>()
-                .select(SysDept::getDeptId, SysDept::getDeptName, SysDept::getLeader)
+                .select(SysDept::getDeptId, SysDept::getDeptName, SysDept::getLeader, SysDept::getAncestors)
                 .eq(SysDept::getStatus, UserConstants.DEPT_NORMAL)
                 .in(CollUtil.isNotEmpty(deptIds), SysDept::getDeptId, deptIds));
     }

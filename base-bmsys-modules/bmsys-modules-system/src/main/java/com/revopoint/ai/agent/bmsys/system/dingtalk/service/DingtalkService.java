@@ -19,6 +19,8 @@
 
 package com.revopoint.ai.agent.bmsys.system.dingtalk.service;
 
+import com.revopoint.ai.agent.bmsys.system.dingtalk.config.DingtalkProperties;
+
 /**
  * 钉钉通用方法接口 如accessToken管理
  *
@@ -41,4 +43,18 @@ public interface DingtalkService {
      */
     String refreshAndGetAccessToken();
 
+    /**
+     * 获取钉钉登录授权地址
+     *
+     * @param redirectUrl  登录获取免登录码的地址
+     * @return
+     */
+    String getDingtalkLoginUrl(String redirectUrl);
+
+
+    /**
+     * 获取钉钉配置
+     * @return
+     */
+    DingtalkProperties getDingtalkProperties();
 }

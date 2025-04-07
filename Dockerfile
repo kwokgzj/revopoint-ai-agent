@@ -9,8 +9,8 @@ RUN mkdir -p /logs  \
 
 WORKDIR /cloud
 
-ENV SERVER_PORT=9889 \
-    SERVICE_NAME="cloud-bmsys" \
+ENV SERVER_PORT=10021 \
+    SERVICE_NAME="revopoint-ai-agent" \
     # JASYPT参数加密的密钥
     JASYPT_PASSWORD="Revopoint^3d_Bmsys" \
     # profile.active
@@ -24,12 +24,12 @@ ENV SERVER_PORT=9889 \
     TZ="Asia/Shanghai" \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8\
-    CLOUD_VERSION="1.0.0.001"
+    CLOUD_VERSION="1.0.0"
 
 # 暴露web端口
 EXPOSE ${SERVER_PORT}
 
-ADD cloud-bmsys-admin/target/${SERVICE_NAME}.jar ./${SERVICE_NAME}.jar
+ADD base-bmsys-admin/target/${SERVICE_NAME}.jar ./${SERVICE_NAME}.jar
 
 ENTRYPOINT java \
            -Xmx${JVM_XMX} -Xms${JVM_XMS} -Xss${JVM_XSS} ${JAVA_OPTS}  \

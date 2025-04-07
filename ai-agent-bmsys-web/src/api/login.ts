@@ -72,6 +72,17 @@ export function getCodeImg(): AxiosPromise<VerifyCodeResult> {
 }
 
 /**
+ * 获取钉钉登录的url
+ */
+export function getDingtalkLoginUrl(redirectUrl: string): AxiosPromise<string> {
+  return request({
+    url: '/auth/dingtalkLoginUrl',
+    method: 'get',
+    params: { redirectUrl }
+  });
+}
+
+/**
  * 第三方登录
  */
 export function callback(data: LoginData): AxiosPromise<any> {

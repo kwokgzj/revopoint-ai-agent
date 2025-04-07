@@ -20,6 +20,7 @@
 package com.revopoint.ai.agent.bmsys.system.dingtalk.service.impl;
 
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.util.URLUtil;
 import com.dingtalk.api.DefaultDingTalkClient;
 import com.dingtalk.api.DingTalkClient;
 import com.dingtalk.api.request.OapiGettokenRequest;
@@ -33,6 +34,7 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
@@ -92,5 +94,33 @@ public class DingtalkServiceImpl implements DingtalkService {
         log.info("获取钉钉accessToken成功, accessToken: {}, expiresIn: {}", accessToken, expiresIn);
         RedisUtils.setCacheObject(DINGTALK_ACCESSTOKEN_CACHE_KEY, accessToken, Duration.ofSeconds(expiresIn - 60));
         return accessToken;
+    }
+
+    /**
+     * 获取钉钉登录授权地址
+     *
+     * @param redirectUrl 登录获取免登录码的地址
+     * @return
+     */
+    @Override
+    public String getDingtalkLoginUrl(String redirectUrl) {
+        return String.format("https://login.dingtalk.com/oauth2/auth?" +
+                        "redirect_uri=%s" +
+                        "&response_type=code" +
+                        "&client_id=%s" +
+                        "&scope=openid" +
+                        "&state=DINGTALK_LOGIN" +
+                        "&prompt=consent",
+                URLUtil.encodeAll(redirectUrl, StandardCharsets.UTF_8), dingtalkProperties.getAppKey());
+    }
+
+    /**
+     * 获取钉钉配置
+     *
+     * @return
+     */
+    @Override
+    public DingtalkProperties getDingtalkProperties() {
+        return dingtalkProperties;
     }
 }

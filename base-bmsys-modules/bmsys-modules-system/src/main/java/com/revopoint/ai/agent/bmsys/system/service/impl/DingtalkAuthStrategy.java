@@ -19,23 +19,18 @@
 
 package com.revopoint.ai.agent.bmsys.system.service.impl;
 
-import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import com.aliyun.dingtalkcontact_1_0.models.GetUserResponseBody;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.dingtalk.api.response.OapiSnsGetuserinfoBycodeResponse;
-import com.dingtalk.api.response.OapiV2UserGetuserinfoResponse;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginBody;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
-import com.revopoint.ai.agent.bmsys.common.core.enums.LoginType;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.domain.DingtalkUser;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.mapper.DingtalkUserMapper;
-import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkService;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkUserService;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.LoginVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
@@ -43,7 +38,6 @@ import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysUserMapper;
 import com.revopoint.ai.agent.bmsys.system.service.IAuthStrategy;
 import com.revopoint.ai.agent.bmsys.system.service.SysLoginService;
-import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

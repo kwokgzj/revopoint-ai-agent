@@ -76,14 +76,20 @@ sa-token:
 #  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
 
 # Dify配置 - 153
+#dify:
+#  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
+#  base-api-url: http://192.168.10.153:9880
+#  base-web-url: http://192.168.10.153:9880
+#  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
+#  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
+
+# Dify配置
 dify:
-  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
-  base-api-url: http://192.168.10.153:9880
-  base-web-url: http://192.168.10.153:9880
-  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
-  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
-
-
+  admin-api-key: ENC(NbGUXiz1INoovGfmkh0cru7lHRS33EN6i0B3GLec1qANuNre46HJQLtaw6p+K4GOTAXPUSdkwIutpOFQ7cKQmxyU78Pls7awbKGJGhw0hUS1utnNiEAxp8A+Bh/2VoWY)
+  base-api-url: http://192.168.2.21:5080
+  base-web-url: http://dify.i.ai.chishine3d.com:5080
+  default-work-space-id: f889f8e4-d6df-4cb3-8c8b-28c54a7dcfb7
+  chat-aes-key: ENC(4oJPE+tzrFuhSoI7gc7G64Hec4f2Ds2Q+5kIQoOBGpuX0wPQV1coUjY9Yt2QLUu7xV5xhN39IPY=)
 
 dingtalk:
   app-key: dingibplvuvff3cmxszt
@@ -91,3 +97,22 @@ dingtalk:
   login-page: http://localhost:19887/login
 
 r.n: revopoint-cloud
+
+
+
+# xxl-job配置
+xxl:
+  job:
+    accessToken: cEYId00Wb2GuH1rF1gMywKsQNrztfwTU
+    admin:
+      addresses: http://192.168.10.153:49880/revo-xxljob-admin
+    executor:
+      ### xxl-job executor registry-address: default use address to registry , otherwise use ip:port if address is null
+      address: ''
+      appname: job-executor-ai-agent-bmsys-${spring.profiles.active}
+      ### xxl-job executor server-info
+      ip: 192.168.10.56
+      port: 10022
+      logpath: ${logging.file.name}/../job-executor-logs
+      logretentiondays: 30
+

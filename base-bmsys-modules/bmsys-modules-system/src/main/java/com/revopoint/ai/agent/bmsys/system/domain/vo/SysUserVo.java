@@ -2,11 +2,7 @@ package com.revopoint.ai.agent.bmsys.system.domain.vo;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-
-import com.revopoint.ai.agent.bmsys.system.domain.SysDept;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
-import com.revopoint.ai.agent.bmsys.system.domain.SysUserDept;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 

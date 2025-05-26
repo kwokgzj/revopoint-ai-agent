@@ -3,9 +3,9 @@ package com.revopoint.ai.agent.bmsys.system.domain;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
 
 import java.io.Serial;
 

@@ -3,21 +3,19 @@ package com.revopoint.ai.agent.bmsys.system.controller.auth;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONUtil;
-import com.revopoint.ai.agent.bmsys.common.core.utils.MessageUtils;
-import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
-import com.revopoint.ai.agent.bmsys.common.core.utils.ValidatorUtils;
-import com.revopoint.ai.agent.bmsys.system.domain.bo.DingtalkLoginBo;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginBody;
-import com.revopoint.ai.agent.bmsys.common.core.utils.*;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
-import com.revopoint.ai.agent.bmsys.system.service.ISysClientService;
+import com.revopoint.ai.agent.bmsys.common.core.utils.MessageUtils;
+import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
+import com.revopoint.ai.agent.bmsys.common.core.utils.ValidatorUtils;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.LoginVo;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
 import com.revopoint.ai.agent.bmsys.system.service.IAuthStrategy;
+import com.revopoint.ai.agent.bmsys.system.service.ISysClientService;
 import com.revopoint.ai.agent.bmsys.system.service.SysLoginService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 /**

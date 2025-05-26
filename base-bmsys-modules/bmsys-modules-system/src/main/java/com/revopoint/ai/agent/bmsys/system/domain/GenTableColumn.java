@@ -7,6 +7,7 @@ import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import org.apache.ibatis.type.JdbcType;
+
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;

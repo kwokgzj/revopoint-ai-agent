@@ -4,7 +4,6 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.CacheConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.domain.dto.UserOnlineDTO;
@@ -16,7 +15,9 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 import com.revopoint.ai.agent.bmsys.common.redis.utils.RedisUtils;
 import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUserOnline;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

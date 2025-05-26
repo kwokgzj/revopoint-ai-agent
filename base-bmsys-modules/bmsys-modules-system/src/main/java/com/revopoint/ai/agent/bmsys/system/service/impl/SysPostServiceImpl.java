@@ -5,7 +5,6 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.core.utils.MapstructUtils;
@@ -23,6 +22,7 @@ import com.revopoint.ai.agent.bmsys.system.mapper.SysDeptMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysPostMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysUserPostMapper;
 import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;

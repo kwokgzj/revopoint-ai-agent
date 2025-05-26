@@ -187,3 +187,10 @@ export interface Workspace {
    */
   current: boolean;
 }
+
+// 批量授权表单数据类型
+export interface BatchAuthForm {
+  agentIds: Array<string | number>; // 智能体ID列表
+  departmentPrivileges: Array<string | number>; // 部门权限ID列表
+  personalPrivileges: Array<string | number>; // 个人权限ID列表
+}

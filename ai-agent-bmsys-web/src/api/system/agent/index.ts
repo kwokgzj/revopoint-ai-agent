@@ -10,7 +10,7 @@ import { AgentVO, AgentForm, AgentQuery, Workspace } from '@/api/system/agent/ty
 
 export const listAgent = (query?: AgentQuery): AxiosPromise<AgentVO[]> => {
   return request({
-    url: '/system/agent/list',
+    url: '/system/agent-dify/list',
     method: 'get',
     params: query
   });
@@ -22,7 +22,7 @@ export const listAgent = (query?: AgentQuery): AxiosPromise<AgentVO[]> => {
  */
 export const getAgent = (id: string | number): AxiosPromise<AgentVO> => {
   return request({
-    url: '/system/agent/info/' + id,
+    url: '/system/agent-dify/info/' + id,
     method: 'get'
   });
 };
@@ -33,7 +33,7 @@ export const getAgent = (id: string | number): AxiosPromise<AgentVO> => {
  */
 export const addAgent = (data: AgentForm) => {
   return request({
-    url: '/system/agent',
+    url: '/system/agent-dify',
     method: 'post',
     data: data
   });
@@ -45,7 +45,7 @@ export const addAgent = (data: AgentForm) => {
  */
 export const updateAgent = (data: AgentForm) => {
   return request({
-    url: '/system/agent',
+    url: '/system/agent-dify',
     method: 'put',
     data: data
   });
@@ -57,7 +57,7 @@ export const updateAgent = (data: AgentForm) => {
  */
 export const delAgent = (id: string | number | Array<string | number>) => {
   return request({
-    url: '/system/agent/' + id,
+    url: '/system/agent-dify/' + id,
     method: 'delete'
   });
 };
@@ -69,7 +69,7 @@ export const delAgent = (id: string | number | Array<string | number>) => {
 
 export const listWorkspace = (): AxiosPromise<Workspace[]> => {
   return request({
-    url: '/system/agent/workspaces',
+    url: '/system/agent-dify/workspaces',
     method: 'get'
   });
 };
@@ -81,7 +81,19 @@ export const listWorkspace = (): AxiosPromise<Workspace[]> => {
 
 export const syncApp = (workspace: string): AxiosPromise => {
   return request({
-    url: '/system/agent/sync?workspace=' + workspace,
+    url: '/system/agent-dify/sync?workspace=' + workspace,
     method: 'post'
+  });
+};
+
+/**
+ * 批量授权智能体APP
+ * @param data 包含智能体ID列表和权限列表
+ */
+export const batchAuthAgent = (data: any) => {
+  return request({
+    url: '/system/agent-dify/batch',
+    method: 'put',
+    data: data
   });
 };

@@ -1,10 +1,8 @@
 package com.revopoint.ai.agent.bmsys.system.domain.vo;
 
+import com.revopoint.ai.agent.bmsys.system.domain.SysOss;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
-
-
-import com.revopoint.ai.agent.bmsys.system.domain.SysOss;
 
 import java.io.Serial;
 import java.io.Serializable;

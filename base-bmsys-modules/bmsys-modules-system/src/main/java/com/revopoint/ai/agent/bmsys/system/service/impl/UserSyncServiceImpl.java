@@ -25,25 +25,24 @@ import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.dingtalk.api.response.OapiV2UserListResponse;
+import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.domain.DingtalkUser;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.mapper.DingtalkUserMapper;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.service.DingtalkUserService;
+import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUserRole;
 import com.revopoint.ai.agent.bmsys.system.mapper.*;
 import com.revopoint.ai.agent.bmsys.system.service.ISysConfigService;
 import com.revopoint.ai.agent.bmsys.system.service.UserSyncService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
-import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
-import java.util.List;
 
 /**
  * @author zhangjian
@@ -163,7 +162,79 @@ public class UserSyncServiceImpl implements UserSyncService {
             dingtalkUserMapper.updateBatchById(dingUserToUpdate);
         }
 
+
+        // 8. 处理离职用户（针对全量同步）
+        if (Objects.equals(deptId, NumberUtil.parseLong(sysConfigService.selectConfigByKey("sys.dept.rootId")))) {
+            handleResignedUsers(unionIds);
+        }
+
         log.info("钉钉用户同步完成，共处理[{}]个用户", dingUsers.size());
+    }
+
+    /**
+     * 处理离职用户
+     * 将不在本次同步列表中的钉钉用户标记为离职状态
+     */
+    private void handleResignedUsers(List<String> currentUnionIds) {
+        log.info("开始处理离职用户...");
+
+        // 查询所有钉钉类型的系统用户
+        List<SysUser> allDingUsers = sysUserMapper.selectList(
+                new LambdaQueryWrapper<SysUser>()
+                        .eq(SysUser::getUserType, "dingtalk_user")
+                        .eq(SysUser::getDelFlag, "0")
+        );
+
+        if (CollUtil.isEmpty(allDingUsers)) {
+            log.info("系统中无钉钉用户，跳过离职处理");
+            return;
+        }
+
+        // 查询这些用户对应的钉钉用户信息
+        List<DingtalkUser> dingtalkUsers = dingtalkUserMapper.selectList(
+                new LambdaQueryWrapper<DingtalkUser>()
+                        .in(DingtalkUser::getSysUserId,
+                                allDingUsers.stream().map(SysUser::getUserId).collect(Collectors.toList()))
+        );
+
+        // 找出需要禁用的用户（在系统中是钉钉用户但不在本次同步列表中）
+        Set<String> currentUnionIdSet = new HashSet<>(currentUnionIds);
+        Map<Long, DingtalkUser> sysUserIdToDingUserMap = dingtalkUsers.stream()
+                .collect(Collectors.toMap(DingtalkUser::getSysUserId, d -> d, (o1, o2) -> o1));
+
+        List<SysUser> usersToDisable = allDingUsers.stream()
+                .filter(user -> {
+                    DingtalkUser dingUser = sysUserIdToDingUserMap.get(user.getUserId());
+                    return dingUser != null && !currentUnionIdSet.contains(dingUser.getUnionId());
+                })
+                .collect(Collectors.toList());
+
+        // 批量更新离职用户状态
+        if (CollUtil.isNotEmpty(usersToDisable)) {
+            log.info("发现[{}]个离职用户，准备更新状态", usersToDisable.size());
+
+            // 更新系统用户状态
+            for (SysUser user : usersToDisable) {
+                log.info("更新离职用户[{}({})]的状态", user.getNickName(), user.getUserName());
+                user.setStatus("1"); // 设置为禁用状态
+                user.setUpdateTime(new Date());
+//                user.setUpdateBy(LoginHelper.getUserId());
+                sysUserMapper.updateById(user);
+
+                // 同时更新钉钉用户表状态
+                DingtalkUser dingUser = sysUserIdToDingUserMap.get(user.getUserId());
+                if (dingUser != null) {
+                    dingtalkUserMapper.update(null,
+                            new LambdaUpdateWrapper<DingtalkUser>()
+                                    .set(DingtalkUser::getStatus, "D")
+                                    .set(DingtalkUser::getUpdateTime, new Date())
+                                    .eq(DingtalkUser::getSysUserId, user.getUserId()));
+                }
+            }
+            log.info("已完成[{}]个离职用户状态更新", usersToDisable.size());
+        } else {
+            log.info("未发现需要处理的离职用户");
+        }
     }
 
     private Long getDefaultRoleId() {

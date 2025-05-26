@@ -1,7 +1,6 @@
 package com.revopoint.ai.agent.bmsys.system.controller.system;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.service.DictService;
 import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
@@ -12,6 +11,7 @@ import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysNoticeBo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysNoticeVo;
 import com.revopoint.ai.agent.bmsys.system.service.ISysNoticeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 

@@ -26,6 +26,11 @@
             <artifactId>bmsys-modules-system</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
+            <artifactId>bmsys-modules-agent</artifactId>
+        </dependency>
+
         <!-- Mysql驱动包 -->
         <dependency>
             <groupId>com.mysql</groupId>

@@ -16,9 +16,9 @@ import com.revopoint.ai.agent.bmsys.system.service.ISysLogininforService;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.*;
 /**
  * 系统访问记录
  *

@@ -19,6 +19,7 @@
       </router-link>
     </scroll-pane>
     <ul v-show="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
+      <li @click="openInNew(selectedTag)"><refresh-right style="width: 1em; height: 1em" /> 在浏览器窗口打开</li>
       <li @click="refreshSelectedTag(selectedTag)"><refresh-right style="width: 1em; height: 1em" /> 刷新页面</li>
       <li v-if="!isAffix(selectedTag)" @click="closeSelectedTag(selectedTag)"><close style="width: 1em; height: 1em" /> 关闭当前</li>
       <li @click="closeOthersTags"><circle-close style="width: 1em; height: 1em" /> 关闭其他</li>
@@ -209,6 +210,16 @@ const toLastView = (visitedViews: RouteLocationNormalized[], view?: RouteLocatio
       router.push('/');
     }
   }
+};
+
+const openInNew = (view: RouteLocationNormalized) => {
+  // proxy?.$tab.closeAllPage().then(({ visitedViews }) => {
+  //   if (affixTags.value.some((tag) => tag.path === route.path)) {
+  //     return;
+  //   }
+  //   toLastView(visitedViews, view);
+  // });
+  console.log('openInNew', view);
 };
 const openMenu = (tag: RouteLocationNormalized, e: MouseEvent) => {
   const menuMinWidth = 105;

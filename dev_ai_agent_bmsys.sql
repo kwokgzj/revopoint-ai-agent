@@ -440,12 +440,14 @@ INSERT INTO `sys_menu` VALUES (1905539793609662466, '同步钉钉用户', 100, 8
 INSERT INTO `sys_menu` VALUES (1905543421653282818, '智能体列表', 0, 1, 'agent-list', 'agent/agent-list/index', NULL, 1, 0, 'F', '0', '0', 'agent:agent:list', 'category', NULL, NULL, '2025-03-28 16:52:10', 1, '2025-04-02 11:49:29', '');
 INSERT INTO `sys_menu` VALUES (1905543863208636417, '智能体管理', 0, 20, 'agent-manage', NULL, NULL, 1, 0, 'M', '0', '0', NULL, 'dict', NULL, NULL, '2025-03-28 16:53:55', 1, '2025-03-28 16:54:50', '');
 INSERT INTO `sys_menu` VALUES (1905544444765663234, '智能体授权', 1905543863208636417, 1, 'agent-grant', 'agent/agent-manage/index', NULL, 1, 0, 'C', '0', '0', 'agent:manage:grant', 'form', NULL, NULL, '2025-03-28 16:56:14', NULL, '2025-03-28 16:56:14', '');
-INSERT INTO `sys_menu` VALUES (1906633193939288065, '智能体查询', 1905544444765663234, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:query', '', NULL, NULL, '2025-03-31 17:02:32', NULL, '2025-03-31 17:02:32', '');
+INSERT INTO `sys_menu` VALUES (1906633193939288065, '智能体查询', 1905544444765663234, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:list', '', NULL, NULL, '2025-03-31 17:02:32', NULL, '2025-03-31 17:02:32', '');
+INSERT INTO `sys_menu` VALUES (1909160803487981569, '智能体详情', 1905544444765663234, 6, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:query', '', NULL, NULL, '2025-04-07 16:26:21', NULL, '2025-04-07 16:26:21', '');
 INSERT INTO `sys_menu` VALUES (1906633275480752130, '智能体新增', 1905544444765663234, 2, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:add', '', NULL, NULL, '2025-03-31 17:02:51', NULL, '2025-03-31 17:02:51', '');
 INSERT INTO `sys_menu` VALUES (1906633358762852353, '智能体修改', 1905544444765663234, 3, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:edit', '', NULL, NULL, '2025-03-31 17:03:11', NULL, '2025-03-31 17:03:11', '');
 INSERT INTO `sys_menu` VALUES (1906633445006131201, '智能体删除', 1905544444765663234, 4, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:remove', '', NULL, NULL, '2025-03-31 17:03:31', NULL, '2025-03-31 17:03:31', '');
 INSERT INTO `sys_menu` VALUES (1906633781410283522, '智能体同步', 1905544444765663234, 5, '', NULL, NULL, 1, 0, 'F', '0', '0', 'system:agent:sync', '', NULL, NULL, '2025-03-31 17:04:52', NULL, '2025-03-31 17:04:52', '');
 INSERT INTO `sys_menu` VALUES (1907278961310248962, '使用智能体', 0, 1, '', NULL, NULL, 1, 0, 'F', '0', '0', 'agent:agent:chat', '', NULL, NULL, '2025-04-02 11:48:35', NULL, '2025-04-02 11:48:35', '');
+INSERT INTO `sys_menu` VALUES (1909491416350883841, '智能体授权日志', 108, 3, 'agent-grant-log', 'monitor/operlog/agent-grant', NULL, 1, 0, 'C', '0', '0', 'monitor:agentgrantlog:list', 'skill', NULL, NULL, '2025-04-08 14:20:05', 1, '2025-04-08 14:36:24', '');
 
 -- ----------------------------
 -- Table structure for sys_notice

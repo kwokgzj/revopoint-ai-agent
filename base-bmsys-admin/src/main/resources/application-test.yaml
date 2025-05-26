@@ -92,3 +92,20 @@ dingtalk:
   login-page: http://192.168.10.153/ai-agent/login
 
 r.n: revopoint-cloud
+
+
+# xxl-job配置
+xxl:
+  job:
+    accessToken: cEYId00Wb2GuH1rF1gMywKsQNrztfwTU
+    admin:
+      addresses: http://192.168.10.153:49880/revo-xxljob-admin
+    executor:
+      ### xxl-job executor registry-address: default use address to registry , otherwise use ip:port if address is null
+      address: ''
+      appname: job-executor-ai-agent-bmsys-${spring.profiles.active}
+      ### xxl-job executor server-info
+      ip: 192.168.10.153
+      port: 10022
+      logpath: ${logging.file.name}/../job-executor-logs
+      logretentiondays: 30

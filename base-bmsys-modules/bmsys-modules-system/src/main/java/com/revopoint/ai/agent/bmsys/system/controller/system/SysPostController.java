@@ -2,8 +2,6 @@ package com.revopoint.ai.agent.bmsys.system.controller.system;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.util.ObjectUtil;
-import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
@@ -15,11 +13,13 @@ import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysPostBo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysPostVo;
 import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.web.bind.annotation.*;
 /**
  * 岗位信息操作处理
  *

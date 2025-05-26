@@ -64,7 +64,8 @@ export const useUserStore = defineStore('user', () => {
           try {
             watermark.mount({
               el: 'wm' + Math.random(),
-              text: `${user.nickName} ${user.userName}`
+              text: `${user.nickName} ${user.userName}`,
+              opacity: 0.1
             });
           } catch (igonre) {
             // igonre

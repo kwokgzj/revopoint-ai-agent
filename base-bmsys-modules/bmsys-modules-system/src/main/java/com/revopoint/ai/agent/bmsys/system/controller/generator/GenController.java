@@ -3,8 +3,6 @@ package com.revopoint.ai.agent.bmsys.system.controller.generator;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.io.IoUtil;
-import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
 import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
@@ -14,6 +12,8 @@ import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.system.domain.GenTable;
 import com.revopoint.ai.agent.bmsys.system.domain.GenTableColumn;
 import com.revopoint.ai.agent.bmsys.system.service.IGenTableService;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 

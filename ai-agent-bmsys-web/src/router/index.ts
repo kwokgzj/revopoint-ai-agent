@@ -2,8 +2,12 @@ import { createWebHistory, createRouter, RouteRecordRaw } from 'vue-router';
 /* Layout */
 import Layout from '@/layout/index.vue';
 
-import AgentChat from '@/views/agent/agent-chat/index.vue';
-import AgentList from '@/views/agent/agent-list/index.vue';
+import DifyAgentChat from '@/views/agent/agent-chat/dify-chat.vue';
+import DifyAgentList from '@/views/agent/agent-list/dify-agent-list.vue';
+
+import AgentChat from '@/views/agent/agent-chat/agent-chat.vue';
+import AgentList from '@/views/agent/agent-list/agent-list.vue';
+
 /**
  * Note: 路由配置项
  *
@@ -55,31 +59,57 @@ export const constantRoutes: RouteRecordRaw[] = [
     hidden: true
   },
   {
+    path: '/index',
+    redirect: '/dify'
+  },
+  {
     path: '',
     component: Layout,
-    redirect: '/index',
+    redirect: '/dify',
+    meta: { noCache: false, title: '智能体', icon: 'category' },
     children: [
       {
-        path: '/index',
+        path: '/dify',
+        component: DifyAgentList,
+        name: 'DifyAgentList',
+        meta: { title: 'Dify智能体', icon: 'category', affix: true, noCache: false }
+      },
+      {
+        path: '/agent',
         component: AgentList,
         name: 'AgentList',
-        meta: { title: '智能体', icon: 'category', affix: true }
+        meta: { title: '智能体', icon: 'category', affix: true, noCache: false }
       }
     ]
   },
+  // {
+  //   path: '/agent-chat',
+  //   component: Layout,
+  //   hidden: true,
+  //   redirect: 'noredirect',
+  //   meta: { noCache: false },
+  //   children: [
+  //     {
+  //       path: '/agent-chat/:appcode',
+  //       component: DifyAgentChat,
+  //       name: 'AgentChat',
+  //       meta: { title: 'Dify智能体聊天', noCache: false }
+  //     }
+  //   ]
+  // },
   {
-    path: '/agent-chat',
-    component: Layout,
+    path: '/agent-chat-new/:appcode',
+    component: DifyAgentChat,
+    name: 'DifyAgentChatNew',
     hidden: true,
-    redirect: 'noredirect',
-    children: [
-      {
-        path: '/agent-chat/:appcode',
-        component: AgentChat,
-        name: 'AgentChat',
-        meta: { title: '智能体聊天', noCache: false }
-      }
-    ]
+    meta: { title: 'Dify智能体聊天', noCache: false }
+  },
+  {
+    path: '/agent-chat/:appcode',
+    component: AgentChat,
+    name: 'AgentChatNew',
+    hidden: true,
+    meta: { title: '智能体聊天', noCache: false }
   },
   {
     path: '/user',

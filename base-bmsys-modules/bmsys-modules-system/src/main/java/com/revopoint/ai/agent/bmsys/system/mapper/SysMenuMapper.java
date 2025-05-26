@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
-import com.revopoint.ai.agent.bmsys.system.domain.SysMenu;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.mapper.BaseMapperPlus;
+import com.revopoint.ai.agent.bmsys.system.domain.SysMenu;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysMenuVo;
 import org.apache.ibatis.annotations.Param;
 

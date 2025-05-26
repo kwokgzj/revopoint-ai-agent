@@ -3,13 +3,11 @@ package com.revopoint.ai.agent.bmsys.system.mapper;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import org.apache.ibatis.annotations.Param;
-import com.revopoint.ai.agent.bmsys.common.mybatis.annotation.DataColumn;
-import com.revopoint.ai.agent.bmsys.common.mybatis.annotation.DataPermission;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.mapper.BaseMapperPlus;
 import com.revopoint.ai.agent.bmsys.system.domain.SysUser;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserExportVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 

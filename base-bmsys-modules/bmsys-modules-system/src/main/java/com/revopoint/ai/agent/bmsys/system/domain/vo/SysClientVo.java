@@ -1,10 +1,10 @@
 package com.revopoint.ai.agent.bmsys.system.domain.vo;
 
-import com.revopoint.ai.agent.bmsys.system.domain.SysClient;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.revopoint.ai.agent.bmsys.common.excel.annotation.ExcelDictFormat;
 import com.revopoint.ai.agent.bmsys.common.excel.convert.ExcelDictConvert;
+import com.revopoint.ai.agent.bmsys.system.domain.SysClient;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 

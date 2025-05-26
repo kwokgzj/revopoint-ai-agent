@@ -1,0 +1,100 @@
+--- # 监控中心配置
+spring.boot.admin.client:
+  # 增加客户端开关
+  enabled: true
+  url: http://192.168.10.153:40001/admin-monitor
+  username: revopoint-monitor
+  password: ENC(Z9pANJazrBL3yTQwO77p1ciTppoGk2MzzWiZHm6//MFJnp2SkIQBbA==)
+  instance:
+    name: ${spring.application.name}
+    service-host-type: ip
+    service-url: http://192.168.2.21:${server.port}
+    service-path: ${management.endpoints.web.base-path}
+    service-base-url: ${spring.boot.admin.client.instance.service-url}${server.servlet.context-path}
+    management-base-url: ${spring.boot.admin.client.instance.service-base-url}
+    metadata:
+      active: ${spring.profiles.active}
+      app-name: ${spring.application.name}
+      cloud_version: ${CLOUD_VERSION:0.0.0.000}
+
+--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+spring.data:
+  redis:
+    # 地址
+    host: 192.168.2.21
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 4
+    # 密码(如没有密码请注释掉)
+    password: ENC(hD2z7QbX23968UYVMuHQV881+2gZtkYym0NFi92iw5FrlIt5u8GFEA==)
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl.enabled: false
+
+
+--- # 数据源配置
+# 数据源配置（单数据源）Hikari
+spring.datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.2.21:3306/revopoint_ai_agent_bmsys?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
+    username: revopoint_ai_agent_bmsys
+    password: ENC(pVYJ1u/wgerZzwMU2k/xhVn7xL9UGHZx7AU68cvWzVBr+w4oP5QxcQ==)
+    hikari:
+      keepalive-time: 60000
+      max-lifetime: 1500000
+      maximum-pool-size: 10
+      minimum-idle: 1
+
+--- # 一些自定义的配置
+revopoint:
+  notify:
+    # 对后台系统开放接口的加密密钥
+    api-secret: 1234567
+    # 全局配置项更新通知地址
+    config-update-notify: ""
+    # 区域更新通知地址
+    area-update-notify: ""
+
+
+# Sa-Token配置
+sa-token:
+  # jwt秘钥
+  jwt-secret-key: ENC(xzbh/+l3c2vjouu9mvtkT+3dI3HSqbVgA8OqY4Xbt6YcX+nBs3evLyki5Zf+ReDpwznFOO8ZkqI=)
+  # 过期时间 30天
+  timeout: 2592000
+
+
+# Dify配置
+dify:
+  admin-api-key: ENC(NbGUXiz1INoovGfmkh0cru7lHRS33EN6i0B3GLec1qANuNre46HJQLtaw6p+K4GOTAXPUSdkwIutpOFQ7cKQmxyU78Pls7awbKGJGhw0hUS1utnNiEAxp8A+Bh/2VoWY)
+  base-api-url: http://192.168.2.21:5080
+  base-web-url: http://dify.i.ai.chishine3d.com:5080
+  default-work-space-id: f889f8e4-d6df-4cb3-8c8b-28c54a7dcfb7
+  chat-aes-key: ENC(4oJPE+tzrFuhSoI7gc7G64Hec4f2Ds2Q+5kIQoOBGpuX0wPQV1coUjY9Yt2QLUu7xV5xhN39IPY=)
+
+
+dingtalk:
+  app-key: dingibplvuvff3cmxszt
+  app-secret: ENC(uK8e2ax/vmtch2KmEViTUHvbvbtKze2k868gAGfaHjAed0miH46QJh3PRZ02FiHEyebpw5XcLPVSXSZZS517whBvA70p5VqxisLs/LKCkp7YoVN7/q1jRg==)
+  login-page: http://192.168.2.21/ai-agent/login
+
+r.n: revopoint-cloud
+
+
+# xxl-job配置
+xxl:
+  job:
+    accessToken: ENC(U1VbwXQ4FxvGzSNVCKdVg8d7yCPJq8xjAbDtINIaJljYyrk1zkyPrGEjhAUUlgTQ/4Garhtg9s0=)
+    admin:
+      addresses: http://192.168.10.153:49880/revo-xxljob-admin
+    executor:
+      ### xxl-job executor registry-address: default use address to registry , otherwise use ip:port if address is null
+      address: ''
+      appname: job-executor-ai-agent-bmsys-${spring.profiles.active}
+      ### xxl-job executor server-info
+      ip: 192.168.2.21
+      port: 10022
+      logpath: ${logging.file.name}/../job-executor-logs
+      logretentiondays: 30

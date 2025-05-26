@@ -1,6 +1,5 @@
 package com.revopoint.ai.agent.bmsys.system.dingtalk.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.Mapper;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.mapper.BaseMapperPlus;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.domain.DingtalkUser;
 

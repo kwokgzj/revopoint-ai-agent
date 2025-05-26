@@ -1,9 +1,9 @@
 package com.revopoint.ai.agent.bmsys.system.service;
 
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
-import com.revopoint.ai.agent.bmsys.system.domain.bo.SysClientBo;
-import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
+import com.revopoint.ai.agent.bmsys.system.domain.bo.SysClientBo;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
 
 import java.util.Collection;
 import java.util.List;

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: white;
+            /* Ensure the iframe has a white background */
+        }
+
+
+        /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 主体样式 */
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* 头部样式 */
+        .header {
+            background-color: #155AEF;
+            color: white;
+            padding: 20px 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        /* 内容区域样式 */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 按钮样式 */
+        .enter-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #155AEF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+        }
+
+        .enter-button:hover {
+            background-color: #1248c7;
+        }
+
+        .enter-button:active {
+            transform: scale(0.98);
+        }
+
+        /* 页脚样式 */
+        .footer {
+            padding: 15px;
+            font-size: 12px;
+            color: #777;
+            background-color: #f0f0f0;
+        }
+
+        /* 通知提示移至页脚 */
+        .notice {
+            color: #999;
+            font-size: 12px;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* 响应式设计 */
+        @media screen and (max-width: 480px) {
+            .company-name {
+                font-size: 20px;
+            }
+
+            .page-title {
+                font-size: 16px;
+            }
+
+            .enter-button {
+                width: 80%;
+                max-width: 300px;
+            }
+        }
+
+        /* IE兼容性 */
+        @media screen and (-ms-high-contrast: active),
+        (-ms-high-contrast: none) {
+            body {
+                display: block;
+            }
+
+            .content {
+                display: block;
+                margin-top: 100px;
+                margin-bottom: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Revopoint智能体管理系统</title>
+        <style>
+            /* 重置样式 */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /* 主体样式 */
+            body {
+                font-family: "Microsoft YaHei", Arial, sans-serif;
+                color: #333;
+                background-color: #f8f9fa;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                text-align: center;
+            }
+
+            /* 头部样式 */
+            .header {
+                background-color: #155AEF;
+                color: white;
+                padding: 20px 10px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .company-name {
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .page-title {
+                font-size: 18px;
+                font-weight: normal;
+            }
+
+            /* 内容区域样式 */
+            .content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            /* 按钮样式 */
+            .enter-button {
+                display: inline-block;
+                padding: 12px 30px;
+                background-color: #155AEF;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: background-color 0.3s, transform 0.2s;
+                text-decoration: none;
+            }
+
+            .enter-button:hover {
+                background-color: #1248c7;
+            }
+
+            .enter-button:active {
+                transform: scale(0.98);
+            }
+
+            /* 页脚样式 */
+            .footer {
+                padding: 15px;
+                font-size: 12px;
+                color: #777;
+                background-color: #f0f0f0;
+            }
+
+            /* 通知提示移至页脚 */
+            .notice {
+                color: #999;
+                font-size: 12px;
+                margin-top: 10px;
+                opacity: 0.7;
+            }
+
+            /* 响应式设计 */
+            @media screen and (max-width: 480px) {
+                .company-name {
+                    font-size: 20px;
+                }
+
+                .page-title {
+                    font-size: 16px;
+                }
+
+                .enter-button {
+                    width: 80%;
+                    max-width: 300px;
+                }
+            }
+
+            /* IE兼容性 */
+            @media screen and (-ms-high-contrast: active),
+            (-ms-high-contrast: none) {
+                body {
+                    display: block;
+                }
+
+                .content {
+                    display: block;
+                    margin-top: 100px;
+                    margin-bottom: 100px;
+                }
+            }
+        </style>
+        <!--[if IE]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+<![endif]-->
+    </head>
+
+    <body>
+        <!-- <div class="header">
+            <div class="company-name">Revopoint</div>
+            <div class="page-title">Revopoint 智能体</div>
+        </div> -->
+
+        <div class="content">
+            <a href="http://192.168.2.21/ai-agent/" target="_blank" class="enter-button" id="enterButton">立即访问智能体</a>
+        </div>
+
+        <div class="footer">
+            <p class="notice">当前浏览器可能无法获得最佳体验，建议使用现代浏览器访问</p>
+            &copy; 2025 Revopoint. 保留所有权利。
+        </div>
+
+        <script>
+            // 浏览器兼容性检测
+            (function () {
+                var enterButton = document.getElementById('enterButton');
+
+                // 为旧版IE添加事件监听器
+                if (enterButton.attachEvent) {
+                    enterButton.attachEvent('onclick', function (e) {
+                        window.location.href = 'http://192.168.2.21/ai-agent/';
+                        if (e.preventDefault) e.preventDefault();
+                        return false;
+                    });
+                } else {
+                    // 现代浏览器已经通过a标签处理了点击跳转
+                    // 这里可以添加额外的点击效果
+                    enterButton.addEventListener('click', function () {
+                        // 可以添加点击动画或其他效果
+                        console.log('正在跳转到智能体页面...');
+                    });
+                }
+
+                // 检测是否为IE浏览器，添加特殊处理
+                var isIE = /*@cc_on!@*/false || !!document.documentMode;
+                if (isIE) {
+                    document.body.className += ' ie-browser';
+                    // 为IE浏览器增加特殊提示（如需要）
+                }
+            })();
+        </script>
+    </body>
+
+    </html>
+
+
+
+
+    <script>
+
+        // 浏览器兼容性检测
+        (function () {
+            var enterButton = document.getElementById('enterButton');
+
+            // 为旧版IE添加事件监听器
+            if (enterButton.attachEvent) {
+                enterButton.attachEvent('onclick', function (e) {
+                    window.location.href = 'http://192.168.2.21/ai-agent/';
+                    if (e.preventDefault) e.preventDefault();
+                    return false;
+                });
+            } else {
+                // 现代浏览器已经通过a标签处理了点击跳转
+                // 这里可以添加额外的点击效果
+                enterButton.addEventListener('click', function () {
+                    // 可以添加点击动画或其他效果
+                    console.log('正在跳转到智能体页面...');
+                });
+            }
+
+            // 检测是否为IE浏览器，添加特殊处理
+            var isIE = /*@cc_on!@*/false || !!document.documentMode;
+            if (isIE) {
+                document.body.className += ' ie-browser';
+                // 为IE浏览器增加特殊提示（如需要）
+            }
+        })();
+
+
+    </script>
+</body>
+
+</html>

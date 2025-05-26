@@ -5,8 +5,6 @@ import cn.dev33.satoken.listener.SaTokenListener;
 import cn.dev33.satoken.stp.SaLoginModel;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import com.revopoint.ai.agent.bmsys.common.core.constant.CacheConstants;
 import com.revopoint.ai.agent.bmsys.common.core.constant.Constants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.dto.UserOnlineDTO;
@@ -17,6 +15,8 @@ import com.revopoint.ai.agent.bmsys.common.log.event.LogininforEvent;
 import com.revopoint.ai.agent.bmsys.common.redis.utils.RedisUtils;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.system.service.SysLoginService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**

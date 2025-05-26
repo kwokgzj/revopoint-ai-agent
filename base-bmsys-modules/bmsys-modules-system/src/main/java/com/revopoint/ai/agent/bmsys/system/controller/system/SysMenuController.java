@@ -17,9 +17,9 @@ import com.revopoint.ai.agent.bmsys.system.domain.vo.SysMenuVo;
 import com.revopoint.ai.agent.bmsys.system.service.ISysMenuService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.*;
 /**
  * 菜单信息
  *

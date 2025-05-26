@@ -12,7 +12,6 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.revopoint.ai.agent.bmsys.common.core.constant.RoleConstants;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
@@ -33,6 +32,7 @@ import com.revopoint.ai.agent.bmsys.system.mapper.SysRoleMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysRoleMenuMapper;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysUserRoleMapper;
 import com.revopoint.ai.agent.bmsys.system.service.ISysRoleService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

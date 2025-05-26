@@ -3,16 +3,20 @@ version: '3'
 services:
   ##################### 智能体管理系统 #####################
   revopoint-ai-agent:
-#    image: registry.us-west-1.aliyuncs.com/revopoint-cloud/cloud-bmsys:1.0.0.001
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: registry.cn-shenzhen.aliyuncs.com/chishine3d/revopoint-ai-agent-bmsys:1.0.0
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
     container_name: revopoint-ai-agent
     restart: unless-stopped
+    ports:
+      - "10021:10021"
+      - "10022:10022"
     environment:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: test
       SERVER_PORT: 10021
+      XXL_EXECUTOR_PORT: 10022
       # JASYPT参数加密的密钥
       JASYPT_PASSWORD: "Revopoint^3d_Bmsys"
       JVM_XMX: 128m
@@ -24,4 +28,3 @@ services:
       - /docker/revopoint-ai-agent/logs/:/logs
       - /docker/revopoint-ai-agent/application-test.yaml:/cloud/application-docker.yaml
       - /docker/revopoint-ai-agent/sharding-test.yaml:/cloud/sharding.yaml
-    network_mode: host

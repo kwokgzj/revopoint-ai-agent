@@ -1,5 +1,5 @@
 import request from '@/utils/request';
-import { OperLogQuery, OperLogVO } from './types';
+import { OperLogQuery, OperLogVO, SysAgentGrantLogVo } from './types';
 import { AxiosPromise } from 'axios';
 
 // 查询操作日志列表
@@ -24,5 +24,14 @@ export function cleanOperlog() {
   return request({
     url: '/monitor/operlog/clean',
     method: 'delete'
+  });
+}
+
+// 查询操作日志列表
+export function listAgentGrantLog(query: OperLogQuery): AxiosPromise<SysAgentGrantLogVo[]> {
+  return request({
+    url: '/monitor/agent-grant-log/list',
+    method: 'get',
+    params: query
   });
 }

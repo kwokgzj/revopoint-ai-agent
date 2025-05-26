@@ -5,15 +5,6 @@ import cn.dev33.satoken.secure.BCrypt;
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.*;
-import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysRoleService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
-import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.validation.constraints.NotNull;
-import lombok.RequiredArgsConstructor;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
@@ -33,16 +24,22 @@ import com.revopoint.ai.agent.bmsys.system.domain.bo.SysRoleBo;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysUserBo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.*;
 import com.revopoint.ai.agent.bmsys.system.listener.SysUserImportListener;
-import com.revopoint.ai.agent.bmsys.system.service.*;
+import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
+import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
+import com.revopoint.ai.agent.bmsys.system.service.ISysRoleService;
+import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
+import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-
-import org.springframework.web.bind.annotation.*;
 
 /**
  * 用户信息

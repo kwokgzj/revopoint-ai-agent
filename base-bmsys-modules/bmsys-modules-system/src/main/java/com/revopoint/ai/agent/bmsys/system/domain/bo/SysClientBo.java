@@ -1,9 +1,9 @@
 package com.revopoint.ai.agent.bmsys.system.domain.bo;
 
-import com.revopoint.ai.agent.bmsys.system.domain.SysClient;
-import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
 import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
 import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
+import com.revopoint.ai.agent.bmsys.system.domain.SysClient;
 import io.github.linpeilie.annotations.AutoMapper;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

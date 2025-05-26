@@ -1,27 +1,27 @@
 package com.revopoint.ai.agent.bmsys.system.controller.system;
 
-import java.util.List;
-
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import lombok.RequiredArgsConstructor;
-import jakarta.servlet.http.HttpServletResponse;
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import org.springframework.validation.annotation.Validated;
-import com.revopoint.ai.agent.bmsys.common.idempotent.annotation.RepeatSubmit;
-import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
-import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
-import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
 import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
-import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
 import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
-import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
-import com.revopoint.ai.agent.bmsys.system.domain.bo.SysClientBo;
-import com.revopoint.ai.agent.bmsys.system.service.ISysClientService;
+import com.revopoint.ai.agent.bmsys.common.idempotent.annotation.RepeatSubmit;
+import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
+import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
+import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
+import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
+import com.revopoint.ai.agent.bmsys.system.domain.bo.SysClientBo;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.SysClientVo;
+import com.revopoint.ai.agent.bmsys.system.service.ISysClientService;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 /**
  * 客户端管理
  *

@@ -10,6 +10,7 @@ RUN mkdir -p /logs  \
 WORKDIR /cloud
 
 ENV SERVER_PORT=10021 \
+    XXL_EXECUTOR_PORT=10022 \
     SERVICE_NAME="revopoint-ai-agent" \
     # JASYPT参数加密的密钥
     JASYPT_PASSWORD="Revopoint^3d_Bmsys" \
@@ -28,12 +29,14 @@ ENV SERVER_PORT=10021 \
 
 # 暴露web端口
 EXPOSE ${SERVER_PORT}
+EXPOSE ${XXL_EXECUTOR_PORT}
 
 ADD base-bmsys-admin/target/${SERVICE_NAME}.jar ./${SERVICE_NAME}.jar
 
 ENTRYPOINT java \
            -Xmx${JVM_XMX} -Xms${JVM_XMS} -Xss${JVM_XSS} ${JAVA_OPTS}  \
            -Djava.security.egd=file:/dev/./urandom -Dserver.port=${SERVER_PORT} \
+           -Dxxl.job.executor.port=${XXL_EXECUTOR_PORT} \
            -Dspring.profiles.active=${SPRING_PROFILES_ACTIVE} \
            -Djasypt.encryptor.password="${JASYPT_PASSWORD}" \
            # 配置日志信息

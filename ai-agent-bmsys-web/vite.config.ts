@@ -19,7 +19,7 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue']
     },
     build: {
-      outDir: 'dist/ai-agent-' + env.VITE_APP_CLOUD_VERSION.replace(/\./g, '_')
+      outDir: 'dist'
     },
     // https://cn.vitejs.dev/config/#resolve-extensions
     plugins: createPlugins(env, command === 'build'),

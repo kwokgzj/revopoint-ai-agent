@@ -90,29 +90,34 @@
       <el-table v-loading="loading" :data="agentappList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!-- <el-table-column v-if="true" label="主键ID" align="center" prop="id" /> -->
-        <el-table-column label="APPID" align="center" prop="appId" />
-        <el-table-column label="APP秘钥" align="center" prop="appSecret">
+        <el-table-column label="APPID" align="center" prop="appId" width="180" />
+        <el-table-column label="APP秘钥" align="center" prop="appSecret" width="80">
           <template #default="scope">
             <el-tooltip :content="scope.row.appSecret" placement="top">
               <el-button type="text" @click="copy(scope.row.appSecret)">复制</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label="Jwt公钥" align="center" prop="appJwtPubKey">
+        <el-table-column label="Jwt公钥" align="center" prop="appJwtPubKey" width="80">
           <template #default="scope">
             <el-tooltip :content="scope.row.appJwtPubKey" placement="top">
               <el-button type="text" @click="copy(scope.row.appJwtPubKey)">复制</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label="Jwt私钥" align="center" prop="appJwtPrivKey">
+        <el-table-column label="Jwt私钥" align="center" prop="appJwtPrivKey" width="80">
           <template #default="scope">
             <el-tooltip :content="scope.row.appJwtPrivKey" placement="top">
               <el-button type="text" @click="copy(scope.row.appJwtPrivKey)">复制</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label="名称" align="center" prop="title" />
+        <el-table-column label="logo" align="center" prop="logo" width="100">
+          <template #default="scope">
+            <image-preview :src="scope.row.logo" :width="50" :height="50" />
+          </template>
+        </el-table-column>
+        <el-table-column label="名称" align="center" prop="title" width="180" />
         <el-table-column label="描述" align="center" prop="description" />
         <el-table-column label="链接" align="center" prop="url" />
         <el-table-column label="类型" align="center" prop="type">
@@ -203,9 +208,9 @@
             <el-option label="链接" value="link" />
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="logo" prop="logo">
-          <el-input v-model="form.logo" placeholder="logo" />
-        </el-form-item> -->
+        <el-form-item label="logo" prop="logo">
+          <el-input v-model="form.logo" placeholder="输入logo完整图片路径" />
+        </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" placeholder="请输入备注" />
         </el-form-item>

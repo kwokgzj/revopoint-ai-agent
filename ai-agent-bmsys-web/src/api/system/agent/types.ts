@@ -5,6 +5,11 @@ export interface AgentVO {
   id: number;
 
   /**
+   * logo
+   * */
+  logo?: string;
+
+  /**
    * 智能体ID
    */
   appId?: string | number;

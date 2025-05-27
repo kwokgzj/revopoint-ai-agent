@@ -15,6 +15,7 @@
       <el-col v-for="(item, index) in filteredAgentList" :key="index" :xs="24" :sm="12" :md="8" :lg="6">
         <el-card class="agent-card" shadow="hover" @click="handleAgentClick(item)">
           <div class="agent-card-content">
+            <image-preview :src="item.logo" :width="50" :height="50" />
             <div class="agent-info">
               <h3 class="agent-title" :title="item.title">{{ item.title }}</h3>
               <!-- <div class="agent-type">
@@ -203,8 +204,6 @@ const handleAgentClick = (item: AgentVO) => {
   }
 
   .agent-card {
-    height: 120px;
-    margin-bottom: 20px;
     transition: transform 0.3s;
     cursor: pointer;
 
@@ -214,18 +213,15 @@ const handleAgentClick = (item: AgentVO) => {
 
     .agent-card-content {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       height: 100%;
-    }
-
-    .agent-icon {
-      margin-bottom: 15px;
-      text-align: center;
     }
 
     .agent-info {
       flex: 1;
       display: flex;
+      height: 100%;
+      margin-left: 20px;
       flex-direction: column;
     }
 

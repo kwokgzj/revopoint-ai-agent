@@ -97,7 +97,7 @@
           </template>
         </el-table-column>
         <el-table-column label="名称" align="center" prop="title" />
-        <el-table-column label="描述" align="center" prop="description" />
+        <el-table-column label="描述" align="center" prop="description" :show-overflow-tooltip="true" />
         <el-table-column label="链接" align="center" prop="url" width="180" :show-overflow-tooltip="true" />
         <el-table-column label="类型" align="center" prop="type" width="80">
           <template #default="scope">

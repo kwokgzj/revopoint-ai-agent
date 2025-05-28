@@ -11,7 +11,7 @@
       v-if="error"
       :title="error.message || '加载失败'"
       type="error"
-      description="无法加载聊天界面，请检查网络连接或联系管理员"
+      description="无法加载智能体界面，请检查网络连接或联系管理员"
       show-icon
       center
       :closable="false"
@@ -19,13 +19,13 @@
     >
       <template #default>
         <div class="error-content">
-          <p class="error-description">无法加载聊天界面，请检查网络连接或联系管理员</p>
+          <p class="error-description">无法加载智能体界面，请检查网络连接或联系管理员</p>
           <el-button type="primary" @click="retryLoading">重试</el-button>
         </div>
       </template>
     </el-alert>
 
-    <!-- 内嵌一个iframe，显示聊天内容，不使用position:absolute，适配布局 -->
+    <!-- 内嵌一个iframe，显示智能体内容，不使用position:absolute，适配布局 -->
     <iframe
       v-show="iframeUrl && !loading && !error"
       :src="iframeUrl"
@@ -48,7 +48,7 @@ const error = ref(null);
 const iframeLoading = ref(true); // 新增iframe加载状态
 const route = useRoute();
 
-// 加载聊天URL和密钥
+// 加载智能体URL和密钥
 const loadChatUrl = async () => {
   console.log('iframeUrl.value', iframeUrl.value);
   if (iframeUrl.value) {
@@ -64,33 +64,33 @@ const loadChatUrl = async () => {
     const appcode = route.params.appcode;
     console.log('appcode', appcode);
 
-    // 调用API获取聊天页面的URL和密钥
+    // 调用API获取智能体页面的URL和密钥
     const appcodeStr = Array.isArray(appcode) ? appcode[0] : appcode;
     const { data } = await getChatUrlAndSecret(appcodeStr);
     console.log('data', data);
 
     if (!data) {
-      throw new Error('获取聊天URL失败，服务器返回空数据');
+      throw new Error('获取智能体URL失败，服务器返回空数据');
     }
 
     iframeUrl.value = data;
     // 成功消息移到iframe加载完成后显示
     ElMessage({
       type: 'success',
-      message: '秘钥获取成功，正在加载聊天界面',
-      duration: 3000
+      message: '秘钥获取成功，正在加载智能体界面',
+      duration: 1000
     });
 
     // 修改页面标题为route传参的title
     const pageTitle = route.query.title;
     const pageTitleStr = Array.isArray(pageTitle) ? pageTitle[0] : pageTitle;
-    document.title = (pageTitleStr ? decodeURIComponent(pageTitleStr) : '聊天界面') + ' - Revopoint智能体管理系统';
+    document.title = (pageTitleStr ? decodeURIComponent(pageTitleStr) : '') + ' - Revopoint智能体管理系统';
   } catch (err) {
     console.error('Error fetching chat URL:', err);
     error.value = err;
     ElMessage({
       type: 'error',
-      message: '聊天界面加载失败',
+      message: '智能体界面加载失败',
       duration: 3000
     });
     iframeLoading.value = false;

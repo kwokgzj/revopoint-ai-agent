@@ -71,7 +71,7 @@
             <el-button v-hasPermi="['system:agentapp:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:agentapp:edit']" type="primary" plain icon="User" :disabled="multiple" @click="handleBatchAuth"
+            <el-button v-hasPermi="['system:agentapp:edit']" type="primary" plain icon="User" :disabled="multiple" @click="handleBatchAuth"
               >批量授权</el-button
             >
           </el-col>

@@ -91,6 +91,38 @@
         <el-table-column type="selection" width="55" align="center" />
         <!-- <el-table-column v-if="true" label="主键ID" align="center" prop="id" /> -->
         <el-table-column label="APPID" align="center" prop="appId" width="180" />
+        <el-table-column label="logo" align="center" prop="logo" width="100">
+          <template #default="scope">
+            <image-preview :src="scope.row.logo" :width="50" :height="50" />
+          </template>
+        </el-table-column>
+        <el-table-column label="名称" align="center" prop="title" />
+        <el-table-column label="描述" align="center" prop="description" />
+        <el-table-column label="链接" align="center" prop="url" width="180" :show-overflow-tooltip="true" />
+        <el-table-column label="类型" align="center" prop="type" width="80">
+          <template #default="scope">
+            <el-tag v-if="scope.row.type === 'link'" type="success" size="small">链接</el-tag>
+            <el-tag v-else type="warning" size="small">未知</el-tag>
+          </template>
+        </el-table-column>
+        <!-- <el-table-column label="logo" align="center" prop="logo" width="100">
+          <template #default="scope">
+            <image-preview :src="scope.row.logo" :width="50" :height="50" />
+          </template>
+        </el-table-column> -->
+        <el-table-column label="备注" align="center" prop="remark" width="80" :show-overflow-tooltip="true" />
+        <el-table-column label="状态" align="center" prop="status" width="80">
+          <template #default="scope">
+            <el-tag v-if="scope.row.status === 'N'" type="success" size="small">正常</el-tag>
+            <el-tag v-else-if="scope.row.status === 'D'" type="danger" size="small">禁用</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="身份参数" align="center" prop="tokenParamKey" width="80" :show-overflow-tooltip="true" />
+        <el-table-column label="创建日期" align="center" prop="createTime" width="180">
+          <template #default="scope">
+            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
+          </template>
+        </el-table-column>
         <el-table-column label="APP秘钥" align="center" prop="appSecret" width="80">
           <template #default="scope">
             <el-tooltip :content="scope.row.appSecret" placement="top">
@@ -105,46 +137,14 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label="Jwt私钥" align="center" prop="appJwtPrivKey" width="80">
+        <!-- <el-table-column label="Jwt私钥" align="center" prop="appJwtPrivKey" width="80">
           <template #default="scope">
             <el-tooltip :content="scope.row.appJwtPrivKey" placement="top">
               <el-button type="text" @click="copy(scope.row.appJwtPrivKey)">复制</el-button>
             </el-tooltip>
           </template>
-        </el-table-column>
-        <el-table-column label="logo" align="center" prop="logo" width="100">
-          <template #default="scope">
-            <image-preview :src="scope.row.logo" :width="50" :height="50" />
-          </template>
-        </el-table-column>
-        <el-table-column label="名称" align="center" prop="title" width="180" />
-        <el-table-column label="描述" align="center" prop="description" />
-        <el-table-column label="链接" align="center" prop="url" />
-        <el-table-column label="类型" align="center" prop="type">
-          <template #default="scope">
-            <el-tag v-if="scope.row.type === 'link'" type="success" size="small">链接</el-tag>
-            <el-tag v-else type="warning" size="small">未知</el-tag>
-          </template>
-        </el-table-column>
-        <!-- <el-table-column label="logo" align="center" prop="logo" width="100">
-          <template #default="scope">
-            <image-preview :src="scope.row.logo" :width="50" :height="50" />
-          </template>
         </el-table-column> -->
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="状态" align="center" prop="status">
-          <template #default="scope">
-            <el-tag v-if="scope.row.status === 'N'" type="success" size="small">正常</el-tag>
-            <el-tag v-else-if="scope.row.status === 'D'" type="danger" size="small">禁用</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="身份参数" align="center" prop="tokenParamKey" />
-        <el-table-column label="创建日期" align="center" prop="createTime" width="180">
-          <template #default="scope">
-            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="80">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
               <el-button v-hasPermi="['system:agentapp:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
@@ -165,7 +165,7 @@
           <el-form-item label="APPID" prop="appId">
             <el-input v-model="form.appId" :disabled="true" placeholder="请输入APPID" />
           </el-form-item>
-          <el-form-item label="APP秘钥" prop="appSecret">
+          <!-- <el-form-item label="APP秘钥" prop="appSecret">
             <el-input v-model="form.appSecret" :disabled="true" placeholder="请输入APP秘钥" />
           </el-form-item>
           <el-form-item label="Jwt公钥" prop="appJwtPubKey">
@@ -173,7 +173,7 @@
           </el-form-item>
           <el-form-item label="Jwt私钥" prop="appJwtPrivKey">
             <el-input v-model="form.appJwtPrivKey" :disabled="true" placeholder="请输入Jwt私钥" />
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="部门权限" prop="departmentPrivileges">
             <el-tree-select
               v-model="form.departmentPrivileges"

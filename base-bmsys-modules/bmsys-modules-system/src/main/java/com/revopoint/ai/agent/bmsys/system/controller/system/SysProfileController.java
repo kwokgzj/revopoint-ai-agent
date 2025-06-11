@@ -81,13 +81,13 @@ public class SysProfileController extends BaseController {
     @PutMapping("/updatePwd")
     public R<Void> updatePwd(@Validated @RequestBody SysUserPasswordBo bo) {
         SysUserVo user = userService.selectUserById(LoginHelper.getUserId());
-        String password = user.getPassword();
-        if (!BCrypt.checkpw(bo.getOldPassword(), password)) {
-            return R.fail("修改密码失败，旧密码错误");
-        }
-        if (BCrypt.checkpw(bo.getNewPassword(), password)) {
-            return R.fail("新密码不能与旧密码相同");
-        }
+//        String password = user.getPassword();
+//        if (!BCrypt.checkpw(bo.getOldPassword(), password)) {
+//            return R.fail("修改密码失败，旧密码错误");
+//        }
+//        if (BCrypt.checkpw(bo.getNewPassword(), password)) {
+//            return R.fail("新密码不能与旧密码相同");
+//        }
 
         if (userService.resetUserPwd(user.getUserId(), BCrypt.hashpw(bo.getNewPassword())) > 0) {
             return R.ok();
@@ -103,19 +103,19 @@ public class SysProfileController extends BaseController {
     @Log(title = "用户头像", businessType = BusinessType.UPDATE)
     @PostMapping(value = "/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public R<AvatarVo> avatar(@RequestPart("avatarfile") MultipartFile avatarfile) {
-        if (!avatarfile.isEmpty()) {
-            String extension = FileUtil.extName(avatarfile.getOriginalFilename());
-            if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {
-                return R.fail("文件格式不正确，请上传" + Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION) + "格式");
-            }
-            // TODO
-            String avatar = "";
-            if (userService.updateUserAvatar(LoginHelper.getUserId(), 1L)) {
-                AvatarVo avatarVo = new AvatarVo();
-                avatarVo.setImgUrl(avatar);
-                return R.ok(avatarVo);
-            }
-        }
+//        if (!avatarfile.isEmpty()) {
+//            String extension = FileUtil.extName(avatarfile.getOriginalFilename());
+//            if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {
+//                return R.fail("文件格式不正确，请上传" + Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION) + "格式");
+//            }
+//            // TODO
+//            String avatar = "";
+//            if (userService.updateUserAvatar(LoginHelper.getUserId(), 1L)) {
+//                AvatarVo avatarVo = new AvatarVo();
+//                avatarVo.setImgUrl(avatar);
+//                return R.ok(avatarVo);
+//            }
+//        }
         return R.fail("上传图片异常，请联系管理员");
     }
 }

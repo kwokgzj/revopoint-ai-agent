@@ -366,6 +366,12 @@ public class UserSyncServiceImpl implements UserSyncService {
                     needUpdateSysUser = true;
                 }
 
+                // 更新头像
+                if (!StrUtil.equals(sysUser.getAvatar(), dingUser.getAvatar())) {
+                    sysUser.setAvatar(dingUser.getAvatar());
+                    needUpdateSysUser = true;
+                }
+
                 // 根据钉钉用户的激活状态更新系统用户状态
                 String newSysStatus = dingUser.getActive() ? "0" : "1";
                 if (!StrUtil.equals(sysUser.getStatus(), newSysStatus)) {
@@ -398,6 +404,7 @@ public class UserSyncServiceImpl implements UserSyncService {
         sysUser.setUserId(snowflakeIdGenerator());
         sysUser.setUserName(generateUserName(dingUser));
         sysUser.setNickName(dingUser.getName());
+        sysUser.setAvatar(dingUser.getAvatar());
         sysUser.setUserType("dingtalk_user");
         sysUser.setDeptId(convertDeptIdListToString(dingUser.getDeptIdList()));
         sysUser.setPhonenumber(dingUser.getMobile());
@@ -408,8 +415,13 @@ public class UserSyncServiceImpl implements UserSyncService {
         sysUser.setCreateBy(LoginHelper.getUserId());
         sysUser.setUpdateBy(LoginHelper.getUserId());
 
-        // 设置默认密码（实际应用中应该使用更安全的方式）
-        sysUser.setPassword(BCrypt.hashpw(sysConfigService.selectConfigByKey("sys.user.initPassword"))); // 加密后的默认密码
+        // 设置默认密码
+        String initPassword = sysConfigService.selectConfigByKey("sys.user.initPassword");
+        if ("__RANDOM__]".equals(initPassword)) {
+            log.info("使用随机生成的密码");
+            initPassword = IdUtil.simpleUUID().substring(0, 16); // 生成16位随机密码
+        }
+        sysUser.setPassword(BCrypt.hashpw(initPassword)); // 加密后的默认密码
 
         // 创建钉钉用户
         DingtalkUser dingUserEntity = new DingtalkUser();
@@ -447,13 +459,13 @@ public class UserSyncServiceImpl implements UserSyncService {
      */
     private String generateUserName(OapiV2UserListResponse.ListUserResponse dingUser) {
         String uname = dingUser.getJobNumber();
-        if (uname == null){
+        if (uname == null) {
             uname = dingUser.getMobile();
         }
-        if (uname == null){
+        if (uname == null) {
             uname = dingUser.getEmail();
         }
-        if (uname == null){
+        if (uname == null) {
             uname = dingUser.getUserid();
         }
         return uname;

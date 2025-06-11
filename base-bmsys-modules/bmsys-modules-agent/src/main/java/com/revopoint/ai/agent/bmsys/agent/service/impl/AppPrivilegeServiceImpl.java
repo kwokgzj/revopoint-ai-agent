@@ -129,7 +129,7 @@ public class AppPrivilegeServiceImpl implements AppPrivilegeService {
      * @param toDeleteIds
      */
     @Override
-    public void deletePrivilegesByAppId(List<String> toDeleteIds) {
+    public void deletePrivilegesByAppCode(List<String> toDeleteIds) {
         baseMapper.delete(
                 new LambdaQueryWrapper<AppPrivilege>()
                         .in(AppPrivilege::getAppCode, toDeleteIds)

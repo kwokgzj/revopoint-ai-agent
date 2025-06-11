@@ -60,5 +60,5 @@ public interface AppPrivilegeService {
      *
      * @param toDeleteIds
      */
-    void deletePrivilegesByAppId(List<String> toDeleteIds);
+    void deletePrivilegesByAppCode(List<String> toDeleteIds);
 }

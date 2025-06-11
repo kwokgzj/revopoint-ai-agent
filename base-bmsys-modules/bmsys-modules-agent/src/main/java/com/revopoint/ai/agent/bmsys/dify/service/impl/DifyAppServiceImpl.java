@@ -195,7 +195,12 @@ public class DifyAppServiceImpl implements DifyAppService {
                     .collect(Collectors.toSet());
 
             // 删除在数据库中存在但在Dify平台上已不存在的应用
-            List<String> toDeleteIds = dbApps.stream()
+            List<Long> toDeleteIds = dbApps.stream()
+                    .filter(dbApp -> !difyAppIds.contains(dbApp.getAppId()))
+                    .map(DifyApp::getId)
+                    .collect(Collectors.toList());
+
+            List<String> toDeleteCodes = dbApps.stream()
                     .filter(dbApp -> !difyAppIds.contains(dbApp.getAppId()))
                     .map(DifyApp::getAppCode)
                     .collect(Collectors.toList());
@@ -204,7 +209,7 @@ public class DifyAppServiceImpl implements DifyAppService {
                 log.info("删除已不存在的智能体, 数量: {}, ids: {}", toDeleteIds.size(), toDeleteIds);
                 baseMapper.deleteBatchIds(toDeleteIds);
                 // 删除权限
-                privilegeService.deletePrivilegesByAppId(toDeleteIds);
+                privilegeService.deletePrivilegesByAppCode(toDeleteCodes);
             }
 
             // 如果dify平台没有应用，直接返回
@@ -223,7 +228,7 @@ public class DifyAppServiceImpl implements DifyAppService {
             }
             log.info("工作空间[{}]智能体同步完成", workspace);
         } catch (Exception e) {
-            log.error("同步工作空间[{}]智能体列表失败: {}", workspace, e.getMessage());
+            log.error("同步工作空间[{}]智能体列表失败: {}", workspace, ExceptionUtil.stacktraceToString(e));
             throw new ServiceException("同步智能体列表失败");
         }
     }

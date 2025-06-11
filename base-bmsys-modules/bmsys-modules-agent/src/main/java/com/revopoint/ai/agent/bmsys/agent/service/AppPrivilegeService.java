@@ -56,9 +56,9 @@ public interface AppPrivilegeService {
     boolean updatePrivileges(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges, String appType);
 
     /**
-     * 批量删除智能体权限（通过dify app的主键）
+     * 批量删除智能体权限（通过dify app的code）
      *
      * @param toDeleteIds
      */
-    void deletePrivilegesByAppId(List<Long> toDeleteIds);
+    void deletePrivilegesByAppId(List<String> toDeleteIds);
 }

@@ -195,9 +195,9 @@ public class DifyAppServiceImpl implements DifyAppService {
                     .collect(Collectors.toSet());
 
             // 删除在数据库中存在但在Dify平台上已不存在的应用
-            List<Long> toDeleteIds = dbApps.stream()
+            List<String> toDeleteIds = dbApps.stream()
                     .filter(dbApp -> !difyAppIds.contains(dbApp.getAppId()))
-                    .map(DifyApp::getId)
+                    .map(DifyApp::getAppCode)
                     .collect(Collectors.toList());
 
             if (!toDeleteIds.isEmpty()) {

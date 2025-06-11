@@ -42,9 +42,9 @@ public class JwtProperties {
 
 
     /**
-     * 默认过期时间（毫秒），默认1小时
+     * 默认过期时间（毫秒），默认24小时
      */
-    private long defaultExpireTime = 60 * 60 * 1000;
+    private long defaultExpireTime = 24 *60 * 60 * 1000;
 
     /**
      * 默认受众，用于验证令牌的预期接收者

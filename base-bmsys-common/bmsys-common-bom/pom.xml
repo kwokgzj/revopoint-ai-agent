@@ -91,6 +91,12 @@
                 <version>${revision}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.revopoint.ai.agent.bmsys</groupId>
+                <artifactId>bmsys-modules-ai-client</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 

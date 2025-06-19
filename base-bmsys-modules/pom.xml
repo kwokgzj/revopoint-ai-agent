@@ -18,6 +18,7 @@
     <modules>
         <module>bmsys-modules-system</module>
         <module>bmsys-modules-agent</module>
+        <module>bmsys-modules-ai-client</module>
         <!--        <module>bmsys-modules-user</module>-->
 <!--        <module>bmsys-modules-global</module>-->
     </modules>

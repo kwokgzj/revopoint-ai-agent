@@ -19,11 +19,11 @@
 
 package com.revopoint.ai.agent.bmsys.system;
 
-import com.revopoint.ai.agent.bmsys.system.dify.config.DifyConfig;
-import com.revopoint.ai.agent.bmsys.system.dify.domain.App;
-import com.revopoint.ai.agent.bmsys.system.dify.domain.AppInfo;
-import com.revopoint.ai.agent.bmsys.system.dify.domain.Workspace;
-import com.revopoint.ai.agent.bmsys.system.dify.service.DifyService;
+import com.revopoint.ai.agent.bmsys.dify.config.DifyConfig;
+import com.revopoint.ai.agent.bmsys.dify.domain.App;
+import com.revopoint.ai.agent.bmsys.dify.domain.AppInfo;
+import com.revopoint.ai.agent.bmsys.dify.domain.Workspace;
+import com.revopoint.ai.agent.bmsys.dify.service.DifyService;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

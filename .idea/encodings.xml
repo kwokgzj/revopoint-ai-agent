@@ -12,6 +12,8 @@
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-satoken/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-web/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-bmsys-modules/bmsys-modules-agent/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-bmsys-modules/bmsys-modules-ai-client/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-modules/bmsys-modules-system/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-modules/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />

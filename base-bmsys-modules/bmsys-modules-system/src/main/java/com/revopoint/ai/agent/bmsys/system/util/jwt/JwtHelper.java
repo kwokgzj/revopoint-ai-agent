@@ -20,6 +20,7 @@ package com.revopoint.ai.agent.bmsys.system.util.jwt;
 
 
 import io.jsonwebtoken.*;
+import lombok.NoArgsConstructor;
 import org.springframework.util.StringUtils;
 
 import java.security.KeyFactory;
@@ -39,6 +40,7 @@ import java.util.Map;
  * @author zhangjian
  * @date 2025/04/28 10:18
  **/
+@NoArgsConstructor
 public class JwtHelper {
 
     private JwtProperties jwtProperties;

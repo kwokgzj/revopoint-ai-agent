@@ -121,6 +121,7 @@
                     <include>banner.txt</include>
                     <include>application.yaml</include>
                     <include>application-dev.yaml</include>
+                    <include>application-test.yaml</include>
                     <include>sharding-dev.yaml</include>
                 </includes>
             </resource>

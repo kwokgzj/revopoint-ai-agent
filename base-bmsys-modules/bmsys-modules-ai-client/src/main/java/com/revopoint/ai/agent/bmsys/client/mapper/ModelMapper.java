@@ -1,7 +1,7 @@
 package com.revopoint.ai.agent.bmsys.client.mapper;
 
 import com.revopoint.ai.agent.bmsys.client.domain.Model;
-import com.revopoint.ai.agent.bmsys.client.domain.vo.ModelVo;
+import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.mapper.BaseMapperPlus;
 
 /**

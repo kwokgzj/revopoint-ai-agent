@@ -1,4 +1,4 @@
-package com.revopoint.ai.agent.bmsys.client.domain.vo;
+package com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo;
 
 import java.util.ArrayList;
 import java.util.Arrays;

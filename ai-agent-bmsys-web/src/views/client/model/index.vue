@@ -232,8 +232,8 @@ const data = reactive<PageData<ModelForm, ModelQuery>>({
     icon: [{ required: true, message: '模型图标URL地址不能为空', trigger: 'blur' }],
     description: [{ required: true, message: '模型功能描述不能为空', trigger: 'blur' }],
     contextSize: [{ required: true, message: '上下文窗口大小不能为空', trigger: 'blur' }],
-    type: [{ required: true, message: '模型类型不能为空', trigger: 'blur' }],
-    abilityList: [{ required: true, message: '模型能力不能为空', trigger: 'change' }]
+    type: [{ required: true, message: '模型类型不能为空', trigger: 'blur' }]
+    // abilityList: [{ required: true, message: '模型能力不能为空', trigger: 'change' }]
   }
 });
 

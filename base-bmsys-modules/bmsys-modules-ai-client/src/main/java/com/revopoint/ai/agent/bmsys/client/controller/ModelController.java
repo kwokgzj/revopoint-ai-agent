@@ -2,6 +2,7 @@ package com.revopoint.ai.agent.bmsys.client.controller;
 
 import java.util.List;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
@@ -17,8 +18,8 @@ import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
 import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
 import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
 import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
-import com.revopoint.ai.agent.bmsys.client.domain.vo.ModelVo;
-import com.revopoint.ai.agent.bmsys.client.domain.bo.ModelBo;
+import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
+import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo.ModelBo;
 import com.revopoint.ai.agent.bmsys.client.service.IModelService;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 
@@ -44,7 +45,15 @@ public class ModelController extends BaseController {
     public TableDataInfo<ModelVo> list(ModelBo bo, PageQuery pageQuery) {
         return modelService.queryPageList(bo, pageQuery);
     }
-    @SaCheckPermission("system:model:list")
+
+    /**
+     * 获取所有模型列表
+     * 对客户端提供的接口
+     *
+     * @param bo
+     * @return
+     */
+    @SaCheckLogin
     @GetMapping("")
     public R<List<ModelVo>> listAll(ModelBo bo) {
         List<ModelVo> modelVoList = modelService.queryList(bo);
@@ -70,7 +79,7 @@ public class ModelController extends BaseController {
     @SaCheckPermission("system:model:query")
     @GetMapping("/{id}")
     public R<ModelVo> getInfo(@NotNull(message = "主键不能为空")
-                                     @PathVariable Long id) {
+                              @PathVariable Long id) {
         return R.ok(modelService.queryById(id));
     }
 

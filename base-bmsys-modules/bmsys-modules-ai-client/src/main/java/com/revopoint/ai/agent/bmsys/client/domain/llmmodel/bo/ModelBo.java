@@ -1,4 +1,4 @@
-package com.revopoint.ai.agent.bmsys.client.domain.bo;
+package com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo;
 
 import com.revopoint.ai.agent.bmsys.client.domain.Model;
 import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;

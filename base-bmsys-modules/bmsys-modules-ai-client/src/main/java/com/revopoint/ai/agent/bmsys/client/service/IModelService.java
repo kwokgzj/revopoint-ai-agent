@@ -1,7 +1,7 @@
 package com.revopoint.ai.agent.bmsys.client.service;
 
-import com.revopoint.ai.agent.bmsys.client.domain.vo.ModelVo;
-import com.revopoint.ai.agent.bmsys.client.domain.bo.ModelBo;
+import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
+import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo.ModelBo;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 

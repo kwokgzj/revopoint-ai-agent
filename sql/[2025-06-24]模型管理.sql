@@ -23,9 +23,13 @@ VALUES
 
 
 
+-- 主菜单
+INSERT INTO sys_menu (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query_param`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_dept`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1937809650359001090, '客户端管理', 0, 50, '/client-manage', NULL, NULL, 1, 0, 'M', '0', '0', NULL, 'category', NULL, NULL, '2025-06-25 17:46:38', NULL, '2025-06-25 17:46:38', '');
+
+
 -- 菜单 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)
-values(1937082211511316481, '模型管理', '1', '1', 'model', 'system/model/index', 1, 0, 'C', '0', '0', 'system:model:list', 'model', 103, 1, sysdate(), null, null, '模型管理菜单');
+values(1937082211511316481, '模型管理', '1937809650359001090', '1', 'model', 'system/model/index', 1, 0, 'C', '0', '0', 'system:model:list', 'model', 103, 1, sysdate(), null, null, '模型管理菜单');
 
 -- 按钮 SQL
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_dept, create_by, create_time, update_by, update_time, remark)

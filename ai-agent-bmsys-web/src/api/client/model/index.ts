@@ -1,6 +1,6 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import { ModelVO, ModelForm, ModelQuery } from '@/api/system/model/types';
+import { ModelVO, ModelForm, ModelQuery } from '@/api/client/model/types';
 
 /**
  * 查询模型管理列表

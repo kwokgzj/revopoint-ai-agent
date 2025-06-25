@@ -1,17 +1,27 @@
 --- # 监控中心配置
 spring.boot.admin.client:
   # 增加客户端开关
-  enabled: true
-  url: http://192.168.10.152:40001/admin-monitor
+  enabled: false
+  url: http://192.168.10.153:40001/admin-monitor
   username: revopoint-monitor
   password: Revopoint3D@monitor
-
+  instance:
+    name: ${spring.application.name}
+    service-host-type: ip
+    service-url: http://192.168.10.153:${server.port}
+    service-path: ${management.endpoints.web.base-path}
+    service-base-url: ${spring.boot.admin.client.instance.service-url}${server.servlet.context-path}
+    management-base-url: ${spring.boot.admin.client.instance.service-base-url}
+    metadata:
+      active: ${spring.profiles.active}
+      app-name: ${spring.application.name}
+      cloud_version: ${CLOUD_VERSION:0.0.0.000}
 
 --- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
 spring.data:
   redis:
     # 地址
-    host: 192.168.10.152
+    host: 192.168.10.153
     # 端口，默认为6379
     port: 6379
     # 数据库索引
@@ -24,28 +34,17 @@ spring.data:
     ssl.enabled: false
 
 
---- # 数据源配置
-# 若使用sharding-jdbc请将下面取消注释并把sharding-jdbc配置文件放在resources目录下
-#spring.datasource:
-#    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
-#    url: jdbc:shardingsphere:classpath:sharding-${spring.profiles.active}.yaml
-#    hikari:
-#      keepalive-time: 60000
-#      max-lifetime: 1500000
-#      maximum-pool-size: 10
-#      minimum-idle: 1
-
 # 数据源配置（单数据源）Hikari
 spring.datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.10.152:3306/dev_ai_agent_bmsys?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
-    username: dev_ai_agent_bmsys
-    password: Revopoint_Dev1234
-    hikari:
-      keepalive-time: 60000
-      max-lifetime: 1500000
-      maximum-pool-size: 10
-      minimum-idle: 1
+  driver-class-name: com.mysql.cj.jdbc.Driver
+  url: jdbc:mysql://192.168.10.153:3306/revopoint_ai_agent_test?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
+  username: test_ai_agent_bmsys
+  password: Revopoint_Test1234
+  hikari:
+    keepalive-time: 60000
+    max-lifetime: 1500000
+    maximum-pool-size: 10
+    minimum-idle: 1
 
 --- # 一些自定义的配置
 revopoint:
@@ -64,40 +63,24 @@ jasypt:
 # Sa-Token配置
 sa-token:
   # jwt秘钥
-  jwt-secret-key: H9E4ny#&FH4!S3wzwm#0Gg#B$rKFt4&i
+  jwt-secret-key: a1E4ny#&FH4!S3wzwm#0Gg#B$rKFt4&K
 
-
-# Dify配置-local
-#dify:
-#  admin-api-key: vH&Sv8#1NGMp&Dj8eM4BBggSBeu%GVGC
-#  base-api-url: http://127.0.0.1:5001
-#  base-web-url: http://127.0.0.1:3000
-#  default-work-space-id: 8a215a80-1044-41f3-958d-eb05d1fd0152
-#  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
-
-# Dify配置 - 153
-#dify:
-#  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
-#  base-api-url: http://192.168.10.153:9880
-#  base-web-url: http://192.168.10.153:9880
-#  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
-#  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
 
 # Dify配置
 dify:
-  admin-api-key: ENC(NbGUXiz1INoovGfmkh0cru7lHRS33EN6i0B3GLec1qANuNre46HJQLtaw6p+K4GOTAXPUSdkwIutpOFQ7cKQmxyU78Pls7awbKGJGhw0hUS1utnNiEAxp8A+Bh/2VoWY)
-  base-api-url: http://192.168.2.21:5080
-  base-web-url: http://dify.i.ai.chishine3d.com:5080
-  default-work-space-id: f889f8e4-d6df-4cb3-8c8b-28c54a7dcfb7
-  chat-aes-key: ENC(4oJPE+tzrFuhSoI7gc7G64Hec4f2Ds2Q+5kIQoOBGpuX0wPQV1coUjY9Yt2QLUu7xV5xhN39IPY=)
+  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
+  base-api-url: http://192.168.10.153:9880
+  base-web-url: http://192.168.10.153:9880
+  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
+  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
+
 
 dingtalk:
   app-key: dingibplvuvff3cmxszt
   app-secret: kUPiI6rsZJcABRie4DB6hgZ290olFouectRP0lXJuUJZs-wU1K46H-MKJODEPNnV
-  login-page: http://localhost:19887/login
+  login-page: http://192.168.10.153/ai-agent/login
 
 r.n: revopoint-cloud
-
 
 
 # xxl-job配置
@@ -115,4 +98,3 @@ xxl:
       port: 10022
       logpath: ${logging.file.name}/../job-executor-logs
       logretentiondays: 30
-

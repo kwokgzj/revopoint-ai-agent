@@ -56,6 +56,11 @@ public class ModelController extends BaseController {
     @SaCheckLogin
     @GetMapping("")
     public R<List<ModelVo>> listAll(ModelBo bo) {
+        if (bo == null) {
+            bo = new ModelBo();
+            // 查询正常状态的
+            bo.setStatus("N");
+        }
         List<ModelVo> modelVoList = modelService.queryList(bo);
         return R.ok(modelVoList);
     }

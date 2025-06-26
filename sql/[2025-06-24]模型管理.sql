@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS `model`;
-CREATE TABLE `model` (
+DROP TABLE IF EXISTS `llm_model`;
+CREATE TABLE `llm_model` (
  `id` BIGINT NOT NULL COMMENT '主键ID',
  `name` VARCHAR(64) NOT NULL COMMENT '模型名称（唯一标识），格式: 厂商-模型名-版本',
  `display_name` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '模型显示名称',
@@ -8,6 +8,8 @@ CREATE TABLE `model` (
  `context_size` INT UNSIGNED COMMENT '上下文窗口大小（单位：tokens）',
  `type` VARCHAR(100) NOT NULL DEFAULT 'chat' COMMENT '模型类型: chat-聊天模型，embeddings-嵌入模型,speech-文转语音输出,reranker-重排序',
  `abilities` VARCHAR(100) COMMENT '模型能力列表: functionCall-方法调用,reasoning-推理模型,vision-视觉模型  多个以,分隔',
+ `sort_order` int DEFAULT '100' COMMENT '排序号，越小越靠前',
+ `status` varchar(1) DEFAULT 'N' COMMENT '状态，N-正常，D-禁用',
  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
  PRIMARY KEY (`id`),

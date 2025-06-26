@@ -71,6 +71,15 @@
             <span v-else>-</span>
           </template>
         </el-table-column>
+        <el-table-column label="排序" align="center" prop="sortOrder" />
+        <el-table-column label="状态" align="center" prop="status">
+          <!-- N-正常，D-禁用-->
+          <template #default="scope">
+            <el-tag v-if="scope.row.status === 'N'" size="small" type="success">正常</el-tag>
+            <el-tag v-else-if="scope.row.status === 'D'" size="small" type="warning">禁用</el-tag>
+            <span v-else>-</span>
+          </template>
+        </el-table-column>
         <el-table-column label="创建时间" align="center" prop="createdAt" />
         <el-table-column label="更新时间" align="center" prop="updatedAt" />
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -118,6 +127,20 @@
         <el-form-item label="模型能力" prop="abilityList">
           <el-select v-model="form.abilityList" placeholder="请选择模型能力" multiple>
             <el-option v-for="item in modelAbilityList" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+
+        <!-- 排序-->
+        <el-form-item label="排序" prop="sortOrder">
+          <el-input v-model="form.sortOrder" placeholder="请输入排序" />
+        </el-form-item>
+
+        <!-- 状态 -->
+        <el-form-item label="状态" prop="status">
+          <el-select v-model="form.status" placeholder="请选择状态">
+            <!-- N-正常，D-禁用 -->
+            <el-option label="正常" value="N" />
+            <el-option label="禁用" value="D" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -205,6 +228,8 @@ const initFormData: ModelForm = {
   type: undefined,
   abilities: undefined,
   abilityList: [],
+  status: undefined,
+  sortOrder: undefined,
   createdAt: undefined,
   updatedAt: undefined
 };

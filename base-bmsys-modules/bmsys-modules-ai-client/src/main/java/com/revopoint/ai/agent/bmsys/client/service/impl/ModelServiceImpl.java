@@ -38,7 +38,7 @@ public class ModelServiceImpl implements IModelService {
      * @return 模型管理
      */
     @Override
-    public ModelVo queryById(Long id){
+    public ModelVo queryById(Long id) {
         return baseMapper.selectVoById(id);
     }
 
@@ -65,6 +65,7 @@ public class ModelServiceImpl implements IModelService {
     @Override
     public List<ModelVo> queryList(ModelBo bo) {
         LambdaQueryWrapper<Model> lqw = buildQueryWrapper(bo);
+        lqw.orderByAsc(Model::getSortOrder);
         return baseMapper.selectVoList(lqw);
     }
 
@@ -120,9 +121,9 @@ public class ModelServiceImpl implements IModelService {
      * 保存前的数据校验
      * 模型名称为唯一标识
      */
-    private void validEntityBeforeSave(Model entity){
+    private void validEntityBeforeSave(Model entity) {
         //TODO 做一些数据校验,如唯一约束
-        if (entity == null){
+        if (entity == null) {
             throw new ServiceException("实体数据不能为空");
         }
 
@@ -152,11 +153,12 @@ public class ModelServiceImpl implements IModelService {
      */
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
-        if(isValid){
+        if (isValid) {
             //TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteBatchIds(ids) > 0;
     }
+
     // 完整Service层示例
     private boolean isNameExist(String name) {
         return baseMapper.exists(Wrappers.<Model>lambdaQuery()

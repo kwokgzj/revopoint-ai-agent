@@ -15,7 +15,7 @@ import java.io.Serial;
  * @date 2025-06-23
  */
 @Data
-@TableName("model")
+@TableName("llm_model")
 public class Model implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
@@ -52,10 +52,25 @@ public class Model implements Serializable {
     private Integer contextSize;
 
     /**
-     * 模型类型: text/text2img/multimodal/embedding
+     * 模型类型: chat-聊天模型，embeddings-嵌入模型,speech-文转语音输出,reranker-重排序
      */
     private String type;
+
+    /**
+     * 模型能力列表: functionCall-方法调用,reasoning-推理模型,vision-视觉模型
+     */
     private String abilities;
+
+    /**
+     * 排序号，越小越靠前
+     */
+    private Integer sortOrder;
+
+    /**
+     * 状态，N-正常，D-禁用
+     */
+    private String status;
+
 
     /**
      * 创建时间

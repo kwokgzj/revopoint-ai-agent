@@ -8,9 +8,13 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.revopoint.ai.agent.bmsys.client.domain.Model;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
+import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
 import com.revopoint.ai.agent.bmsys.common.excel.annotation.ExcelDictFormat;
 import com.revopoint.ai.agent.bmsys.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.io.Serial;
@@ -78,6 +82,17 @@ public class ModelVo implements Serializable {
     private ArrayList<String> abilityList;
     @ExcelProperty(value = "模型能力")
     private String abilities;
+
+    /**
+     * 排序号，越小越靠前
+     */
+    private Integer sortOrder;
+
+    /**
+     * 状态，N-正常，D-禁用
+     */
+    private String status;
+
     /**
      * 创建时间
      */

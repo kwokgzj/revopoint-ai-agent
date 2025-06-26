@@ -36,6 +36,9 @@ export interface ModelVO {
   abilities?: string;
   abilityList?: string[];
 
+  sortOrder: number;
+  status: string;
+
   /**
    * 创建时间
    */
@@ -45,7 +48,6 @@ export interface ModelVO {
    * 更新时间
    */
   updatedAt: string;
-
 }
 
 export interface ModelForm extends BaseEntity {
@@ -80,12 +82,14 @@ export interface ModelForm extends BaseEntity {
   contextSize?: number;
 
   /**
-   * 模型类型: text/text2img/multimodal/embedding
+   * 模型类型
    */
   type?: string;
   abilities?: string;
   abilityList?: string[];
 
+  sortOrder: number;
+  status: string;
 
   /**
    * 创建时间
@@ -96,11 +100,9 @@ export interface ModelForm extends BaseEntity {
    * 更新时间
    */
   updatedAt?: string;
-
 }
 
 export interface ModelQuery extends PageQuery {
-
   /**
    * 模型名称（唯一标识），格式: 厂商-模型名-版本
    */
@@ -143,11 +145,8 @@ export interface ModelQuery extends PageQuery {
    */
   updatedAt?: string;
 
-    /**
-     * 日期范围参数
-     */
-    params?: any;
+  /**
+   * 日期范围参数
+   */
+  params?: any;
 }
-
-
-

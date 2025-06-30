@@ -152,7 +152,7 @@ public class DingtalkUserServiceImpl implements DingtalkUserService {
         } catch (TeaException err) {
             if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
                 log.error("获取钉钉用户User Token发生异常, 错误码: {}, 错误信息: {}", err.code, err.message);
-                throw new ServiceException("获取钉钉用户User Token发生异常");
+                throw new ServiceException("获取钉钉用户User Token发生异常: " + err.message);
             }
         } catch (Exception e) {
             log.error("获取钉钉用户User Token发生异常", e);
@@ -160,7 +160,7 @@ public class DingtalkUserServiceImpl implements DingtalkUserService {
         }
         if (userTokenRsp == null || userTokenRsp.getStatusCode() != 200) {
             log.error("获取钉钉用户User Token失败, 错误信息: {}", userTokenRsp == null ? "" : userTokenRsp.getBody());
-            throw new ServiceException("获取钉钉用户User Token失败");
+            throw new ServiceException("获取钉钉用户User Token失败: " + (userTokenRsp == null ? "未知错误" : userTokenRsp.getBody()));
         }
         GetUserTokenResponseBody userToken = userTokenRsp.getBody();
         log.info("获取钉钉用户User Token成功, {}", userToken);

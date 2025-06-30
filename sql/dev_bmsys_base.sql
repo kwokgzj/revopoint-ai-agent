@@ -102,7 +102,7 @@ CREATE TABLE `sys_client`  (
 -- ----------------------------
 -- Records of sys_client
 -- ----------------------------
-INSERT INTO `sys_client` VALUES (1, 'e5cd7e4891bf95d1d19206ce24a7b32e', 'pc', 'pc123', 'password', 'pc', 18000, 604800, '0', '0', 103, 1, '2024-08-01 11:23:32', 1, '2024-08-01 11:26:52');
+INSERT INTO `sys_client` VALUES (1, 'e5cd7e4891bf95d1d19206ce24a7b32e', 'pc', 'pc123', 'password', 'pc', -1, 31536000, '0', '0', 103, 1, '2024-08-01 11:23:32', 1, '2024-08-01 11:26:52');
 
 -- ----------------------------
 -- Table structure for sys_config

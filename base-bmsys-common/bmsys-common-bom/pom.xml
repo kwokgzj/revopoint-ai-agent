@@ -76,6 +76,11 @@
                 <artifactId>bmsys-common-ratelimiter</artifactId>
                 <version>${revision}</version>
             </dependency>
+            <dependency>
+                <groupId>com.revopoint.ai.agent.bmsys</groupId>
+                <artifactId>bmsys-common-minio</artifactId>
+                <version>${revision}</version>
+            </dependency>
 
 
             <dependency>

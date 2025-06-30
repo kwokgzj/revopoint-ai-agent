@@ -67,6 +67,7 @@
         <xxl-job-core.version>2.4.1</xxl-job-core.version>
 
         <jjwt.version>0.9.0</jjwt.version>
+        <minio.version>8.5.9</minio.version>
     </properties>
 
 
@@ -345,7 +346,11 @@
                 <artifactId>jjwt</artifactId>
                 <version>${jjwt.version}</version>
             </dependency>
-
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
         </dependencies>
 
     </dependencyManagement>

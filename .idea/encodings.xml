@@ -6,6 +6,7 @@
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-excel/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-idempotent/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-log/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-minio/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-mybatis/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-ratelimiter/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/base-bmsys-common/bmsys-common-redis/src/main/java" charset="UTF-8" />

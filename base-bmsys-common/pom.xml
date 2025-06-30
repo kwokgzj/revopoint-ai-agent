@@ -26,6 +26,7 @@
         <module>bmsys-common-mybatis</module>
         <module>bmsys-common-web</module>
         <module>bmsys-common-ratelimiter</module>
+        <module>bmsys-common-minio</module>
     </modules>
 
 

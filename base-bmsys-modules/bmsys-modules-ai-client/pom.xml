@@ -63,7 +63,10 @@
             <groupId>com.revopoint.ai.agent.bmsys</groupId>
             <artifactId>bmsys-common-ratelimiter</artifactId>
         </dependency>
-
+        <dependency>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
+            <artifactId>bmsys-common-minio</artifactId>
+        </dependency>
 
         <!-- velocity代码生成使用模板 -->
         <dependency>

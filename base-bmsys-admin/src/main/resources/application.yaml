@@ -191,3 +191,12 @@ spring.boot.admin.client:
       active: ${spring.profiles.active}
       app-name: ${spring.application.name}
       cloud_version: ${CLOUD_VERSION:0.0.0.000}
+
+# MinIO 客户端配置
+minio:
+  endpoint: http://192.168.2.21:9000
+  accessKey: 6biuScTYpw7QV2MWoz1E
+  secretKey: 5eg942E89Gb6KBnx2TFFsydc6ZzNi1MO2TvgWtGn
+  bucketName: revo-ai-files
+  external-base-url: http://file.ai.chishine3d.com:11180
+  internal-base-url: http://192.168.2.21:11180

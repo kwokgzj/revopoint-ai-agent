@@ -27,6 +27,7 @@ import com.aliyun.dingtalkcontact_1_0.models.GetUserResponseBody;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginBody;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
+import com.revopoint.ai.agent.bmsys.common.core.enums.UserStatus;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.system.dingtalk.domain.DingtalkUser;
@@ -86,6 +87,9 @@ public class DingtalkAuthStrategy implements IAuthStrategy {
             throw new ServiceException("用户不存在或被禁用，请联系管理员！");
         }
         SysUserVo user = userMapper.selectVoById(dingtalkUser.getSysUserId());
+        if (!UserStatus.OK.getCode().equals(user.getStatus())) {
+            throw new ServiceException("用户已被禁用，请联系管理员！");
+        }
         // 此处可根据登录用户的数据不同 自行创建 loginUser
         LoginUser loginUser = loginService.buildLoginUser(user);
         loginUser.setClientKey(client.getClientKey());

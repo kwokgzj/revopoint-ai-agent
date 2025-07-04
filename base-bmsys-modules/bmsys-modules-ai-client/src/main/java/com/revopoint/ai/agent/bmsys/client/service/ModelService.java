@@ -14,7 +14,7 @@ import java.util.List;
  * @author yyc
  * @date 2025-06-23
  */
-public interface IModelService {
+public interface ModelService {
 
     /**
      * 查询模型管理

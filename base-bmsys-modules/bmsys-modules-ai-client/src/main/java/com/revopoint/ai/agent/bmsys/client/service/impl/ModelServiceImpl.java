@@ -15,7 +15,7 @@ import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo.ModelBo;
 import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
 import com.revopoint.ai.agent.bmsys.client.domain.Model;
 import com.revopoint.ai.agent.bmsys.client.mapper.ModelMapper;
-import com.revopoint.ai.agent.bmsys.client.service.IModelService;
+import com.revopoint.ai.agent.bmsys.client.service.ModelService;
 
 import java.util.*;
 
@@ -27,7 +27,7 @@ import java.util.*;
  */
 @RequiredArgsConstructor
 @Service
-public class ModelServiceImpl implements IModelService {
+public class ModelServiceImpl implements ModelService {
 
     private final ModelMapper baseMapper;
 

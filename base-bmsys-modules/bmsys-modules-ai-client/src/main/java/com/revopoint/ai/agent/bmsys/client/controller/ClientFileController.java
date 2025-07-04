@@ -19,7 +19,11 @@
 
 package com.revopoint.ai.agent.bmsys.client.controller;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import com.revopoint.ai.agent.bmsys.client.domain.file.UploadFileVo;
+import com.revopoint.ai.agent.bmsys.client.service.ClientFileService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
+import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.minio.service.MinioService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -28,9 +32,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * @author yyc
@@ -42,12 +43,26 @@ import java.util.Map;
 public class ClientFileController {
     @Resource
     private MinioService minioService;
+
+    @Resource
+    ClientFileService clientFileService;
+
+    /**
+     * 接收上传的文件
+     *
+     * @param file
+     * @return
+     */
+    @SaCheckLogin
     @PostMapping("/upload")
-    public R<Map<String, String>> uploadFile(@RequestParam("file") MultipartFile file) {
-        String objectName = minioService.uploadFile(file);
-        Map<String, String> result = new HashMap<>();
-        result.put("externalFileUrl", minioService.getExternalObjectUrl(objectName));
-        result.put("internalFileUrl", minioService.getInternalObjectUrl(objectName));
+    public R<UploadFileVo> uploadFile(@RequestParam("file") MultipartFile file) {
+
+        if (file == null) {
+            throw new ServiceException("上传文件不能为空");
+        }
+
+        UploadFileVo result = clientFileService.uploadFile(file);
+
         return R.ok(result);
     }
 

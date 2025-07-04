@@ -20,7 +20,7 @@ import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
 import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
 import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
 import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo.ModelBo;
-import com.revopoint.ai.agent.bmsys.client.service.IModelService;
+import com.revopoint.ai.agent.bmsys.client.service.ModelService;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 
 /**
@@ -35,7 +35,7 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 @RequestMapping("/api/models")
 public class ModelController extends BaseController {
 
-    private final IModelService modelService;
+    private final ModelService modelService;
 
     /**
      * 查询模型管理列表

@@ -19,6 +19,8 @@
 
 package com.revopoint.ai.agent.bmsys.common.minio.service;
 
+import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
+import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.minio.config.MinioProperties;
 import io.minio.*;
 import io.minio.http.Method;
@@ -46,34 +48,34 @@ import java.util.stream.Collectors;
 public class MinioService {
     private final MinioClient minioClient;
     private final MinioProperties minioProperties;
+
     /**
      * 上传文件
      *
      * @param file 文件
      * @return 文件对象名称
      */
-    @SneakyThrows
-    public String uploadFile(MultipartFile file) {
-        // 生成文件名
-        String originalFilename = file.getOriginalFilename();
-        String objectName = System.currentTimeMillis() + "_" + originalFilename;
-
-        // 上传文件到MinIO
-        minioClient.putObject(PutObjectArgs.builder()
-                .bucket(minioProperties.getBucketName())
-                .object(objectName)
-                .stream(file.getInputStream(), file.getSize(), -1)
-                .contentType(file.getContentType())
-                .build());
-
-        log.info("File '{}' uploaded successfully", originalFilename);
+    public String uploadFile(MultipartFile file, String objectName) {
+        try {
+            // 上传文件到MinIO
+            minioClient.putObject(PutObjectArgs.builder()
+                    .bucket(minioProperties.getBucketName())
+                    .object(objectName)
+                    .stream(file.getInputStream(), file.getSize(), -1)
+                    .build());
+            log.info("File '{}' uploaded successfully", objectName);
+        } catch (Exception e) {
+            log.error("MINIO文件上传失败: {}", e.getMessage());
+            throw new ServiceException("文件上传失败，请检查MinIO配置或网络连接");
+        }
         return objectName;
     }
+
     /**
      * 获取文件外链
      *
      * @param objectName 文件对象名称
-     * @param expires 过期时间（以秒为单位），默认7天
+     * @param expires    过期时间（以秒为单位），默认7天
      * @return 文件外链
      */
     @SneakyThrows
@@ -87,6 +89,7 @@ public class MinioService {
                 .expiry(expires, TimeUnit.SECONDS)
                 .build());
     }
+
     /**
      * 下载文件
      *
@@ -100,6 +103,7 @@ public class MinioService {
                 .object(objectName)
                 .build());
     }
+
     /**
      * 删除文件
      *
@@ -113,6 +117,7 @@ public class MinioService {
                 .build());
         log.info("File '{}' deleted successfully", objectName);
     }
+
     /**
      * 批量删除文件
      *
@@ -136,6 +141,7 @@ public class MinioService {
 
         log.info("Deleted {} files successfully", objectNames.size());
     }
+
     /**
      * 列出所有文件
      *
@@ -159,7 +165,7 @@ public class MinioService {
     /**
      * 文本内容上传
      *
-     * @param content 文本内容
+     * @param content    文本内容
      * @param objectName 对象名称
      */
     @SneakyThrows
@@ -174,6 +180,7 @@ public class MinioService {
         }
         log.info("Text uploaded successfully as '{}'", objectName);
     }
+
     /**
      * 获取文件的外网访问URL
      */
@@ -183,6 +190,7 @@ public class MinioService {
         // 否则使用外网MinIO地址
         return externalBaseUrl + "/" + bucketName + "/" + objectName;
     }
+
     /**
      * 获取文件的内网网访问URL
      */

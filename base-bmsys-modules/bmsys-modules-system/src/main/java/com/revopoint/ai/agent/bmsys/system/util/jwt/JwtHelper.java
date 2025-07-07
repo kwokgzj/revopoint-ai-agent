@@ -19,19 +19,18 @@
 package com.revopoint.ai.agent.bmsys.system.util.jwt;
 
 
+import cn.hutool.core.lang.TypeReference;
 import io.jsonwebtoken.*;
 import lombok.NoArgsConstructor;
 import org.springframework.util.StringUtils;
 
+import java.lang.reflect.Array;
 import java.security.KeyFactory;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Jwt工具类 - 使用RS256非对称加密算法
@@ -130,6 +129,7 @@ public class JwtHelper {
             payload.setUserId(claims.get("userId", String.class));
             payload.setJobNumber(claims.get("jobNumber", String.class));
             payload.setUserName(claims.get("userName", String.class));
+            payload.setPermissions((ArrayList<String>) claims.get("permissions"));
 
             return payload;
         } catch (SignatureException e) {
@@ -180,6 +180,7 @@ public class JwtHelper {
         claims.put("userId", payload.getUserId());
         claims.put("jobNumber", payload.getJobNumber());
         claims.put("userName", payload.getUserName());
+        claims.put("permissions", payload.getPermissions());
 
         return Jwts.builder()
                 .setClaims(claims)

@@ -22,6 +22,7 @@ package com.revopoint.ai.agent.bmsys.system.util.jwt;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * Jwt中的载荷
@@ -33,6 +34,11 @@ import java.io.Serializable;
 public class JwtPayload implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
+    /**
+     * 签发者，指这个jwt是由哪个系统签发的
+     */
+    private String iss;
 
     /**
      * 签发受众，指这个jwt是发给哪个系统的
@@ -59,5 +65,10 @@ public class JwtPayload implements Serializable {
      */
     private String userName;
 
+
+    /**
+     * 授权信息
+     */
+    private List<String> permissions;
 
 }

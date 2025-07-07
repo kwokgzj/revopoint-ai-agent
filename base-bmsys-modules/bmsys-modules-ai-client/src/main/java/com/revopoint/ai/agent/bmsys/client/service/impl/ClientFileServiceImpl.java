@@ -88,7 +88,7 @@ public class ClientFileServiceImpl implements ClientFileService {
         String datePath = DateUtil.format(DateUtil.date(), "yyyyMM/dd");
         String fileNameHash = IdUtil.randomUUID();
 
-        return String.format("%s/%s.%s",
+        return String.format("client-uploads/%s/%s.%s",
                 datePath,
                 fileNameHash,
                 fileExtension

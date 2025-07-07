@@ -70,7 +70,6 @@ public class ModelServiceImpl implements ModelService {
     }
 
     private LambdaQueryWrapper<Model> buildQueryWrapper(ModelBo bo) {
-        Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<Model> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(bo.getName()), Model::getName, bo.getName());
         lqw.like(StringUtils.isNotBlank(bo.getDisplayName()), Model::getDisplayName, bo.getDisplayName());
@@ -78,6 +77,7 @@ public class ModelServiceImpl implements ModelService {
         lqw.eq(StringUtils.isNotBlank(bo.getDescription()), Model::getDescription, bo.getDescription());
         lqw.eq(Objects.nonNull(bo.getContextSize()), Model::getContextSize, bo.getContextSize());
         lqw.eq(StringUtils.isNotBlank(bo.getType()), Model::getType, bo.getType());
+        lqw.eq(StringUtils.isNotBlank(bo.getStatus()), Model::getStatus, bo.getStatus());
 //        lqw.eq(bo.getCreatedAt() != null, Model::getCreatedAt, bo.getCreatedAt());
 //        lqw.eq(bo.getUpdatedAt() != null, Model::getUpdatedAt, bo.getUpdatedAt());
         return lqw;

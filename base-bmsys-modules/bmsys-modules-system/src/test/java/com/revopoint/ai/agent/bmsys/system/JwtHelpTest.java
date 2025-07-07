@@ -89,4 +89,11 @@ public class JwtHelpTest {
 
     }
 
+    @Test
+    public void testJwtKeyGen() {
+        Map<String, String> keyPair = JwtHelper.generateKeyPair();
+        System.out.println("私钥：" + keyPair.get("privateKey"));
+        System.out.println("公钥：" + keyPair.get("publicKey"));
+    }
+
 }

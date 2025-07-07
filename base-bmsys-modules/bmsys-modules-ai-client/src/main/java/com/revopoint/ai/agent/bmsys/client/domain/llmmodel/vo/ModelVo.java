@@ -89,11 +89,6 @@ public class ModelVo implements Serializable {
     private Integer sortOrder;
 
     /**
-     * 状态，N-正常，D-禁用
-     */
-    private String status;
-
-    /**
      * 创建时间
      */
     @ExcelProperty(value = "创建时间")

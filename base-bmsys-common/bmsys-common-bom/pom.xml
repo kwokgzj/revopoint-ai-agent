@@ -92,7 +92,7 @@
 
             <dependency>
                 <groupId>com.revopoint.ai.agent.bmsys</groupId>
-                <artifactId>bmsys-modules-agent</artifactId>
+                <artifactId>bmsys-modules-client-manage</artifactId>
                 <version>${revision}</version>
             </dependency>
 

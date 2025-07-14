@@ -19,7 +19,7 @@
 
 package com.revopoint.ai.agent.bmsys.client;
 
-import com.revopoint.ai.agent.bmsys.client.config.McpAuthProperties;
+import com.revopoint.ai.agent.bmsys.mcp.config.McpAuthProperties;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtHelper;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtPayload;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtProperties;

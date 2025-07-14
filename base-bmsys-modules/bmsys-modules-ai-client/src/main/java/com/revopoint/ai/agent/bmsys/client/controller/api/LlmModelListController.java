@@ -20,9 +20,9 @@
 package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.bo.ModelBo;
-import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ModelVo;
-import com.revopoint.ai.agent.bmsys.client.service.ModelService;
+import com.revopoint.ai.agent.bmsys.llmmodel.model.bo.ModelBo;
+import com.revopoint.ai.agent.bmsys.llmmodel.model.vo.ModelVo;
+import com.revopoint.ai.agent.bmsys.llmmodel.service.LlmModelService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -45,7 +45,7 @@ import java.util.List;
 public class LlmModelListController {
 
 
-    private final ModelService modelService;
+    private final LlmModelService llmModelService;
 
     /**
      * 获取所有模型列表
@@ -62,7 +62,7 @@ public class LlmModelListController {
         }
         // 查询正常状态的
         bo.setStatus("N");
-        List<ModelVo> modelVoList = modelService.queryList(bo);
+        List<ModelVo> modelVoList = llmModelService.queryList(bo);
         // 去除status字段
         modelVoList.forEach(modelVo -> {
             modelVo.setStatus(null);

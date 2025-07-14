@@ -20,8 +20,8 @@
 package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.revopoint.ai.agent.bmsys.client.domain.mcp.vo.MCPServerResp;
-import com.revopoint.ai.agent.bmsys.client.service.McpServerService;
+import com.revopoint.ai.agent.bmsys.mcp.domain.vo.MCPServerResp;
+import com.revopoint.ai.agent.bmsys.mcp.service.McpServerService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import jakarta.annotation.Resource;

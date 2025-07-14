@@ -20,9 +20,9 @@ package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.util.StrUtil;
-import com.revopoint.ai.agent.bmsys.client.config.McpAuthProperties;
-import com.revopoint.ai.agent.bmsys.client.domain.mcp.bo.McpAuthResult;
-import com.revopoint.ai.agent.bmsys.client.service.McpAuthService;
+import com.revopoint.ai.agent.bmsys.mcp.config.McpAuthProperties;
+import com.revopoint.ai.agent.bmsys.mcp.domain.bo.McpAuthResult;
+import com.revopoint.ai.agent.bmsys.mcp.service.McpAuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

@@ -17,13 +17,14 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.dify.controller;
+package com.revopoint.ai.agent.bmsys.client.controller.api;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.revopoint.ai.agent.bmsys.agent.domain.vo.DifyAppVo;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
-import com.revopoint.ai.agent.bmsys.dify.service.DifyAgentService;
+import com.revopoint.ai.agent.bmsys.client.service.DifyAgentService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -52,7 +53,7 @@ public class DifyAgentController {
      *
      * @return
      */
-    @SaCheckPermission("agent:agent:list")
+    @SaCheckLogin
     @GetMapping("/list")
     public R<List<DifyAppVo>> getUserAvailableAgents() {
         Long userId = LoginHelper.getUserId();
@@ -65,7 +66,7 @@ public class DifyAgentController {
     /**
      * 获取智能体对话的URL和秘钥
      */
-    @SaCheckPermission("agent:agent:chat")
+    @SaCheckLogin
     @GetMapping("/chat/{appcode}")
     public R<String> getChatUrlAndSecret(@PathVariable String appcode) {
         Long userId = LoginHelper.getUserId();

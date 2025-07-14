@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.agent.service.impl;
+package com.revopoint.ai.agent.bmsys.client.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.URLUtil;
@@ -26,7 +26,7 @@ import com.revopoint.ai.agent.bmsys.agent.domain.AgentApp;
 import com.revopoint.ai.agent.bmsys.agent.domain.vo.AgentAppBriefVo;
 import com.revopoint.ai.agent.bmsys.agent.mapper.AgentAppMapper;
 import com.revopoint.ai.agent.bmsys.agent.service.AgentAppService;
-import com.revopoint.ai.agent.bmsys.agent.service.AgentChatService;
+import com.revopoint.ai.agent.bmsys.client.service.AgentChatService;
 import com.revopoint.ai.agent.bmsys.agent.utils.AppPrivilegeUtils;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;

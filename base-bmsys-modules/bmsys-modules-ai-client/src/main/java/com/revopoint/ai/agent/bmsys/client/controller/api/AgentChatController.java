@@ -17,11 +17,12 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.agent.controller;
+package com.revopoint.ai.agent.bmsys.client.controller.api;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.revopoint.ai.agent.bmsys.agent.domain.vo.AgentAppBriefVo;
-import com.revopoint.ai.agent.bmsys.agent.service.AgentChatService;
+import com.revopoint.ai.agent.bmsys.client.service.AgentChatService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import jakarta.annotation.Resource;
@@ -52,7 +53,7 @@ public class AgentChatController {
      *
      * @return
      */
-    @SaCheckPermission("agent:agent:list")
+    @SaCheckLogin
     @GetMapping("/list")
     public R<List<AgentAppBriefVo>> getUserAvailableAgents() {
         Long userId = LoginHelper.getUserId();
@@ -65,7 +66,7 @@ public class AgentChatController {
     /**
      * 获取智能体对话的URL和秘钥
      */
-    @SaCheckPermission("agent:agent:chat")
+    @SaCheckLogin
     @GetMapping("/chat/{appcode}")
     public R<String> getChatUrlAndSecret(@PathVariable String appcode) {
         Long userId = LoginHelper.getUserId();

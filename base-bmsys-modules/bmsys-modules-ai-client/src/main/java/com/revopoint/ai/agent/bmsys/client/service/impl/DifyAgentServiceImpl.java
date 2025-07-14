@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.dify.service.impl;
+package com.revopoint.ai.agent.bmsys.client.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.URLUtil;
@@ -27,7 +27,7 @@ import com.revopoint.ai.agent.bmsys.agent.utils.AppPrivilegeUtils;
 import com.revopoint.ai.agent.bmsys.agent.utils.DifySecretUtil;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.dify.config.DifyConfig;
-import com.revopoint.ai.agent.bmsys.dify.service.DifyAgentService;
+import com.revopoint.ai.agent.bmsys.client.service.DifyAgentService;
 import com.revopoint.ai.agent.bmsys.dify.service.DifyAppService;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
 import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;

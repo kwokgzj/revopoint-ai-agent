@@ -1,43 +1,43 @@
 /**********************************************************************************
  *   Copyright (C)2014-2025 Revopoint 3D Technologies Inc.All rights reserved.
  *
- *   @file AgentChatService.java
- *   @brief 智能体聊天服务
+ *   @file DifyAgentService.java
+ *   @brief 普通用户智能体相关服务
  *
  *   @author zhangjian
- *   @version 1.0.1
- *   @date 2025-05-07
+ *   @version 1.0.0
+ *   @date 2025-04-01
  *
  *----------------------------------------------------------------------------------
  *   Change History:
  *   <Date>      | <Version>  | <Author>     | <Description>
  *----------------------------------------------------------------------------------
- *  2025-05-07   | 1.0.1      | zhangjian    | Create File.
+ *  2025-04-01   | 1.0.0      | zhangjian    | Create File.
  *----------------------------------------------------------------------------------
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.agent.service;
+package com.revopoint.ai.agent.bmsys.client.service;
 
-import com.revopoint.ai.agent.bmsys.agent.domain.vo.AgentAppBriefVo;
+import com.revopoint.ai.agent.bmsys.agent.domain.vo.DifyAppVo;
 
 import java.util.List;
 
 /**
- * 智能体聊天服务
+ * 普通用户智能体相关服务
  *
  * @author zhangjian
- * @date 2025/05/07 14:23
+ * @date 2025/04/01 15:49
  **/
-public interface AgentChatService {
-
+public interface DifyAgentService {
     /**
-     * 查询用户可用的智能体列表
-     * @param userId
-     * @param superAdmin
+     * 获取用户可用的智能体
+     *
+     * @param userId     当前用户的ID
+     * @param superAdmin 是否为超管
      * @return
      */
-    List<AgentAppBriefVo> getUserAvailableAgents(Long userId, boolean superAdmin);
+    List<DifyAppVo> getUserAvailableAgents(Long userId, boolean superAdmin);
 
     /**
      * 获取智能体对话地址
@@ -46,5 +46,5 @@ public interface AgentChatService {
      * @param appcode 智能体编码
      * @return
      */
-    String getAppChatUrl(Long userId, String appcode);
+    String getDifyAppChatUrl(Long userId, String appcode);
 }

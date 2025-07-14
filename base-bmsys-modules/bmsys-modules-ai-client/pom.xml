@@ -68,6 +68,11 @@
             <artifactId>bmsys-common-minio</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.revopoint.ai.agent.bmsys</groupId>
+            <artifactId>bmsys-modules-agent</artifactId>
+        </dependency>
+
         <!-- velocity代码生成使用模板 -->
         <dependency>
             <groupId>org.apache.velocity</groupId>

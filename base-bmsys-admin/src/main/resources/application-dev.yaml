@@ -66,13 +66,14 @@ sa-token:
   jwt-secret-key: a1E4ny#&FH4!S3wzwm#0Gg#B$rKFt4&K
 
 
+
 # Dify配置
 dify:
-  admin-api-key: tk_admin_test_0ADKMz1z133AHzVjDM1hTdc0rIRR3SQG
-  base-api-url: http://192.168.10.153:9880
-  base-web-url: http://192.168.10.153:9880
-  default-work-space-id: 7db2b1b1-a288-4e9a-91b6-4e4891da7134
-  chat-aes-key: k3UyThNQ8KdGwVsD6AqKjrKPgCAnOdfT
+  admin-api-key: ENC(NbGUXiz1INoovGfmkh0cru7lHRS33EN6i0B3GLec1qANuNre46HJQLtaw6p+K4GOTAXPUSdkwIutpOFQ7cKQmxyU78Pls7awbKGJGhw0hUS1utnNiEAxp8A+Bh/2VoWY)
+  base-api-url: http://192.168.10.153:5080
+  base-web-url: http://192.168.10.153:5080
+  default-work-space-id: 5f3efb02-169b-4575-84dc-f22bbdf45a4c
+  chat-aes-key: ENC(4oJPE+tzrFuhSoI7gc7G64Hec4f2Ds2Q+5kIQoOBGpuX0wPQV1coUjY9Yt2QLUu7xV5xhN39IPY=)
 
 
 dingtalk:

@@ -190,7 +190,7 @@
           </el-form-item>
           <el-form-item label="个人权限" prop="personalPrivileges">
             <el-select v-model="form.personalPrivileges" filterable multiple placeholder="Select" @filter-method="handleUserFilter">
-              <el-option v-for="item in userOptions" :key="item.userId" :label="item.nickName" :value="item.userId" />
+              <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
             </el-select>
           </el-form-item>
         </template>
@@ -254,7 +254,7 @@
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
           <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="item.nickName" :value="item.userId" />
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>

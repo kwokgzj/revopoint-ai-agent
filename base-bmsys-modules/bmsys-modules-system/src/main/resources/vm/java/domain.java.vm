@@ -14,8 +14,10 @@ import lombok.Data;
     #foreach ($import in $importList)
 import ${import};
 #end
+import java.util.Date;
 
 import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * ${functionName}对象 ${tableName}

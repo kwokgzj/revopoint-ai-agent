@@ -32,7 +32,7 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/models")
+@RequestMapping("/client/models")
 public class ModelController extends BaseController {
 
     private final ModelService modelService;
@@ -44,25 +44,6 @@ public class ModelController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo<ModelVo> list(ModelBo bo, PageQuery pageQuery) {
         return modelService.queryPageList(bo, pageQuery);
-    }
-
-    /**
-     * 获取所有模型列表
-     * 对客户端提供的接口
-     *
-     * @param bo
-     * @return
-     */
-    @SaCheckLogin
-    @GetMapping("")
-    public R<List<ModelVo>> listAll(ModelBo bo) {
-        if (bo == null) {
-            bo = new ModelBo();
-        }
-        // 查询正常状态的
-        bo.setStatus("N");
-        List<ModelVo> modelVoList = modelService.queryList(bo);
-        return R.ok(modelVoList);
     }
 
     /**

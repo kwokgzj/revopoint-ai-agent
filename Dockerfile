@@ -1,4 +1,4 @@
-FROM registry.us-west-1.aliyuncs.com/revopoint-cloud/zulu-openjdk-debian:17.0.11
+FROM registry.cn-shenzhen.aliyuncs.com/revopoint-cloud/zulu-openjdk-debian:17.0.11
 
 MAINTAINER java@Revopoint
 

@@ -19,19 +19,12 @@
 
 package com.revopoint.ai.agent.bmsys.client;
 
-import com.google.common.collect.Lists;
-
 import com.revopoint.ai.agent.bmsys.client.config.McpAuthProperties;
-import com.revopoint.ai.agent.bmsys.client.controller.McpAuthController;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtHelper;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtPayload;
 import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtProperties;
-import jakarta.annotation.Resource;
-import lombok.AllArgsConstructor;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.jupiter.api.BeforeEach;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;

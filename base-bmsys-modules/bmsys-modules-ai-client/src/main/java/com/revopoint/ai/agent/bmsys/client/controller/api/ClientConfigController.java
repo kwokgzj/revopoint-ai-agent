@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.controller;
+package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -25,7 +25,6 @@ import com.revopoint.ai.agent.bmsys.client.domain.llmmodel.vo.ClientConfigVo;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.system.domain.SysConfig;
 import com.revopoint.ai.agent.bmsys.system.mapper.SysConfigMapper;
-import com.revopoint.ai.agent.bmsys.system.service.ISysConfigService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;

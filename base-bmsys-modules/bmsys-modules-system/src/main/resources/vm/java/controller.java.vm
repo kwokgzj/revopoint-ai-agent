@@ -19,7 +19,7 @@ import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
 import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
 import ${packageName}.domain.vo.${ClassName}Vo;
 import ${packageName}.domain.bo.${ClassName}Bo;
-import ${packageName}.service.I${ClassName}Service;
+import ${packageName}.service.${ClassName}Service;
 #if($table.crud)
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 #elseif($table.tree)
@@ -37,7 +37,7 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 @RequestMapping("/${moduleName}/${businessName}")
 public class ${ClassName}Controller extends BaseController {
 
-    private final I${ClassName}Service ${className}Service;
+    private final ${ClassName}Service ${className}Service;
 
     /**
      * 查询${functionName}列表

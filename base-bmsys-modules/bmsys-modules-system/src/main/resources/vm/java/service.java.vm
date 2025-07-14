@@ -16,7 +16,7 @@ import java.util.List;
  * @author ${author}
  * @date ${datetime}
  */
-public interface I${ClassName}Service {
+public interface ${ClassName}Service {
 
     /**
      * 查询${functionName}

@@ -2,10 +2,12 @@ package ${packageName}.domain.bo;
 
 import ${packageName}.domain.${ClassName};
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.domain.BaseEntity;
+import com.revopoint.ai.agent.bmsys.common.core.validate.*;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
+import java.util.Date;
 #foreach ($import in $importList)
 import ${import};
 #end

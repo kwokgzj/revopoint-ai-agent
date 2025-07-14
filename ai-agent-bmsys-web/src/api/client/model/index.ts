@@ -10,7 +10,7 @@ import { ModelVO, ModelForm, ModelQuery } from '@/api/client/model/types';
 
 export const listModel = (query?: ModelQuery): AxiosPromise<ModelVO[]> => {
   return request({
-    url: '/api/models/list',
+    url: '/client/models/list',
     method: 'get',
     params: query
   });
@@ -22,7 +22,7 @@ export const listModel = (query?: ModelQuery): AxiosPromise<ModelVO[]> => {
  */
 export const getModel = (id: string | number): AxiosPromise<ModelVO> => {
   return request({
-    url: '/api/models/' + id,
+    url: '/client/models/' + id,
     method: 'get'
   });
 };
@@ -33,7 +33,7 @@ export const getModel = (id: string | number): AxiosPromise<ModelVO> => {
  */
 export const addModel = (data: ModelForm) => {
   return request({
-    url: '/api/models',
+    url: '/client/models',
     method: 'post',
     data: data
   });
@@ -45,7 +45,7 @@ export const addModel = (data: ModelForm) => {
  */
 export const updateModel = (data: ModelForm) => {
   return request({
-    url: '/api/models',
+    url: '/client/models',
     method: 'put',
     data: data
   });
@@ -57,7 +57,7 @@ export const updateModel = (data: ModelForm) => {
  */
 export const delModel = (id: string | number | Array<string | number>) => {
   return request({
-    url: '/api/models/' + id,
+    url: '/client/models/' + id,
     method: 'delete'
   });
 };

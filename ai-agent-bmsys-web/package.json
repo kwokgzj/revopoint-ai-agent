@@ -49,6 +49,7 @@
   "devDependencies": {
     "@iconify/json": "2.2.201",
     "@intlify/unplugin-vue-i18n": "3.0.1",
+    "@types/archiver": "^6.0.3",
     "@types/crypto-js": "4.2.2",
     "@types/file-saver": "2.0.7",
     "@types/js-cookie": "3.0.6",
@@ -61,6 +62,7 @@
     "@unocss/preset-uno": "0.58.6",
     "@vitejs/plugin-vue": "5.0.4",
     "@vue/compiler-sfc": "3.4.23",
+    "archiver": "^7.0.1",
     "autoprefixer": "10.4.18",
     "eslint": "8.57.0",
     "eslint-config-prettier": "9.1.0",

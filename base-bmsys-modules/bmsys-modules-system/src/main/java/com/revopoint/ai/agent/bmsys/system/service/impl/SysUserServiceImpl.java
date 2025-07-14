@@ -212,7 +212,9 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         }
         user.setRoles(roleMapper.selectRolesByUserId(user.getUserId()));
         // 设置部门
-        if (ObjectUtil.isNotNull(user.getDeptId())) {
+        user.setDeptName("");
+        user.setDepts(new ArrayList<>());
+        if (StrUtil.isNotBlank(user.getDeptId())) {
             Collection<Long> userDeptIds = UserDeptUtils.getLongCollectDeptIds(user.getDeptId());
             List<SysDeptVo> sysDeptVos = deptMapper.selectDeptList(new LambdaQueryWrapper<SysDept>().in(SysDept::getDeptId, userDeptIds));
             String deptNames = sysDeptVos.stream().map(SysDeptVo::getDeptName).collect(Collectors.joining(","));

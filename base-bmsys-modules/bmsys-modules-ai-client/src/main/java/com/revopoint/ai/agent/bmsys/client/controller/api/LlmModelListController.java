@@ -63,6 +63,10 @@ public class LlmModelListController {
         // 查询正常状态的
         bo.setStatus("N");
         List<ModelVo> modelVoList = modelService.queryList(bo);
+        // 去除status字段
+        modelVoList.forEach(modelVo -> {
+            modelVo.setStatus(null);
+        });
         return R.ok(modelVoList);
     }
 }

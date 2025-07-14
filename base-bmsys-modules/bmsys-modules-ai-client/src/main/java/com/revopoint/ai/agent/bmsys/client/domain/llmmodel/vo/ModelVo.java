@@ -100,6 +100,11 @@ public class ModelVo implements Serializable {
     @ExcelProperty(value = "更新时间")
     private Date updatedAt;
 
+    /**
+     * 状态，N-正常，D-禁用
+     */
+    private String status;
+
     public ArrayList<String> getAbilityList() {
         if (abilities != null) {
             return new ArrayList<>(Arrays.asList(abilities.split(",")));

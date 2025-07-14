@@ -1,9 +1,11 @@
 package com.revopoint.ai.agent.bmsys.dify.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import com.revopoint.ai.agent.bmsys.agent.controller.BaseAuthorizationController;
 import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
 import com.revopoint.ai.agent.bmsys.agent.domain.bo.DifyAppBo;
 import com.revopoint.ai.agent.bmsys.agent.domain.vo.DifyAppVo;
+import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
 import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
@@ -13,10 +15,10 @@ import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
 import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
-import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.dify.domain.Workspace;
 import com.revopoint.ai.agent.bmsys.dify.service.DifyAppService;
 import com.revopoint.ai.agent.bmsys.dify.service.DifyService;
+import com.revopoint.ai.agent.bmsys.dify.service.impl.DifyAppAuthorizationService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -36,11 +38,19 @@ import java.util.List;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/system/agent-dify")
-public class DifyAppController extends BaseController {
+public class DifyAppController extends BaseAuthorizationController<DifyAppVo> {
 
     private final DifyAppService difyAppService;
-
     private final DifyService difyService;
+    private final DifyAppAuthorizationService difyAppAuthorizationService;
+
+    /**
+     * 获取授权服务实例
+     */
+    @Override
+    protected BaseAuthorizationService<DifyAppVo> getAuthorizationService() {
+        return difyAppAuthorizationService;
+    }
 
     /**
      * 查询智能体列表
@@ -63,15 +73,14 @@ public class DifyAppController extends BaseController {
     }
 
     /**
-     * 获取智能体详细信息
+     * 获取智能体详细信息（包含权限信息）
      *
      * @param id 主键
      */
     @SaCheckPermission("agent:difymanage:query")
     @GetMapping("/info/{id}")
-    public R<DifyAppVo> getInfo(@NotNull(message = "主键不能为空")
-                                @PathVariable Long id) {
-        return R.ok(difyAppService.queryById(id));
+    public R<DifyAppVo> getInfo(@NotNull(message = "主键不能为空") @PathVariable Long id) {
+        return getAuthorizationInfo(id);
     }
 
     /**
@@ -89,10 +98,11 @@ public class DifyAppController extends BaseController {
      * 修改智能体
      */
     @SaCheckPermission("agent:difymanage:edit")
-    @Log(title = "Dify智能体授权", businessType = BusinessType.UPDATE)
+    @Log(title = "Dify智能体", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody DifyAppBo bo) {
+        // 只更新基本信息，权限管理已分离到独立的授权接口
         return toAjax(difyAppService.updateByBo(bo));
     }
 
@@ -104,8 +114,7 @@ public class DifyAppController extends BaseController {
     @SaCheckPermission("agent:difymanage:remove")
     @Log(title = "Dify智能体", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    public R<Void> remove(@NotEmpty(message = "主键不能为空")
-                          @PathVariable Long[] ids) {
+    public R<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         return toAjax(difyAppService.deleteWithValidByIds(List.of(ids), true));
     }
 
@@ -118,7 +127,6 @@ public class DifyAppController extends BaseController {
         difyAppService.syncApp(workspace);
         return R.ok();
     }
-
 
     /**
      * 获取工作空间列表
@@ -137,8 +145,8 @@ public class DifyAppController extends BaseController {
     @SaCheckPermission("agent:difymanage:edit")
     @Log(title = "Dify智能体批量授权", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/batch")
-    public R<Void> batchAuth(@RequestBody BatchAuthBo bo) {
-        return toAjax(difyAppService.batchAuth(bo));
+    @Override
+    public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {
+        return super.batchAuthorization(batchAuthBo);
     }
 }

@@ -24,31 +24,31 @@ import java.util.Date;
 @AutoMapper(target = DifyApp.class, reverseConvertGenerate = false)
 public class DifyAppBo extends BaseEntity {
 
-    @NotNull(message = "智能体ID不能为空", groups = {EditGroup.class})
+    @NotNull(message = "智能体ID不能为空", groups = { EditGroup.class })
     private Long id;
 
     /**
      * 智能体ID
      */
-    @NotBlank(message = "智能体ID不能为空", groups = {AddGroup.class})
+    @NotBlank(message = "智能体ID不能为空", groups = { AddGroup.class })
     private String appId;
 
     /**
      * 聊天页面Code
      */
-    @NotBlank(message = "聊天页面Code不能为空", groups = {AddGroup.class})
+    @NotBlank(message = "聊天页面Code不能为空", groups = { AddGroup.class })
     private String appCode;
 
     /**
      * 工作空间ID
      */
-    @NotBlank(message = "工作空间ID不能为空", groups = {AddGroup.class})
+    @NotBlank(message = "工作空间ID不能为空", groups = { AddGroup.class })
     private String workspace;
 
     /**
      * 智能体名称
      */
-    @NotBlank(message = "智能体名称不能为空", groups = {AddGroup.class})
+    @NotBlank(message = "智能体名称不能为空", groups = { AddGroup.class })
     private String title;
 
     /**
@@ -59,22 +59,12 @@ public class DifyAppBo extends BaseEntity {
     /**
      * 智能体状态，N-正常，D-禁用
      */
-    @NotBlank(message = "智能体状态不能为空", groups = {AddGroup.class, EditGroup.class})
+    @NotBlank(message = "智能体状态不能为空", groups = { AddGroup.class, EditGroup.class })
     private String status;
 
     /**
-     * 更新时间
+     * 智能体更新时间
      */
     private Date updatedTime;
-
-    /**
-     * 智能体的部门权限
-     */
-    private Collection<Long> departmentPrivileges;
-
-    /**
-     * 智能体的个人权限
-     */
-    private Collection<Long> personalPrivileges;
 
 }

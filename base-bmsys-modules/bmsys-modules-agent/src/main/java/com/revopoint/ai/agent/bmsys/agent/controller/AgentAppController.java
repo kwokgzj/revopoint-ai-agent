@@ -5,6 +5,8 @@ import com.revopoint.ai.agent.bmsys.agent.domain.bo.AgentAppBo;
 import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
 import com.revopoint.ai.agent.bmsys.agent.domain.vo.AgentAppVo;
 import com.revopoint.ai.agent.bmsys.agent.service.AgentAppService;
+import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
+import com.revopoint.ai.agent.bmsys.agent.service.impl.AgentAppAuthorizationService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.validate.AddGroup;
 import com.revopoint.ai.agent.bmsys.common.core.validate.EditGroup;
@@ -36,9 +38,18 @@ import java.util.Map;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/system/agentapp")
-public class AgentAppController extends BaseController {
+public class AgentAppController extends BaseAuthorizationController<AgentAppVo> {
 
     private final AgentAppService agentAppService;
+    private final AgentAppAuthorizationService agentAppAuthorizationService;
+
+    /**
+     * 获取授权服务实例
+     */
+    @Override
+    protected BaseAuthorizationService<AgentAppVo> getAuthorizationService() {
+        return agentAppAuthorizationService;
+    }
 
     /**
      * 查询通用智能体APP列表
@@ -61,15 +72,14 @@ public class AgentAppController extends BaseController {
     }
 
     /**
-     * 获取通用智能体APP详细信息
+     * 获取通用智能体APP详细信息（包含权限信息）
      *
      * @param id 主键
      */
     @SaCheckPermission("system:agentapp:query")
-    @GetMapping("/{id}")
-    public R<AgentAppVo> getInfo(@NotNull(message = "主键不能为空")
-                                 @PathVariable Long id) {
-        return R.ok(agentAppService.queryById(id));
+    @Override
+    public R<AgentAppVo> getAuthorizationInfo(@NotNull(message = "主键不能为空") @PathVariable Long id) {
+        return super.getAuthorizationInfo(id);
     }
 
     /**
@@ -87,10 +97,11 @@ public class AgentAppController extends BaseController {
      * 修改通用智能体APP
      */
     @SaCheckPermission("system:agentapp:edit")
-    @Log(title = "通用APP智能体授权", businessType = BusinessType.UPDATE)
+    @Log(title = "通用智能体APP", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody AgentAppBo bo) {
+        // 只更新基本信息，权限管理已分离到独立的授权接口
         return toAjax(agentAppService.updateByBo(bo));
     }
 
@@ -102,8 +113,7 @@ public class AgentAppController extends BaseController {
     @SaCheckPermission("system:agentapp:remove")
     @Log(title = "通用智能体APP", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    public R<Void> remove(@NotEmpty(message = "主键不能为空")
-                          @PathVariable Long[] ids) {
+    public R<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         return toAjax(agentAppService.deleteWithValidByIds(List.of(ids), true));
     }
 
@@ -118,15 +128,14 @@ public class AgentAppController extends BaseController {
         return R.ok(keyPair);
     }
 
-
     /**
      * 批量授权智能体
      */
     @SaCheckPermission("agent:agentapp:edit")
     @Log(title = "通用APP智能体批量授权", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/batch")
-    public R<Void> batchAuth(@RequestBody BatchAuthBo bo) {
-        return toAjax(agentAppService.batchAuth(bo));
+    @Override
+    public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {
+        return super.batchAuthorization(batchAuthBo);
     }
 }

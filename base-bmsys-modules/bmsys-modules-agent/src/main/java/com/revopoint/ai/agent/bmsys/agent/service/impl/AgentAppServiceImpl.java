@@ -148,13 +148,7 @@ public class AgentAppServiceImpl implements AgentAppService {
         if (StringUtils.isEmpty(update.getTokenParamKey())) {
             update.setTokenParamKey("client_token");
         }
-        // 处理权限
-        privilegeService.updatePrivileges(
-                bo.getAppId(),
-                bo.getDepartmentPrivileges(),
-                bo.getPersonalPrivileges(),
-                AppPrivilegeService.APP_TYPE_AGENT
-        );
+        // 只更新基本信息，权限由授权服务处理
         return baseMapper.updateById(update) > 0;
     }
 
@@ -177,7 +171,7 @@ public class AgentAppServiceImpl implements AgentAppService {
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if (isValid) {
-            //TODO 做一些业务上的校验,判断是否需要校验
+            // TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteBatchIds(ids) > 0;
     }
@@ -191,8 +185,7 @@ public class AgentAppServiceImpl implements AgentAppService {
     public List<AgentAppBriefVo> getEnableApps() {
         List<AgentAppVo> agentAppVos = baseMapper.selectVoList(
                 new LambdaQueryWrapper<AgentApp>()
-                        .eq(AgentApp::getStatus, "N")
-        );
+                        .eq(AgentApp::getStatus, "N"));
         ArrayList<AgentAppBriefVo> result = new ArrayList<>();
         if (agentAppVos.isEmpty()) {
             return result;
@@ -224,8 +217,7 @@ public class AgentAppServiceImpl implements AgentAppService {
                     app.getAppId(),
                     bo.getDepartmentPrivileges(),
                     bo.getPersonalPrivileges(),
-                    AppPrivilegeService.APP_TYPE_AGENT
-            );
+                    AppPrivilegeService.APP_TYPE_AGENT);
         }
 
         return 1;

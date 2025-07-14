@@ -1,6 +1,7 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
+      :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -31,12 +32,12 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:difymanage:sync']" type="warning" plain icon="Refresh" @click="handleSync">同步</el-button>
+            <el-button v-hasPermi="['agent:difymanage:sync']" type="warning" plain icon="Refresh"
+              @click="handleSync">同步</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:difymanage:edit']" type="primary" plain icon="User" :disabled="multiple" @click="handleBatchAuth"
-              >批量授权</el-button
-            >
+            <el-button v-hasPermi="['agent:difymanage:edit']" type="primary" plain icon="User" :disabled="multiple"
+              @click="handleBatchAuth">批量授权</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -62,8 +63,13 @@
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="授权" placement="top">
-              <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
+            <el-tooltip content="修改" placement="top">
+              <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="Edit"
+                @click="handleUpdate(scope.row)"></el-button>
+            </el-tooltip>
+            <el-tooltip content="单独授权" placement="top">
+              <el-button v-hasPermi="['agent:difymanage:edit']" link type="success" icon="User"
+                @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <!-- <el-tooltip content="预览" placement="top">
               <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="ChatLineRound" @click="handleAgentClick(scope.row)"></el-button>
@@ -75,63 +81,21 @@
         </el-table-column>
       </el-table>
 
-      <pagination
-        v-show="total > 0"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
-        :page-sizes="[100, 200, 300, 400]"
-        :total="total"
-        @pagination="getList"
-      />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+        :page-sizes="[100, 200, 300, 400]" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改智能体APP管理对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="agentFormRef" :model="form" :rules="rules" label-width="80px">
-        <!-- <el-form-item label="ID" prop="appId">
-          <el-input v-model="form.appId" disabled placeholder="请输入智能体ID" />
-        </el-form-item>
-        <el-form-item label="机器人Code" prop="appCode">
-          <el-input v-model="form.appCode" disabled placeholder="请输入Code" />
-        </el-form-item> -->
         <el-form-item label="名称" prop="title">
           <el-input v-model="form.title" disabled placeholder="请输入智能体名称" />
         </el-form-item>
-        <!-- <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" disabled type="textarea" placeholder="请输入内容" />
-        </el-form-item> -->
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="form.status">
             <el-radio value="N" size="large">启用</el-radio>
             <el-radio value="D" size="large">禁用</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select
-            v-model="form.departmentPrivileges"
-            multiple
-            :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            value-key="id"
-            placeholder="请选择归属部门"
-            check-strictly
-            filterable
-            @change="handleDeptChange"
-            @filter-method="handleDepartmentFilter"
-          />
-        </el-form-item>
-        <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="form.personalPrivileges" filterable multiple placeholder="Select" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
-          </el-select>
-        </el-form-item>
-        <!-- <el-form-item label="创建时间" prop="createTime">
-          <el-date-picker v-model="form.createTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择创建时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="更新时间" prop="updatedTime">
-          <el-date-picker v-model="form.updatedTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择更新时间">
-          </el-date-picker>
-        </el-form-item> -->
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -145,21 +109,15 @@
     <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
       <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select
-            v-model="batchAuthForm.departmentPrivileges"
-            multiple
-            :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            value-key="id"
-            placeholder="请选择归属部门"
-            check-strictly
-            filterable
-            @filter-method="handleDepartmentFilter"
-          />
+          <el-tree-select v-model="batchAuthForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
+          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -170,11 +128,38 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 单个授权对话框 -->
+    <el-dialog v-model="authDialog.visible" :title="authDialog.title" width="500px" append-to-body>
+      <el-form ref="authFormRef" :model="authForm" label-width="80px">
+        <el-form-item label="应用名称">
+          <el-input v-model="authForm.appTitle" disabled />
+        </el-form-item>
+        <el-form-item label="部门权限" prop="departmentPrivileges">
+          <el-tree-select v-model="authForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
+        </el-form-item>
+        <el-form-item label="个人权限" prop="personalPrivileges">
+          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitAuth">确 定</el-button>
+          <el-button @click="cancelAuth">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup name="Agent" lang="ts">
-import { listAgent, getAgent, delAgent, addAgent, updateAgent, listWorkspace, syncApp, batchAuthAgent } from '@/api/system/agent';
+import { listAgent, getAgent, delAgent, addAgent, updateAgent, listWorkspace, syncApp, batchAuthAgent, queryDifyDepartmentPrivileges, queryDifyPersonalPrivileges, updateDifyAuthorization } from '@/api/system/agent';
 import { AgentVO, AgentQuery, AgentForm, Workspace } from '@/api/system/agent/types';
 import { DeptVO } from '@/api/system/dept/types';
 import { UserVO } from '@/api/system/user/types';
@@ -213,9 +198,7 @@ const initFormData: AgentForm = {
   description: undefined,
   status: undefined,
   createTime: undefined,
-  updatedTime: undefined,
-  departmentPrivileges: [],
-  personalPrivileges: []
+  updatedTime: undefined
 };
 const data = reactive<PageData<AgentForm, AgentQuery>>({
   form: { ...initFormData },
@@ -250,6 +233,20 @@ const batchAuthForm = reactive({
 });
 
 const batchAuthFormRef = ref<ElFormInstance>();
+
+const authDialog = reactive<DialogOption>({
+  visible: false,
+  title: '单个授权'
+});
+
+const authForm = reactive({
+  appId: undefined,
+  appTitle: undefined,
+  departmentPrivileges: [] as Array<string | number>,
+  personalPrivileges: [] as Array<string | number>
+});
+
+const authFormRef = ref<ElFormInstance>();
 /**
  * 组件主入口
  * @description 包含组件模板、逻辑和样式
@@ -446,6 +443,63 @@ const submitBatchAuth = async () => {
     await getList();
   } catch (error) {
     console.error('批量授权失败:', error);
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+
+/** 单个授权按钮操作 */
+const handleAuth = async (row?: AgentVO) => {
+  if (!row) {
+    proxy?.$modal.msgError('请选择需要授权的智能体');
+    return;
+  }
+  authForm.appId = row.id;
+  authForm.appTitle = row.title;
+
+  // 查询当前应用的权限信息
+  try {
+    const [deptRes, userRes] = await Promise.all([
+      queryDifyDepartmentPrivileges(row.appCode),
+      queryDifyPersonalPrivileges(row.appCode)
+    ]);
+    authForm.departmentPrivileges = deptRes.data || [];
+    authForm.personalPrivileges = userRes.data || [];
+  } catch (error) {
+    console.error('查询权限信息失败:', error);
+    authForm.departmentPrivileges = [];
+    authForm.personalPrivileges = [];
+  }
+
+  authDialog.visible = true;
+};
+
+/** 取消单个授权 */
+const cancelAuth = () => {
+  authDialog.visible = false;
+  authForm.appId = undefined;
+  authForm.appTitle = undefined;
+  authForm.departmentPrivileges = [];
+  authForm.personalPrivileges = [];
+};
+
+/** 提交单个授权 */
+const submitAuth = async () => {
+  buttonLoading.value = true;
+  try {
+    // 获取当前选中的智能体信息
+    const selectedAgent = agentList.value.find(agent => agent.id === authForm.appId);
+    if (!selectedAgent) {
+      proxy?.$modal.msgError('未找到选中的智能体');
+      return;
+    }
+
+    await updateDifyAuthorization(selectedAgent.appCode, authForm.departmentPrivileges, authForm.personalPrivileges);
+    proxy?.$modal.msgSuccess('单个授权成功');
+    authDialog.visible = false;
+    await getList();
+  } catch (error) {
+    console.error('单个授权失败:', error);
   } finally {
     buttonLoading.value = false;
   }

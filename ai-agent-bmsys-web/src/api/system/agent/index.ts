@@ -87,6 +87,50 @@ export const syncApp = (workspace: string): AxiosPromise => {
 };
 
 /**
+ * 查询Dify应用的部门权限
+ * @param appCode 应用编码
+ */
+export const queryDifyDepartmentPrivileges = (appCode: string): AxiosPromise<number[]> => {
+  return request({
+    url: `/system/agent-dify/departments/${appCode}`,
+    method: 'get'
+  });
+};
+
+/**
+ * 查询Dify应用的个人权限
+ * @param appCode 应用编码
+ */
+export const queryDifyPersonalPrivileges = (appCode: string): AxiosPromise<number[]> => {
+  return request({
+    url: `/system/agent-dify/users/${appCode}`,
+    method: 'get'
+  });
+};
+
+/**
+ * 单个Dify应用授权
+ * @param appCode 应用编码
+ * @param departmentPrivileges 部门权限ID列表
+ * @param personalPrivileges 个人权限ID列表
+ */
+export const updateDifyAuthorization = (appCode: string, departmentPrivileges?: number[], personalPrivileges?: number[]) => {
+  const params = new URLSearchParams();
+  if (departmentPrivileges && departmentPrivileges.length > 0) {
+    departmentPrivileges.forEach((id) => params.append('departmentPrivileges', id.toString()));
+  }
+  if (personalPrivileges && personalPrivileges.length > 0) {
+    personalPrivileges.forEach((id) => params.append('personalPrivileges', id.toString()));
+  }
+
+  return request({
+    url: `/system/agent-dify/auth/${appCode}`,
+    method: 'put',
+    params: params
+  });
+};
+
+/**
  * 批量授权智能体APP
  * @param data 包含智能体ID列表和权限列表
  */

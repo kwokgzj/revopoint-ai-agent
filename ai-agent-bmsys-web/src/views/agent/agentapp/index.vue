@@ -1,6 +1,7 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
+      :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -45,15 +46,9 @@
               />
             </el-form-item> -->
             <el-form-item label="创建日期" style="width: 308px">
-              <el-date-picker
-                v-model="dateRangeCreateTime"
-                value-format="YYYY-MM-DD HH:mm:ss"
-                type="daterange"
-                range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
-              />
+              <el-date-picker v-model="dateRangeCreateTime" value-format="YYYY-MM-DD HH:mm:ss" type="daterange"
+                range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"
+                :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -68,17 +63,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:agentapp:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['system:agentapp:add']" type="primary" plain icon="Plus"
+              @click="handleAdd">新增</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:agentapp:edit']" type="primary" plain icon="User" :disabled="multiple" @click="handleBatchAuth"
-              >批量授权</el-button
-            >
+            <el-button v-hasPermi="['system:agentapp:edit']" type="primary" plain icon="User" :disabled="multiple"
+              @click="handleBatchAuth">批量授权</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:agentapp:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"
-              >删除</el-button
-            >
+            <el-button v-hasPermi="['system:agentapp:remove']" type="danger" plain icon="Delete" :disabled="multiple"
+              @click="handleDelete()">删除</el-button>
           </el-col>
           <!-- <el-col :span="1.5">
             <el-button v-hasPermi="['system:agentapp:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
@@ -144,19 +138,26 @@
             </el-tooltip>
           </template>
         </el-table-column> -->
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="80">
+        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="120">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:agentapp:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
+              <el-button v-hasPermi="['system:agentapp:edit']" link type="primary" icon="Edit"
+                @click="handleUpdate(scope.row)"></el-button>
+            </el-tooltip>
+            <el-tooltip content="授权" placement="top">
+              <el-button v-hasPermi="['system:agentapp:edit']" link type="success" icon="User"
+                @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:agentapp:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
+              <el-button v-hasPermi="['system:agentapp:remove']" link type="primary" icon="Delete"
+                @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+        :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改通用智能体APP对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -165,68 +166,36 @@
           <el-form-item label="APPID" prop="appId">
             <el-input v-model="form.appId" :disabled="true" placeholder="请输入APPID" />
           </el-form-item>
-          <!-- <el-form-item label="APP秘钥" prop="appSecret">
-            <el-input v-model="form.appSecret" :disabled="true" placeholder="请输入APP秘钥" />
-          </el-form-item>
-          <el-form-item label="Jwt公钥" prop="appJwtPubKey">
-            <el-input v-model="form.appJwtPubKey" :disabled="true" placeholder="请输入Jwt公钥" />
-          </el-form-item>
-          <el-form-item label="Jwt私钥" prop="appJwtPrivKey">
-            <el-input v-model="form.appJwtPrivKey" :disabled="true" placeholder="请输入Jwt私钥" />
-          </el-form-item> -->
-          <el-form-item label="部门权限" prop="departmentPrivileges">
-            <el-tree-select
-              v-model="form.departmentPrivileges"
-              multiple
-              :data="deptOptions"
-              :props="{ value: 'id', label: 'label', children: 'children' }"
-              value-key="id"
-              placeholder="请选择归属部门"
-              check-strictly
-              filterable
-              @change="handleDeptChange"
-              @filter-method="handleDepartmentFilter"
-            />
-          </el-form-item>
-          <el-form-item label="个人权限" prop="personalPrivileges">
-            <el-select v-model="form.personalPrivileges" filterable multiple placeholder="Select" @filter-method="handleUserFilter">
-              <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
-            </el-select>
-          </el-form-item>
         </template>
         <el-form-item label="名称" prop="title">
           <el-input v-model="form.title" placeholder="请输入名称" />
         </el-form-item>
         <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入描述" />
+          <el-input v-model="form.description" type="textarea" placeholder="请输入描述" />
         </el-form-item>
         <el-form-item label="链接" prop="url">
           <el-input v-model="form.url" placeholder="请输入链接" />
         </el-form-item>
         <el-form-item label="类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择类型">
-            <el-option label="链接" value="link" />
+            <el-option label="链接" value="link"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="logo" prop="logo">
-          <el-input v-model="form.logo" placeholder="输入logo完整图片路径" />
+          <image-upload v-model="form.logo" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
-          <el-select v-model="form.status" placeholder="请选择状态">
-            <el-option label="正常" value="N" />
-            <el-option label="禁用" value="D" />
-          </el-select>
+          <el-radio-group v-model="form.status">
+            <el-radio value="N">正常</el-radio>
+            <el-radio value="D">禁用</el-radio>
+          </el-radio-group>
         </el-form-item>
-        <el-form-item label="身份参数" prop="tokenParamKey">
-          <el-input v-model="form.tokenParamKey" placeholder="默认client_token" />
+        <el-form-item v-if="!dialog.title.includes('修改')" label="token参数名" prop="tokenParamKey">
+          <el-input v-model="form.tokenParamKey" placeholder="请输入token传递的参数名" />
         </el-form-item>
-        <!-- <el-form-item label="创建日期" prop="createTime">
-          <el-date-picker v-model="form.createTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择创建日期">
-          </el-date-picker>
-        </el-form-item> -->
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -240,21 +209,15 @@
     <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
       <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select
-            v-model="batchAuthForm.departmentPrivileges"
-            multiple
-            :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            value-key="id"
-            placeholder="请选择归属部门"
-            check-strictly
-            filterable
-            @filter-method="handleDepartmentFilter"
-          />
+          <el-tree-select v-model="batchAuthForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
+          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -265,11 +228,38 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 单个授权对话框 -->
+    <el-dialog v-model="authDialog.visible" :title="authDialog.title" width="500px" append-to-body>
+      <el-form ref="authFormRef" :model="authForm" label-width="80px">
+        <el-form-item label="应用名称">
+          <el-input v-model="authForm.appTitle" disabled />
+        </el-form-item>
+        <el-form-item label="部门权限" prop="departmentPrivileges">
+          <el-tree-select v-model="authForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
+        </el-form-item>
+        <el-form-item label="个人权限" prop="personalPrivileges">
+          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitAuth">确 定</el-button>
+          <el-button @click="cancelAuth">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup name="Agentapp" lang="ts">
-import { listAgentapp, getAgentapp, delAgentapp, addAgentapp, updateAgentapp, generateJwtKeyPair, batchAuthAgent } from '@/api/system/agentapp';
+import { listAgentapp, getAgentapp, delAgentapp, addAgentapp, updateAgentapp, generateJwtKeyPair, batchAuthAgent, queryDepartmentPrivileges, queryPersonalPrivileges, updateAuthorization } from '@/api/system/agentapp';
 import { AgentappVO, AgentappQuery, AgentappForm } from '@/api/system/agentapp/types';
 import useClipboard from 'vue-clipboard3';
 
@@ -317,6 +307,20 @@ const batchAuthForm = reactive({
 });
 
 const batchAuthFormRef = ref<ElFormInstance>();
+
+const authDialog = reactive<DialogOption>({
+  visible: false,
+  title: '应用授权'
+});
+
+const authForm = reactive({
+  appCode: '',
+  appTitle: '',
+  departmentPrivileges: [] as Array<string | number>,
+  personalPrivileges: [] as Array<string | number>
+});
+
+const authFormRef = ref<ElFormInstance>();
 
 /** 查询部门下拉树结构 */
 const getDeptTreeSelect = async () => {
@@ -383,6 +387,52 @@ const submitBatchAuth = async () => {
   }
 };
 
+/** 单个授权按钮操作 */
+const handleAuth = async (row: AgentappVO) => {
+  authForm.appCode = row.appId;
+  authForm.appTitle = row.title;
+
+  // 查询当前应用的权限信息
+  try {
+    const [deptRes, userRes] = await Promise.all([
+      queryDepartmentPrivileges(row.appId),
+      queryPersonalPrivileges(row.appId)
+    ]);
+    authForm.departmentPrivileges = deptRes.data || [];
+    authForm.personalPrivileges = userRes.data || [];
+  } catch (error) {
+    console.error('查询权限信息失败:', error);
+    authForm.departmentPrivileges = [];
+    authForm.personalPrivileges = [];
+  }
+
+  authDialog.visible = true;
+};
+
+/** 取消单个授权 */
+const cancelAuth = () => {
+  authDialog.visible = false;
+  authForm.appCode = '';
+  authForm.appTitle = '';
+  authForm.departmentPrivileges = [];
+  authForm.personalPrivileges = [];
+};
+
+/** 提交单个授权 */
+const submitAuth = async () => {
+  buttonLoading.value = true;
+  try {
+    await updateAuthorization(authForm.appCode, authForm.departmentPrivileges, authForm.personalPrivileges);
+    proxy?.$modal.msgSuccess('授权成功');
+    authDialog.visible = false;
+    await getList();
+  } catch (error) {
+    console.error('授权失败:', error);
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+
 const initFormData: AgentappForm = {
   id: undefined,
   appId: undefined,
@@ -397,9 +447,7 @@ const initFormData: AgentappForm = {
   remark: undefined,
   status: undefined,
   tokenParamKey: undefined,
-  createTime: undefined,
-  departmentPrivileges: [],
-  personalPrivileges: []
+  createTime: undefined
 };
 const data = reactive<PageData<AgentappForm, AgentappQuery>>({
   form: { ...initFormData },

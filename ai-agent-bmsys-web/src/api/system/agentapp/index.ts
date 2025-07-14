@@ -74,6 +74,50 @@ export const generateJwtKeyPair = (): AxiosPromise<{ 'publicKey': string; 'priva
 };
 
 /**
+ * 查询应用的部门权限
+ * @param appCode 应用编码
+ */
+export const queryDepartmentPrivileges = (appCode: string): AxiosPromise<number[]> => {
+  return request({
+    url: `/system/agentapp/departments/${appCode}`,
+    method: 'get'
+  });
+};
+
+/**
+ * 查询应用的个人权限
+ * @param appCode 应用编码
+ */
+export const queryPersonalPrivileges = (appCode: string): AxiosPromise<number[]> => {
+  return request({
+    url: `/system/agentapp/users/${appCode}`,
+    method: 'get'
+  });
+};
+
+/**
+ * 单个应用授权
+ * @param appCode 应用编码
+ * @param departmentPrivileges 部门权限ID列表
+ * @param personalPrivileges 个人权限ID列表
+ */
+export const updateAuthorization = (appCode: string, departmentPrivileges?: number[], personalPrivileges?: number[]) => {
+  const params = new URLSearchParams();
+  if (departmentPrivileges && departmentPrivileges.length > 0) {
+    departmentPrivileges.forEach((id) => params.append('departmentPrivileges', id.toString()));
+  }
+  if (personalPrivileges && personalPrivileges.length > 0) {
+    personalPrivileges.forEach((id) => params.append('personalPrivileges', id.toString()));
+  }
+
+  return request({
+    url: `/system/agentapp/auth/${appCode}`,
+    method: 'put',
+    params: params
+  });
+};
+
+/**
  * 批量授权智能体APP
  * @param data 包含智能体ID列表和权限列表
  */

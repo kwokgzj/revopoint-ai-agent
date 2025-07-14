@@ -130,22 +130,15 @@ public class DifyAppServiceImpl implements DifyAppService {
     public Boolean updateByBo(DifyAppBo bo) {
         DifyApp update = MapstructUtils.convert(bo, DifyApp.class);
         validEntityBeforeSave(update);
-        baseMapper.updateById(update);
-        // 现在更新权限信息
-        privilegeService.updatePrivileges(
-                bo.getAppCode(),
-                bo.getDepartmentPrivileges(),
-                bo.getPersonalPrivileges(),
-                AppPrivilegeService.APP_TYPE_DIFY
-        );
-        return true;
+        // 只更新基本信息，权限由授权服务处理
+        return baseMapper.updateById(update) > 0;
     }
 
     /**
      * 保存前的数据校验
      */
     private void validEntityBeforeSave(DifyApp entity) {
-        //TODO 做一些数据校验,如唯一约束
+        // TODO 做一些数据校验,如唯一约束
     }
 
     /**
@@ -158,7 +151,7 @@ public class DifyAppServiceImpl implements DifyAppService {
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if (isValid) {
-            //TODO 做一些业务上的校验,判断是否需要校验
+            // TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteBatchIds(ids) > 0;
     }
@@ -180,7 +173,6 @@ public class DifyAppServiceImpl implements DifyAppService {
                 return;
             }
             log.info("从Dify平台获取到{}个智能体", difyApps.size());
-
 
             // 查询数据库中该工作空间下现有的应用
             LambdaQueryWrapper<DifyApp> queryWrapper = Wrappers.lambdaQuery();
@@ -242,8 +234,7 @@ public class DifyAppServiceImpl implements DifyAppService {
     public List<DifyAppVo> getEnableApps() {
         return baseMapper.selectVoList(
                 new LambdaQueryWrapper<DifyApp>()
-                        .eq(DifyApp::getStatus, "N")
-        );
+                        .eq(DifyApp::getStatus, "N"));
     }
 
     /**
@@ -257,8 +248,7 @@ public class DifyAppServiceImpl implements DifyAppService {
         return baseMapper.selectVoOne(
                 new LambdaQueryWrapper<DifyApp>()
                         .eq(DifyApp::getAppCode, appCode)
-                        .eq(DifyApp::getStatus, "N")
-        );
+                        .eq(DifyApp::getStatus, "N"));
     }
 
     /**
@@ -285,8 +275,7 @@ public class DifyAppServiceImpl implements DifyAppService {
                     app.getAppCode(),
                     bo.getDepartmentPrivileges(),
                     bo.getPersonalPrivileges(),
-                    AppPrivilegeService.APP_TYPE_DIFY
-            );
+                    AppPrivilegeService.APP_TYPE_DIFY);
         }
 
         return 1;
@@ -336,7 +325,7 @@ public class DifyAppServiceImpl implements DifyAppService {
             // 更新应用,保留原有的app_code和id
             app.setId(existingApp.getId());
             app.setTitle(difyApp.getName());
-//            app.setStatus(existingApp.getStatus());
+            // app.setStatus(existingApp.getStatus());
             log.info("更新智能体: {}", app);
             baseMapper.updateById(app);
         }

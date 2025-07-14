@@ -82,13 +82,15 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
                     deptIds.addAll(UserDeptUtils.getLongCollectDeptIds(idsStr));
                 }
             });
-            List<SysDept> depts = deptMapper.selectBatchIds(deptIds);
-            Map<Long, String> deptMap = StreamUtils.toMap(depts, SysDept::getDeptId, SysDept::getDeptName);
-            records.forEach(userVo -> {
-                Collection<Long> userDeptIds = UserDeptUtils.getLongCollectDeptIds(userVo.getDeptId());
-                String dept = userDeptIds.stream().map(deptMap::get).collect(Collectors.joining(","));
-                userVo.setDeptName(dept);
-            });
+            if (!deptIds.isEmpty()){
+                List<SysDept> depts = deptMapper.selectBatchIds(deptIds);
+                Map<Long, String> deptMap = StreamUtils.toMap(depts, SysDept::getDeptId, SysDept::getDeptName);
+                records.forEach(userVo -> {
+                    Collection<Long> userDeptIds = UserDeptUtils.getLongCollectDeptIds(userVo.getDeptId());
+                    String dept = userDeptIds.stream().map(deptMap::get).collect(Collectors.joining(","));
+                    userVo.setDeptName(dept);
+                });
+            }
         }
         return TableDataInfo.build(page);
     }

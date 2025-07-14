@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.agent.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
 import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
@@ -11,11 +12,13 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.Collections;
+import java.util.stream.Collectors;
 
 /**
  * 通用授权控制器基类
  * 提供查询权限、单个授权、批量授权等通用接口
- * 
+ *
  * @author Jian Zhang
  * @date 2025-01-16
  */
@@ -24,7 +27,7 @@ public abstract class BaseAuthorizationController<T> extends BaseController {
     /**
      * 获取授权服务实例
      * 子类需要实现此方法
-     * 
+     *
      * @return 授权服务实例
      */
     protected abstract BaseAuthorizationService<T> getAuthorizationService();

@@ -9,7 +9,7 @@
 ### 1. 创建通用授权服务接口
 
 #### BaseAuthorizationService<T>
-- **位置**: `base-bmsys-modules/bmsys-modules-agent/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/BaseAuthorizationService.java`
+- **位置**: `base-bmsys-modules/bmsys-modules-client-manage/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/BaseAuthorizationService.java`
 - **功能**: 定义通用的授权管理接口
 - **主要方法**:
   - `queryAuthorizationInfo(Long appId)`: 查询应用的授权信息
@@ -19,7 +19,7 @@
   - `batchAuthorization(BatchAuthBo)`: 批量应用授权
 
 #### AbstractAuthorizationService<T>
-- **位置**: `base-bmsys-modules/bmsys-modules-agent/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/impl/AbstractAuthorizationService.java`
+- **位置**: `base-bmsys-modules/bmsys-modules-client-manage/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/impl/AbstractAuthorizationService.java`
 - **功能**: 提供通用的授权逻辑实现
 - **特点**: 
   - 实现了大部分通用授权逻辑
@@ -28,7 +28,7 @@
 ### 2. 创建通用授权控制器基类
 
 #### BaseAuthorizationController<T>
-- **位置**: `base-bmsys-modules/bmsys-modules-agent/src/main/java/com/revopoint/ai/agent/bmsys/agent/controller/BaseAuthorizationController.java`
+- **位置**: `base-bmsys-modules/bmsys-modules-client-manage/src/main/java/com/revopoint/ai/agent/bmsys/agent/controller/BaseAuthorizationController.java`
 - **功能**: 提供通用的授权接口
 - **主要接口**:
   - `GET /{id}`: 获取应用详细信息（包含权限信息）
@@ -40,12 +40,12 @@
 ### 3. 具体实现类
 
 #### AgentAppAuthorizationService
-- **位置**: `base-bmsys-modules/bmsys-modules-agent/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/impl/AgentAppAuthorizationService.java`
+- **位置**: `base-bmsys-modules/bmsys-modules-client-manage/src/main/java/com/revopoint/ai/agent/bmsys/agent/service/impl/AgentAppAuthorizationService.java`
 - **功能**: AgentApp的授权服务实现
 - **应用类型**: `APP_TYPE_AGENT`
 
 #### DifyAppAuthorizationService
-- **位置**: `base-bmsys-modules/bmsys-modules-agent/src/main/java/com/revopoint/ai/agent/bmsys/dify/service/impl/DifyAppAuthorizationService.java`
+- **位置**: `base-bmsys-modules/bmsys-modules-client-manage/src/main/java/com/revopoint/ai/agent/bmsys/dify/service/impl/DifyAppAuthorizationService.java`
 - **功能**: DifyApp的授权服务实现
 - **应用类型**: `APP_TYPE_DIFY`
 

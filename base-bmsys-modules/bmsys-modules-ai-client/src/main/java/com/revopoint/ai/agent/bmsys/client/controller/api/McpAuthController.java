@@ -20,9 +20,17 @@ package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.revopoint.ai.agent.bmsys.agent.utils.AppPrivilegeUtils;
+import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.mcp.config.McpAuthProperties;
+import com.revopoint.ai.agent.bmsys.mcp.domain.McpServer;
 import com.revopoint.ai.agent.bmsys.mcp.domain.bo.McpAuthResult;
+import com.revopoint.ai.agent.bmsys.mcp.mapper.McpServerMapper;
 import com.revopoint.ai.agent.bmsys.mcp.service.McpAuthService;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
+import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
+import com.revopoint.ai.agent.bmsys.system.util.jwt.JwtPayload;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -48,6 +56,9 @@ public class McpAuthController {
 
     private final McpAuthProperties mcpAuthProperties;
     private final McpAuthService mcpAuthService;
+    private final McpServerMapper mcpServerMapper;
+    private final AppPrivilegeUtils appPrivilegeUtils;
+    private final ISysUserService sysUserService;
 
     /**
      * MCP认证接口
@@ -83,8 +94,48 @@ public class McpAuthController {
                 setErrorResponse(response, authResult.getHttpStatus(), authResult.getErrorMessage());
                 return;
             }
+//
+//            // 4. 根据MCP Server名称查找对应的服务器记录
+//            McpServer mcpServer = mcpServerMapper.selectOne(
+//                    new LambdaQueryWrapper<McpServer>()
+//                            .eq(McpServer::getName, mcpServerName.get())
+//                            .eq(McpServer::getStatus, "N"));
+//
+//            if (mcpServer == null) {
+//                log.warn("MCP server not found or disabled: {}", mcpServerName.get());
+//                setErrorResponse(response, HttpStatus.NOT_FOUND, "MCP server not found or disabled");
+//                return;
+//            }
+//
+//            // 5. 验证用户是否有权限访问该MCP Server
+//            JwtPayload userInfo = authResult.getUserInfo();
+//            if (userInfo != null && StrUtil.isNotBlank(userInfo.getUserId())) {
+//                Long userId = Long.valueOf(userInfo.getUserId());
+//
+//                // 如果不是超级管理员，检查具体权限
+//                if (!LoginHelper.isSuperAdmin(userId)) {
+//                    // 获取用户信息
+//                    SysUserVo userVo = sysUserService.selectUserById(userId);
+//                    if (userVo == null) {
+//                        log.warn("User not found: {}", userId);
+//                        setErrorResponse(response, HttpStatus.UNAUTHORIZED, "User not found");
+//                        return;
+//                    }
+//
+//                    // 使用MCP Server的id作为应用编码检查权限
+//                    String appCode = String.valueOf(mcpServer.getId());
+//                    boolean hasPermission = appPrivilegeUtils.checkUserPrivilege(userId, userVo.getDeptId(), appCode);
+//
+//                    if (!hasPermission) {
+//                        log.warn("User {} does not have permission to access MCP server: {} (id: {})",
+//                                userId, mcpServerName.get(), mcpServer.getId());
+//                        setErrorResponse(response, HttpStatus.FORBIDDEN, "Insufficient permissions for MCP server");
+//                        return;
+//                    }
+//                }
+//            }
 
-            // 4. 认证成功
+            // 6. 认证成功
             response.setStatus(HttpStatus.OK.value());
             log.info("MCP authentication successful for server: {} from IP: {}, user: {}",
                     mcpServerName.get(), request.getRemoteAddr(),

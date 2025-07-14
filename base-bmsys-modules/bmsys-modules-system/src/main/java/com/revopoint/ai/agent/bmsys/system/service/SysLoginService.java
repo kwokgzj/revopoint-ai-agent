@@ -4,6 +4,7 @@ import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.common.core.constant.Constants;
 import com.revopoint.ai.agent.bmsys.common.core.constant.GlobalConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.dto.RoleDTO;
@@ -110,7 +111,7 @@ public class SysLoginService {
 
         // TODO 这里暂时使用第一个部门为主部门
         SysDeptVo dept = null;
-        if (ObjectUtil.isNotNull(user.getDeptId())) {
+        if (StrUtil.isNotBlank(user.getDeptId())) {
             Long mainDeptId = UserDeptUtils.getMainDeptId(user.getDeptId());
             dept = deptService.selectDeptById(mainDeptId);
             loginUser.setDeptId(mainDeptId);

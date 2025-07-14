@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.agent.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.revopoint.ai.agent.bmsys.agent.domain.AppPrivilege;
 import com.revopoint.ai.agent.bmsys.agent.mapper.AppPrivilegeMapper;
@@ -115,6 +116,11 @@ public class AppPrivilegeServiceImpl implements AppPrivilegeService {
                 privilege.setType(appType);
                 appPrivileges.add(privilege);
             });
+        }
+
+        // 如果没有权限，说明是取消所有授权
+        if (CollUtil.isEmpty(departmentPrivileges) && CollUtil.isEmpty(personalPrivileges)) {
+            return true;
         }
 
         boolean insertBatch = baseMapper.insertBatch(appPrivileges);

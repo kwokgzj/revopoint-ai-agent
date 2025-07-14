@@ -13,10 +13,9 @@ import java.util.List;
  */
 public interface AppPrivilegeService {
 
-
     public static String APP_TYPE_DIFY = "dify";
     public static String APP_TYPE_AGENT = "agent";
-
+    public static String APP_TYPE_MCP = "mcp";
 
     /**
      * 查询智能体所有权限
@@ -25,7 +24,6 @@ public interface AppPrivilegeService {
      * @return
      */
     List<AppPrivilege> queryAllPriv(String appCode);
-
 
     /**
      * 查询智能体部门权限
@@ -43,7 +41,6 @@ public interface AppPrivilegeService {
      */
     Collection<Long> queryUserPriv(String appCode);
 
-
     /**
      * 更新智能体权限
      *
@@ -53,7 +50,8 @@ public interface AppPrivilegeService {
      * @param appType              APP类型
      * @return
      */
-    boolean updatePrivileges(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges, String appType);
+    boolean updatePrivileges(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges,
+            String appType);
 
     /**
      * 批量删除智能体权限（通过dify app的code）

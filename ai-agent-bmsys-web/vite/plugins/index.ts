@@ -22,7 +22,9 @@ export default (viteEnv: any, isBuild = false): [] => {
   vitePlugins.push(createSvgIconsPlugin(path, isBuild));
   vitePlugins.push(createSetupExtend());
   vitePlugins.push(createI18n(path));
-  vitePlugins.push(vueDevTools());
+  vitePlugins.push(vueDevTools({
+    launchEditor: 'cursor',
+  }));
   // vitePlugins.push(
   //   Inspector({
   //     // 可选配置

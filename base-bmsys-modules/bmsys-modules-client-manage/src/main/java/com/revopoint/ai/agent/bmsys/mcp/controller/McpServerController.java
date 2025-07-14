@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import com.revopoint.ai.agent.bmsys.common.idempotent.annotation.RepeatSubmit;
 import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
+import com.revopoint.ai.agent.bmsys.agent.controller.BaseAuthorizationController;
+import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
+import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
 import com.revopoint.ai.agent.bmsys.common.web.core.BaseController;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.PageQuery;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
@@ -20,6 +23,7 @@ import com.revopoint.ai.agent.bmsys.common.excel.utils.ExcelUtil;
 import com.revopoint.ai.agent.bmsys.mcp.domain.vo.McpServerVo;
 import com.revopoint.ai.agent.bmsys.mcp.domain.bo.McpServerBo;
 import com.revopoint.ai.agent.bmsys.mcp.service.McpServerService;
+import com.revopoint.ai.agent.bmsys.mcp.service.impl.McpServerAuthorizationService;
 import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 
 /**
@@ -32,9 +36,18 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/client/mcpserver")
-public class McpServerController extends BaseController {
+public class McpServerController extends BaseAuthorizationController<McpServerVo> {
 
     private final McpServerService mcpServerService;
+    private final McpServerAuthorizationService mcpServerAuthorizationService;
+
+    /**
+     * 获取授权服务实例
+     */
+    @Override
+    protected BaseAuthorizationService<McpServerVo> getAuthorizationService() {
+        return mcpServerAuthorizationService;
+    }
 
     /**
      * 查询MCP Server列表
@@ -57,15 +70,14 @@ public class McpServerController extends BaseController {
     }
 
     /**
-     * 获取MCP Server详细信息
+     * 获取MCP Server详细信息（包含权限信息）
      *
      * @param id 主键
      */
     @SaCheckPermission("client:mcpserver:query")
-    @GetMapping("/{id}")
-    public R<McpServerVo> getInfo(@NotNull(message = "主键不能为空")
-                                     @PathVariable Long id) {
-        return R.ok(mcpServerService.queryById(id));
+    @Override
+    public R<McpServerVo> getAuthorizationInfo(@NotNull(message = "主键不能为空") @PathVariable Long id) {
+        return super.getAuthorizationInfo(id);
     }
 
     /**
@@ -98,8 +110,18 @@ public class McpServerController extends BaseController {
     @SaCheckPermission("client:mcpserver:remove")
     @Log(title = "MCP Server", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    public R<Void> remove(@NotEmpty(message = "主键不能为空")
-                          @PathVariable Long[] ids) {
+    public R<Void> remove(@NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         return toAjax(mcpServerService.deleteWithValidByIds(List.of(ids), true));
+    }
+
+    /**
+     * 批量授权MCP Server
+     */
+    @SaCheckPermission("client:mcpserver:edit")
+    @Log(title = "MCP Server批量授权", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @Override
+    public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {
+        return super.batchAuthorization(batchAuthBo);
     }
 }

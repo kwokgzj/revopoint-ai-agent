@@ -8,7 +8,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.revopoint.ai.agent.bmsys.agent.utils.AppPrivilegeUtils;
+import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.mcp.service.McpAuthService;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
+import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.revopoint.ai.agent.bmsys.mcp.domain.bo.McpServerBo;
@@ -36,6 +40,8 @@ public class McpServerServiceImpl implements McpServerService {
     private final McpServerMapper baseMapper;
 
     private final McpAuthService mcpAuthService;
+    private final AppPrivilegeUtils appPrivilegeUtils;
+    private final ISysUserService sysUserService;
 
     /**
      * 查询MCP Server
@@ -82,7 +88,8 @@ public class McpServerServiceImpl implements McpServerService {
         lqw.like(StringUtils.isNotBlank(bo.getDisplayName()), McpServer::getDisplayName, bo.getDisplayName());
         lqw.eq(StringUtils.isNotBlank(bo.getIcon()), McpServer::getIcon, bo.getIcon());
         lqw.like(StringUtils.isNotBlank(bo.getDescription()), McpServer::getDescription, bo.getDescription());
-        lqw.like(StringUtils.isNotBlank(bo.getLongDescription()), McpServer::getLongDescription, bo.getLongDescription());
+        lqw.like(StringUtils.isNotBlank(bo.getLongDescription()), McpServer::getLongDescription,
+                bo.getLongDescription());
         lqw.eq(StringUtils.isNotBlank(bo.getType()), McpServer::getType, bo.getType());
         lqw.eq(StringUtils.isNotBlank(bo.getCommand()), McpServer::getCommand, bo.getCommand());
         lqw.like(StringUtils.isNotBlank(bo.getPackageName()), McpServer::getPackageName, bo.getPackageName());
@@ -132,7 +139,7 @@ public class McpServerServiceImpl implements McpServerService {
      * 保存前的数据校验
      */
     private void validEntityBeforeSave(McpServer entity) {
-        //TODO 做一些数据校验,如唯一约束
+        // TODO 做一些数据校验,如唯一约束
     }
 
     /**
@@ -145,27 +152,59 @@ public class McpServerServiceImpl implements McpServerService {
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if (isValid) {
-            //TODO 做一些业务上的校验,判断是否需要校验
+            // TODO 做一些业务上的校验,判断是否需要校验
         }
         return baseMapper.deleteBatchIds(ids) > 0;
     }
 
     /**
-     * 客户端获取MCP Server列表
+     * 客户端获取MCP Server列表（基于用户权限过滤）
      *
      * @return
      */
     @Override
     public MCPServerResp getMcpServerList(Long userId) {
-        Collection<McpServer> mcpServers = baseMapper.selectList(
+        // 获取所有启用的MCP Server
+        Collection<McpServer> allMcpServers = baseMapper.selectList(
                 new LambdaQueryWrapper<McpServer>()
                         .eq(McpServer::getStatus, "N") // 仅查询状态为N的服务器
-                        .orderByAsc(McpServer::getCreateTime) // 按名称升序排序
+                        .orderByAsc(McpServer::getCreateTime) // 按创建时间升序排序
         );
 
-        String token = mcpAuthService.generateMcpToken(userId + "", mcpServers.stream().map(McpServer::getName).collect(Collectors.toList()));
+        // 如果是超级管理员，返回所有服务器
+        if (LoginHelper.isSuperAdmin(userId)) {
+            return buildMcpServerResp(userId, allMcpServers);
+        }
+
+        // 获取用户信息
+        SysUserVo userVo = sysUserService.selectUserById(userId);
+        if (userVo == null) {
+            return buildEmptyMcpServerResp(userId);
+        }
+
+        // 根据权限过滤MCP Server
+        List<McpServer> authorizedServers = allMcpServers.stream()
+                .filter(mcpServer -> {
+                    // 使用id作为应用编码检查权限
+                    String appCode = String.valueOf(mcpServer.getId());
+                    return appPrivilegeUtils.checkUserPrivilege(userId, userVo.getDeptId(), appCode);
+                })
+                .collect(Collectors.toList());
+
+        return buildMcpServerResp(userId, authorizedServers);
+    }
+
+    /**
+     * 构建MCP Server响应对象
+     */
+    private MCPServerResp buildMcpServerResp(Long userId, Collection<McpServer> mcpServers) {
+        // 生成JWT令牌，包含用户可访问的服务器名称
+        String token = mcpAuthService.generateMcpToken(userId + "",
+                mcpServers.stream().map(McpServer::getName).collect(Collectors.toList()));
+
         MCPServerResp mcpServerResp = new MCPServerResp();
         mcpServerResp.setMcpToken(token);
+
         if (mcpServers.isEmpty()) {
             return mcpServerResp;
         }
@@ -175,14 +214,11 @@ public class McpServerServiceImpl implements McpServerService {
         for (McpServer mcpServer : mcpServers) {
             MCPServerResp.MCPServerItem item = new MCPServerResp.MCPServerItem();
             item.setBaseUrl(mcpServer.getBaseUrl());
-//            item.setCommand(mcpServer.getCommand());
-//            item.setCommandArgs(mcpServer.getCommandArgs() != null ? Lists.newArrayList(mcpServer.getCommandArgs().split("\\|\\|")) : new ArrayList<>());
             item.setDescription(mcpServer.getDescription());
             item.setDisplayName(mcpServer.getDisplayName());
             item.setIcon(mcpServer.getIcon());
             item.setLongDescription(mcpServer.getLongDescription());
             item.setName(mcpServer.getName());
-//            item.setPackageName(mcpServer.getPackageName());
             item.setPackageUrl(mcpServer.getPackageUrl());
             item.setPlatformArch(mcpServer.getPlatformArch());
             item.setPlatformos(mcpServer.getPlatformOs());
@@ -192,7 +228,15 @@ public class McpServerServiceImpl implements McpServerService {
         }
 
         mcpServerResp.setServers(serverItems);
+        return mcpServerResp;
+    }
 
+    /**
+     * 构建空的MCP Server响应对象
+     */
+    private MCPServerResp buildEmptyMcpServerResp(Long userId) {
+        MCPServerResp mcpServerResp = new MCPServerResp();
+        mcpServerResp.setMcpToken(mcpAuthService.generateMcpToken(userId + "", new ArrayList<>()));
         return mcpServerResp;
     }
 }

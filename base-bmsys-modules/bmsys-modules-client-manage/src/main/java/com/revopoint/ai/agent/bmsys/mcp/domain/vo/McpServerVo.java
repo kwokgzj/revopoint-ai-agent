@@ -8,8 +8,8 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Date;
-
 
 /**
  * MCP Server视图对象 mcp_server
@@ -133,5 +133,14 @@ public class McpServerVo implements Serializable {
     @ExcelProperty(value = "更新时间")
     private Date updateTime;
 
+    /**
+     * 部门权限列表
+     */
+    private Collection<Long> departmentPrivileges;
+
+    /**
+     * 个人权限列表
+     */
+    private Collection<Long> personalPrivileges;
 
 }

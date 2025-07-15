@@ -94,13 +94,13 @@
             <el-form-item label="返回参数：">{{ form.jsonResult }}</el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="相关智能体">{{ form.personPrivilege }}</el-form-item>
+            <el-form-item label="相关智能体：">{{ form.agentTitle }}</el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="授权部门">{{ form.departmentPrivilege }}</el-form-item>
+            <el-form-item label="授权部门：">{{ form.departmentPrivilege }}</el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="授权人员">{{ form.agentTitle }}</el-form-item>
+            <el-form-item label="授权人员：">{{ form.personPrivilege }}</el-form-item>
           </el-col>
           <el-col :span="6">
             <el-form-item label="操作状态：">
@@ -129,8 +129,11 @@
 </template>
 
 <script setup name="Operlog" lang="ts">
+import { ref, reactive, getCurrentInstance, toRefs, onMounted } from 'vue';
 import { listAgentGrantLog } from '@/api/monitor/operlog';
 import { OperLogForm, OperLogQuery, SysAgentGrantLogVo } from '@/api/monitor/operlog/types';
+import type { ComponentInternalInstance } from 'vue';
+import type { TableInstance, FormInstance } from 'element-plus';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { sys_oper_type, sys_common_status } = toRefs<any>(proxy?.useDict('sys_oper_type', 'sys_common_status'));
@@ -141,11 +144,11 @@ const showSearch = ref(true);
 const ids = ref<Array<number | string>>([]);
 const multiple = ref(true);
 const total = ref(0);
-const dateRange = ref<[DateModelType, DateModelType]>(['', '']);
+const dateRange = ref<[string, string]>(['', '']);
 const defaultSort = ref<any>({ prop: 'operTime', order: 'descending' });
 
-const operLogTableRef = ref<ElTableInstance>();
-const queryFormRef = ref<ElFormInstance>();
+const operLogTableRef = ref<TableInstance>();
+const queryFormRef = ref<FormInstance>();
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -157,6 +160,9 @@ const data = reactive<PageData<OperLogForm, OperLogQuery>>({
     operId: undefined,
     tenantId: undefined,
     title: '',
+    agentTitle: '',
+    departmentPrivilege: '',
+    personPrivilege: '',
     businessType: 0,
     businessTypes: undefined,
     method: '',
@@ -224,7 +230,7 @@ const handleSortChange = (column: any) => {
 /** 详细按钮操作 */
 const handleView = (row: SysAgentGrantLogVo) => {
   dialog.visible = true;
-  form.value = row;
+  form.value = Object.assign({}, form.value, row);
 };
 
 onMounted(() => {

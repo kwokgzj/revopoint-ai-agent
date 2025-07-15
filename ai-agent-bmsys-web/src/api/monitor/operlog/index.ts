@@ -27,8 +27,8 @@ export function cleanOperlog() {
   });
 }
 
-// 查询操作日志列表
-export function listAgentGrantLog(query: OperLogQuery): AxiosPromise<SysAgentGrantLogVo[]> {
+// 查询智能体授权日志列表
+export function listAgentGrantLog(query: OperLogQuery) {
   return request({
     url: '/monitor/agent-grant-log/list',
     method: 'get',

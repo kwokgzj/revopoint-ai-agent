@@ -9,6 +9,7 @@ import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserExportVo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.SysUserVo;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -58,5 +59,8 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
 
     @Override
     int updateById(@Param(Constants.ENTITY) SysUser user);
+
+
+    List<SysUser> selectUsersUserIdIn(Collection<Long> userIds);
 
 }

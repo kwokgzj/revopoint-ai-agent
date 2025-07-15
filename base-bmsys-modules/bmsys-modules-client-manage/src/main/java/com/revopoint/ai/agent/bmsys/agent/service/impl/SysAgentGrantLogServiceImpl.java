@@ -77,9 +77,9 @@ public class SysAgentGrantLogServiceImpl implements SysAgentGrantLogService {
                 .between(params.get("beginTime") != null && params.get("endTime") != null,
                         SysOperLog::getOperTime, params.get("beginTime"), params.get("endTime"))
                 .and(q -> {
-                    q.eq(SysOperLog::getTitle, "智能体授权")
+                    q.like(SysOperLog::getMethod, "updateAuthorization()")
                             .or()
-                            .eq(SysOperLog::getTitle, "智能体批量授权");
+                            .like(SysOperLog::getMethod, "batchAuthorization()");
                 });
         if (StringUtils.isBlank(pageQuery.getOrderByColumn())) {
             pageQuery.setOrderByColumn("oper_id");
@@ -104,25 +104,19 @@ public class SysAgentGrantLogServiceImpl implements SysAgentGrantLogService {
                     JSONObject paramMap = JSONUtil.toBean(logVo.getOperParam(), JSONObject.class);
 
                     // 收集appId
-                    Long appId = paramMap.getLong("id");
-                    if (appId != null) {
-                        appIds.add(appId);
-                    }
-
-                    // 收集agentIds
-                    List<Long> agentIdsObj = paramMap.getBeanList("agentIds", Long.class);
-                    if (agentIdsObj != null && !agentIdsObj.isEmpty()) {
-                        appIds.addAll(agentIdsObj);
+                    Long appCode = paramMap.getLong("appCode");
+                    if (appCode != null) {
+                        appIds.add(appCode);
                     }
 
                     // 收集部门ID
-                    List<Long> deptPrivileges = paramMap.getBeanList("departmentPrivileges", Long.class);
+                    List<Long> deptPrivileges = Arrays.asList(paramMap.getStr("departmentPrivileges").split(",")).stream().map(Long::parseLong).toList();
                     if (deptPrivileges != null && !deptPrivileges.isEmpty()) {
                         deptIds.addAll(deptPrivileges);
                     }
 
                     // 收集用户ID
-                    List<Long> userPrivileges = paramMap.getBeanList("personalPrivileges", Long.class);
+                    List<Long> userPrivileges =Arrays.asList(paramMap.getStr("personalPrivileges").split(",")).stream().map(Long::parseLong).toList();
                     if (userPrivileges != null && !userPrivileges.isEmpty()) {
                         userIds.addAll(userPrivileges);
                     }

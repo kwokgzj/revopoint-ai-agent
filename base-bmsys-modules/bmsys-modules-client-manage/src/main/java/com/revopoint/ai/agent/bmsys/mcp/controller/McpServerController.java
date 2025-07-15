@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.mcp.controller;
 
+import java.util.Collection;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -117,11 +118,24 @@ public class McpServerController extends BaseAuthorizationController<McpServerVo
     /**
      * 批量授权MCP Server
      */
-    @SaCheckPermission("client:mcpserver:edit")
-    @Log(title = "MCP Server批量授权", businessType = BusinessType.UPDATE)
+    @Log(title = "批量授权:MCP工具", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @Override
     public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {
         return super.batchAuthorization(batchAuthBo);
+    }
+
+    /**
+     * 单个应用授权
+     *
+     * @param appCode              应用编码
+     * @param departmentPrivileges 部门权限ID列表
+     * @param personalPrivileges   个人权限ID列表
+     * @return 是否成功
+     */
+    @Override
+    @Log(title = "授权:MCP工具", businessType = BusinessType.UPDATE)
+    public R<Void> updateAuthorization(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges) {
+        return super.updateAuthorization(appCode, departmentPrivileges, personalPrivileges);
     }
 }

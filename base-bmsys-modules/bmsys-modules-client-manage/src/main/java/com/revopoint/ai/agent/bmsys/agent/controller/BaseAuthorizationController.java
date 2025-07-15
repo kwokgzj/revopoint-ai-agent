@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.agent.controller;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
 import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
@@ -72,11 +73,12 @@ public abstract class BaseAuthorizationController<T> extends BaseController {
      * @param personalPrivileges   个人权限ID列表
      * @return 是否成功
      */
-    @Log(title = "单个应用授权", businessType = BusinessType.UPDATE)
+    @Log(title = "授权应用", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/auth/{appCode}")
+    @PutMapping("/auth")
+    @SaCheckPermission("agent:manage:grant")
     public R<Void> updateAuthorization(
-            @NotNull(message = "应用编码不能为空") @PathVariable String appCode,
+            @NotNull(message = "应用编码不能为空") @RequestParam String appCode,
             @RequestParam(value = "departmentPrivileges", required = false) Collection<Long> departmentPrivileges,
             @RequestParam(value = "personalPrivileges", required = false) Collection<Long> personalPrivileges) {
 
@@ -91,6 +93,7 @@ public abstract class BaseAuthorizationController<T> extends BaseController {
     @Log(title = "批量授权应用", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping("/batch")
+    @SaCheckPermission("agent:manage:grant")
     public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {
         boolean result = getAuthorizationService().batchAuthorization(batchAuthBo);
         return toAjax(result);

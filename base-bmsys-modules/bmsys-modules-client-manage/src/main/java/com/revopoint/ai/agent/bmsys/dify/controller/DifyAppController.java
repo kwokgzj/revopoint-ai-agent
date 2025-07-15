@@ -26,6 +26,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -139,11 +140,25 @@ public class DifyAppController extends BaseAuthorizationController<DifyAppVo> {
         return R.ok(difyService.getWorkspaces());
     }
 
+
+    /**
+     * 单个应用授权
+     *
+     * @param appCode              应用编码
+     * @param departmentPrivileges 部门权限ID列表
+     * @param personalPrivileges   个人权限ID列表
+     * @return 是否成功
+     */
+    @Override
+    @Log(title = "授权:Dify知识库", businessType = BusinessType.UPDATE)
+    public R<Void> updateAuthorization(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges) {
+        return super.updateAuthorization(appCode, departmentPrivileges, personalPrivileges);
+    }
+
     /**
      * 批量授权智能体
      */
-    @SaCheckPermission("agent:difymanage:edit")
-    @Log(title = "Dify智能体批量授权", businessType = BusinessType.UPDATE)
+    @Log(title = "批量授权:Dify知识库", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @Override
     public R<Void> batchAuthorization(@RequestBody BatchAuthBo batchAuthBo) {

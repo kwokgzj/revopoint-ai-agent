@@ -21,8 +21,10 @@ package com.revopoint.ai.agent.bmsys.system.service.impl;
 
 import cn.dev33.satoken.secure.BCrypt;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
+import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -43,6 +45,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @author zhangjian
@@ -114,10 +117,7 @@ public class UserSyncServiceImpl implements UserSyncService {
         // 5. 查询关联的系统用户数据
         Map<Long, SysUser> sysUserMap = new HashMap<>();
         if (CollUtil.isNotEmpty(sysUserIds)) {
-            List<SysUser> sysUsers = sysUserMapper.selectList(
-                    new LambdaQueryWrapper<SysUser>()
-                            .in(SysUser::getUserId, sysUserIds)
-            );
+            List<SysUser> sysUsers = sysUserMapper.selectUsersUserIdIn(sysUserIds);
             sysUserMap = sysUsers.stream()
                     .collect(Collectors.toMap(SysUser::getUserId, user -> user, (o1, o2) -> o1));
         }
@@ -379,6 +379,12 @@ public class UserSyncServiceImpl implements UserSyncService {
                     needUpdateSysUser = true;
                 }
 
+                // 把删除状态更正回来
+                if (!StrUtil.equals(sysUser.getDelFlag(), "0")) {
+                    sysUser.setDelFlag("0");
+                    needUpdateSysUser = true;
+                }
+
                 if (needUpdateSysUser) {
                     sysUser.setUpdateTime(new Date());
                     sysUser.setUpdateBy(LoginHelper.getUserId());
@@ -452,24 +458,23 @@ public class UserSyncServiceImpl implements UserSyncService {
 
     /**
      * 根据钉钉用户信息生成系统用户名
-     * 优先使用用户的工号，没有再使用用户ID
-     *
-     * @param dingUser 钉钉用户信息
-     * @return 生成的用户名
+     * 按优先级依次尝试：工号 -> 手机号 -> 邮箱 -> 用户ID -> 随机生成
      */
     private String generateUserName(OapiV2UserListResponse.ListUserResponse dingUser) {
-        String uname = dingUser.getJobNumber();
-        if (uname == null) {
-            uname = dingUser.getMobile();
-        }
-        if (uname == null) {
-            uname = dingUser.getEmail();
-        }
-        if (uname == null) {
-            uname = dingUser.getUserid();
-        }
-        return uname;
+        return Stream.of(
+                        dingUser.getJobNumber(),
+                        dingUser.getMobile(),
+                        dingUser.getEmail(),
+                        dingUser.getUserid()
+                )
+                .filter(StrUtil::isNotBlank)
+                .findFirst()
+                .orElseGet(this::generateFallbackUserName);
+    }
 
+    private String generateFallbackUserName() {
+        // 按当前时间生成一个随机用户名（250715_4位随机数）
+        return StrUtil.format("d{}{}", DateUtil.format(new Date(), "yyMMdd"), RandomUtil.randomNumbers(4));
     }
 
 

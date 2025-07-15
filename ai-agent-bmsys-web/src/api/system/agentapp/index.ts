@@ -109,9 +109,11 @@ export const updateAuthorization = (appCode: string, departmentPrivileges?: numb
   if (personalPrivileges && personalPrivileges.length > 0) {
     personalPrivileges.forEach((id) => params.append('personalPrivileges', id.toString()));
   }
+  params.append('appCode', appCode);
+  params.append('appType', 'agent');
 
   return request({
-    url: `/system/agentapp/auth/${appCode}`,
+    url: `/system/agentapp/auth`,
     method: 'put',
     params: params
   });

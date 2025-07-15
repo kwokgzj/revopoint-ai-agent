@@ -1,7 +1,9 @@
 package com.revopoint.ai.agent.bmsys.system.controller.system;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.config.SaTokenConfig;
 import cn.dev33.satoken.secure.BCrypt;
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -24,10 +26,7 @@ import com.revopoint.ai.agent.bmsys.system.domain.bo.SysRoleBo;
 import com.revopoint.ai.agent.bmsys.system.domain.bo.SysUserBo;
 import com.revopoint.ai.agent.bmsys.system.domain.vo.*;
 import com.revopoint.ai.agent.bmsys.system.listener.SysUserImportListener;
-import com.revopoint.ai.agent.bmsys.system.service.ISysDeptService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysPostService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysRoleService;
-import com.revopoint.ai.agent.bmsys.system.service.ISysUserService;
+import com.revopoint.ai.agent.bmsys.system.service.*;
 import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotNull;
@@ -57,6 +56,7 @@ public class SysUserController extends BaseController {
     private final ISysPostService postService;
     private final ISysDeptService deptService;
 
+    private final SaTokenConfig tokenConfig;
     /**
      * 获取用户列表
      */
@@ -116,6 +116,8 @@ public class SysUserController extends BaseController {
         loginUserInfoVo.setPermissions(loginUser.getMenuPermission());
         loginUserInfoVo.setRoles(loginUser.getRolePermission());
         loginUserInfoVo.setDeptIds(new HashSet<>(UserDeptUtils.getLongCollectDeptIds(user.getDeptId())));
+        // 刷新token
+        StpUtil.renewTimeout(tokenConfig.getTimeout());
         return R.ok(loginUserInfoVo);
     }
 

@@ -1,7 +1,6 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
-      :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -32,12 +31,12 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:difymanage:sync']" type="warning" plain icon="Refresh"
-              @click="handleSync">同步</el-button>
+            <el-button v-hasPermi="['agent:difymanage:sync']" type="warning" plain icon="Refresh" @click="handleSync">同步</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:difymanage:edit']" type="primary" plain icon="User" :disabled="multiple"
-              @click="handleBatchAuth">批量授权</el-button>
+            <el-button v-hasPermi="['agent:manage:grant']" type="primary" plain icon="User" :disabled="multiple" @click="handleBatchAuth"
+              >批量授权</el-button
+            >
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -64,12 +63,10 @@
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="Edit"
-                @click="handleUpdate(scope.row)"></el-button>
+              <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="单独授权" placement="top">
-              <el-button v-hasPermi="['agent:difymanage:edit']" link type="success" icon="User"
-                @click="handleAuth(scope.row)"></el-button>
+            <el-tooltip content="授权" placement="top">
+              <el-button v-hasPermi="['agent:manage:grant']" link type="success" icon="User" @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <!-- <el-tooltip content="预览" placement="top">
               <el-button v-hasPermi="['agent:difymanage:edit']" link type="primary" icon="ChatLineRound" @click="handleAgentClick(scope.row)"></el-button>
@@ -81,8 +78,14 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-        :page-sizes="[100, 200, 300, 400]" :total="total" @pagination="getList" />
+      <pagination
+        v-show="total > 0"
+        v-model:page="queryParams.pageNum"
+        v-model:limit="queryParams.pageSize"
+        :page-sizes="[100, 200, 300, 400]"
+        :total="total"
+        @pagination="getList"
+      />
     </el-card>
     <!-- 添加或修改智能体APP管理对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -109,15 +112,21 @@
     <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
       <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select v-model="batchAuthForm.departmentPrivileges" multiple :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
-            check-strictly filterable @filter-method="handleDepartmentFilter" />
+          <el-tree-select
+            v-model="batchAuthForm.departmentPrivileges"
+            multiple
+            :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }"
+            value-key="id"
+            placeholder="请选择归属部门"
+            check-strictly
+            filterable
+            @filter-method="handleDepartmentFilter"
+          />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户"
-            @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
-              :value="item.userId" />
+          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -136,15 +145,21 @@
           <el-input v-model="authForm.appTitle" disabled />
         </el-form-item>
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select v-model="authForm.departmentPrivileges" multiple :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
-            check-strictly filterable @filter-method="handleDepartmentFilter" />
+          <el-tree-select
+            v-model="authForm.departmentPrivileges"
+            multiple
+            :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }"
+            value-key="id"
+            placeholder="请选择归属部门"
+            check-strictly
+            filterable
+            @filter-method="handleDepartmentFilter"
+          />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户"
-            @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
-              :value="item.userId" />
+          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -159,7 +174,19 @@
 </template>
 
 <script setup name="Agent" lang="ts">
-import { listAgent, getAgent, delAgent, addAgent, updateAgent, listWorkspace, syncApp, batchAuthAgent, queryDifyDepartmentPrivileges, queryDifyPersonalPrivileges, updateDifyAuthorization } from '@/api/system/agent';
+import {
+  listAgent,
+  getAgent,
+  delAgent,
+  addAgent,
+  updateAgent,
+  listWorkspace,
+  syncApp,
+  batchAuthAgent,
+  queryDifyDepartmentPrivileges,
+  queryDifyPersonalPrivileges,
+  updateDifyAuthorization
+} from '@/api/system/agent';
 import { AgentVO, AgentQuery, AgentForm, Workspace } from '@/api/system/agent/types';
 import { DeptVO } from '@/api/system/dept/types';
 import { UserVO } from '@/api/system/user/types';
@@ -459,10 +486,7 @@ const handleAuth = async (row?: AgentVO) => {
 
   // 查询当前应用的权限信息
   try {
-    const [deptRes, userRes] = await Promise.all([
-      queryDifyDepartmentPrivileges(row.appCode),
-      queryDifyPersonalPrivileges(row.appCode)
-    ]);
+    const [deptRes, userRes] = await Promise.all([queryDifyDepartmentPrivileges(row.appCode), queryDifyPersonalPrivileges(row.appCode)]);
     authForm.departmentPrivileges = deptRes.data || [];
     authForm.personalPrivileges = userRes.data || [];
   } catch (error) {
@@ -488,7 +512,7 @@ const submitAuth = async () => {
   buttonLoading.value = true;
   try {
     // 获取当前选中的智能体信息
-    const selectedAgent = agentList.value.find(agent => agent.id === authForm.appId);
+    const selectedAgent = agentList.value.find((agent) => agent.id === authForm.appId);
     if (!selectedAgent) {
       proxy?.$modal.msgError('未找到选中的智能体');
       return;

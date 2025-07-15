@@ -122,9 +122,11 @@ export const updateDifyAuthorization = (appCode: string, departmentPrivileges?: 
   if (personalPrivileges && personalPrivileges.length > 0) {
     personalPrivileges.forEach((id) => params.append('personalPrivileges', id.toString()));
   }
+  params.append('appCode', appCode);
+  params.append('appType', 'dify');
 
   return request({
-    url: `/system/agent-dify/auth/${appCode}`,
+    url: `/system/agent-dify/auth`,
     method: 'put',
     params: params
   });

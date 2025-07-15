@@ -1,7 +1,6 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
-      :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -90,24 +89,25 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:add']" type="primary" plain icon="Plus"
-              @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['client:mcpserver:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:edit']" type="success" plain icon="Edit" :disabled="single"
-              @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['client:mcpserver:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
+              >修改</el-button
+            >
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:remove']" type="danger" plain icon="Delete" :disabled="multiple"
-              @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['client:mcpserver:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"
+              >删除</el-button
+            >
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:export']" type="warning" plain icon="Download"
-              @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['client:mcpserver:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:edit']" type="info" plain icon="UserFilled" :disabled="multiple"
-              @click="handleBatchAuth">批量授权</el-button>
+            <el-button v-hasPermi="['agent:manage:grant']" type="info" plain icon="UserFilled" :disabled="multiple" @click="handleBatchAuth"
+              >批量授权</el-button
+            >
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -116,7 +116,7 @@
       <el-table v-loading="loading" :data="mcpserverList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="false" label="主键ID" align="center" prop="id" width="120" />
-        <el-table-column label="服务ID" align="center" prop="name" width="150" :show-overflow-tooltip="true">
+        <el-table-column label="服务ID" align="center" prop="name" width="200" :show-overflow-tooltip="true">
           <template #default="scope">
             <el-link type="primary" :underline="false" @click="handleViewDetail(scope.row)">
               {{ scope.row.name }}
@@ -134,8 +134,8 @@
         <!-- <el-table-column label="详细描述" align="center" prop="longDescription" width="200" :show-overflow-tooltip="true" /> -->
         <el-table-column label="服务类型" align="center" prop="type" width="120">
           <template #default="scope">
-            <!-- <el-tag v-if="scope.row.type === 'stdio'" type="success">本地</el-tag> -->
-            <el-tag v-if="scope.row.type === 'sse'" type="info">SSE</el-tag>
+            <el-tag v-if="scope.row.type === 'stdio'" type="success">本地</el-tag>
+            <el-tag v-else-if="scope.row.type === 'sse'" type="info">SSE</el-tag>
             <el-tag v-else-if="scope.row.type === 'streamableHttp'" type="warning">StreamableHttp</el-tag>
             <el-tag v-else-if="scope.row.type === 'dxt'" type="danger">DXT离线包</el-tag>
             <el-tag v-else>{{ scope.row.type }}</el-tag>
@@ -186,36 +186,24 @@
             <el-tag v-else>{{ scope.row.status }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" align="center" prop="createTime" width="180">
-          <template #default="scope">
-            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="更新时间" align="center" prop="updateTime" width="180">
-          <template #default="scope">
-            <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d}') }}</span>
-          </template>
-        </el-table-column>
+        <el-table-column label="创建时间" align="center" prop="createTime" />
+        <el-table-column label="更新时间" align="center" prop="updateTime" />
         <el-table-column label="操作" align="center" width="180" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['client:mcpserver:edit']" link type="primary" icon="Edit"
-                @click="handleUpdate(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:mcpserver:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="授权" placement="top">
-              <el-button v-hasPermi="['client:mcpserver:edit']" link type="success" icon="UserFilled"
-                @click="handleAuth(scope.row)"></el-button>
+              <el-button v-hasPermi="['agent:manage:grant']" link type="success" icon="UserFilled" @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['client:mcpserver:remove']" link type="primary" icon="Delete"
-                @click="handleDelete(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:mcpserver:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-        :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改MCP Server对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -237,48 +225,57 @@
         </el-form-item>
         <el-form-item label="服务类型" prop="type">
           <el-select v-model="form.type" placeholder="请选择服务类型">
-            <el-option label="stdio" value="stdio" />
-            <el-option label="sse" value="sse" />
+            <!-- <el-option label="本地（stdio）" value="stdio" /> -->
+            <el-option label="SSE" value="sse" />
+            <el-option label="StreamableHttp" value="streamableHttp" />
+            <el-option label="DXT离线包" value="dxt" />
           </el-select>
         </el-form-item>
-        <el-form-item label="命令" prop="command" v-if="form.type === 'stdio'">
+        <!-- stdio专属字段 -->
+        <el-form-item v-if="form.type === 'stdio'" label="命令" prop="command">
           <el-input v-model="form.command" placeholder="请输入命令" />
           <div class="form-tip">stdio专属命令：npx、uvx</div>
         </el-form-item>
-        <el-form-item label="包名" prop="packageName" v-if="form.type === 'stdio'">
+        <el-form-item v-if="form.type === 'stdio'" label="包名" prop="packageName">
           <el-input v-model="form.packageName" placeholder="请输入包名" />
         </el-form-item>
-        <el-form-item label="包URL" prop="packageUrl" v-if="form.type === 'stdio'">
-          <el-input v-model="form.packageUrl" placeholder="请输入包URL" />
-        </el-form-item>
-        <el-form-item label="命令参数" prop="commandArgs" v-if="form.type === 'stdio'">
+        <el-form-item v-if="form.type === 'stdio'" label="命令参数" prop="commandArgs">
           <el-input v-model="form.commandArgs" placeholder="请输入命令参数" />
         </el-form-item>
-        <el-form-item label="基础URL" prop="baseUrl" v-if="form.type === 'sse'">
+        <!-- dxt专属包下载地址 -->
+        <el-form-item v-if="form.type === 'dxt'" label="包下载地址" prop="packageUrl">
+          <el-input v-model="form.packageUrl" placeholder="请输入dxt包下载地址" />
+          <div class="form-tip">dxt专属包下载地址</div>
+        </el-form-item>
+        <!-- sse/streamableHttp专属基础URL -->
+        <el-form-item v-if="form.type === 'sse' || form.type === 'streamableHttp'" label="基础URL" prop="baseUrl">
           <el-input v-model="form.baseUrl" placeholder="请输入基础URL" />
-          <div class="form-tip">sse专属基础URL</div>
+          <div class="form-tip">sse/streamableHttp专属基础URL</div>
         </el-form-item>
         <el-form-item label="版本" prop="version">
           <el-input v-model="form.version" placeholder="请输入版本" />
         </el-form-item>
         <el-form-item label="平台系统" prop="platformOs">
           <el-select v-model="form.platformOs" placeholder="请选择平台系统">
-            <el-option label="Windows" value="win32" />
-            <el-option label="macOS" value="darwin" />
+            <el-option label="通用（universal）" value="universal" />
+            <el-option label="Windows" value="windows" />
+            <el-option label="MacOS" value="darwin" />
             <el-option label="Linux" value="linux" />
           </el-select>
         </el-form-item>
         <el-form-item label="平台架构" prop="platformArch">
           <el-select v-model="form.platformArch" placeholder="请选择平台架构">
-            <el-option label="x64" value="x64" />
-            <el-option label="arm64" value="arm64" />
+            <el-option label="通用（universal）" value="universal" />
+            <el-option label="x86_64" value="x86_64" />
+            <el-option label="aarch64" value="aarch64" />
+            <el-option label="i686" value="i686" />
           </el-select>
         </el-form-item>
         <el-form-item label="状态" prop="status">
-          <el-radio-group v-model="form.status">
-            <el-radio label="0">正常</el-radio>
-            <el-radio label="1">停用</el-radio>
-          </el-radio-group>
+          <el-select v-model="form.status" placeholder="请选择状态">
+            <el-option label="正常" value="N" />
+            <el-option label="禁用" value="D" />
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -293,15 +290,21 @@
     <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
       <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select v-model="batchAuthForm.departmentPrivileges" multiple :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
-            check-strictly filterable @filter-method="handleDepartmentFilter" />
+          <el-tree-select
+            v-model="batchAuthForm.departmentPrivileges"
+            multiple
+            :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }"
+            value-key="id"
+            placeholder="请选择归属部门"
+            check-strictly
+            filterable
+            @filter-method="handleDepartmentFilter"
+          />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户"
-            @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
-              :value="item.userId" />
+          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -320,15 +323,21 @@
           <el-input v-model="authForm.appTitle" disabled />
         </el-form-item>
         <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select v-model="authForm.departmentPrivileges" multiple :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
-            check-strictly filterable @filter-method="handleDepartmentFilter" />
+          <el-tree-select
+            v-model="authForm.departmentPrivileges"
+            multiple
+            :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }"
+            value-key="id"
+            placeholder="请选择归属部门"
+            check-strictly
+            filterable
+            @filter-method="handleDepartmentFilter"
+          />
         </el-form-item>
         <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户"
-            @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
-              :value="item.userId" />
+          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
           </el-select>
         </el-form-item>
       </el-form>
@@ -386,7 +395,9 @@
           {{ detailData.platformArch || '-' }}
         </el-descriptions-item>
         <el-descriptions-item label="状态">
-          <dict-tag :options="sys_normal_disable" :value="detailData.status" />
+          <el-tag v-if="detailData.status === 'N'" type="success">正常</el-tag>
+          <el-tag v-else-if="detailData.status === 'D'" type="danger">禁用</el-tag>
+          <el-tag v-else>{{ detailData.status || '-' }}</el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="创建时间">
           {{ parseTime(detailData.createTime, '{y}-{m}-{d} {h}:{i}:{s}') || '-' }}
@@ -405,7 +416,17 @@
 </template>
 
 <script setup name="Mcpserver" lang="ts">
-import { listMcpServer, getMcpServer, delMcpServer, addMcpServer, updateMcpServer, queryMcpDepartmentPrivileges, queryMcpPersonalPrivileges, updateMcpAuthorization, batchAuthMcpServer } from '@/api/client/mcpserver';
+import {
+  listMcpServer,
+  getMcpServer,
+  delMcpServer,
+  addMcpServer,
+  updateMcpServer,
+  queryMcpDepartmentPrivileges,
+  queryMcpPersonalPrivileges,
+  updateMcpAuthorization,
+  batchAuthMcpServer
+} from '@/api/client/mcpserver';
 import { McpServerVO, McpServerQuery, McpServerForm, BatchAuthMcpForm } from '@/api/client/mcpserver/types';
 import { DeptVO } from '@/api/system/dept/types';
 import { UserVO } from '@/api/system/user/types';
@@ -679,10 +700,7 @@ const handleAuth = async (row: McpserverVO) => {
 
   // 查询当前应用的权限信息
   try {
-    const [deptRes, userRes] = await Promise.all([
-      queryMcpDepartmentPrivileges(row.id),
-      queryMcpPersonalPrivileges(row.id)
-    ]);
+    const [deptRes, userRes] = await Promise.all([queryMcpDepartmentPrivileges(row.id), queryMcpPersonalPrivileges(row.id)]);
     authForm.departmentPrivileges = deptRes.data || [];
     authForm.personalPrivileges = userRes.data || [];
   } catch (error) {

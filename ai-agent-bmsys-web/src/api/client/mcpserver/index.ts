@@ -109,9 +109,10 @@ export const updateMcpAuthorization = (serverId: string, departmentPrivileges?: 
   if (personalPrivileges && personalPrivileges.length > 0) {
     personalPrivileges.forEach((id) => params.append('personalPrivileges', id.toString()));
   }
-
+  params.append('appCode', serverId);
+  params.append('appType', 'mcp');
   return request({
-    url: `/client/mcpserver/auth/${serverId}`,
+    url: `/client/mcpserver/auth`,
     method: 'put',
     params: params
   });

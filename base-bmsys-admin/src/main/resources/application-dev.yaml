@@ -25,7 +25,7 @@ spring.data:
     # 端口，默认为6379
     port: 6379
     # 数据库索引
-    database: 4
+    database: 6
     # 密码(如没有密码请注释掉)
     password: ENC(P+lnABAtBUZ3OGfZAPQWQiMqAtpJfnzb8DkPj24dBSWsIAL3CQaB3A==)
     # 连接超时时间

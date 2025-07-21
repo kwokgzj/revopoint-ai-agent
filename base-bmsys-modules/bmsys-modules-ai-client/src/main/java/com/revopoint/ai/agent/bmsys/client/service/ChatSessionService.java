@@ -1,0 +1,179 @@
+/**********************************************************************************
+ *   Copyright (C)2014-2025 Revopoint 3D Technologies Inc.All rights reserved.
+ *
+ *   @file ChatSessionService.java
+ *   @brief 用户对话会话服务
+ *
+ *   @author zhangjian
+ *   @version 1.0.0
+ *   @date 2025-07-21
+ *
+ *----------------------------------------------------------------------------------
+ *   Change History:
+ *   <Date>      | <Version>  | <Author>     | <Description>
+ *----------------------------------------------------------------------------------
+ *  2025-07-21   | 1.0.0      | zhangjian    | Create File.
+ *----------------------------------------------------------------------------------
+ **********************************************************************************/
+
+
+package com.revopoint.ai.agent.bmsys.client.service;
+
+import cn.hutool.core.bean.BeanUtil;
+import com.revopoint.ai.agent.bmsys.client.domain.chatsession.SaveSessionResp;
+import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatMessage;
+import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatSession;
+import com.revopoint.ai.agent.bmsys.client.repository.ChatMessageRepository;
+import com.revopoint.ai.agent.bmsys.client.repository.ChatSessionRepository;
+import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.bson.types.ObjectId;
+import org.checkerframework.checker.units.qual.C;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 用户对话会话服务
+ *
+ * @author zhangjian
+ * @date 2025/07/21 13:20
+ **/
+@Slf4j
+@Service
+public class ChatSessionService {
+
+    @Resource
+    ChatSessionRepository chatSessionRepository;
+
+    @Resource
+    ChatMessageRepository chatMessageRepository;
+
+    @Resource
+    MongoTemplate mongoTemplate;
+
+    /**
+     * 创建会话
+     *
+     * @param chatSession
+     * @param userId
+     * @return
+     */
+    public SaveSessionResp createSession(ChatSession chatSession, Long userId) {
+        chatSession.setUserId(userId);
+        chatSession.setCreatedAt(LocalDateTime.now());
+        chatSession.setUpdatedAt(LocalDateTime.now());
+        chatSession.setDelFlag(0);
+        chatSession.setVersion(0);
+        chatSessionRepository.save(chatSession);
+        log.info("Created chat session: {}", chatSession.getId());
+        SaveSessionResp resp = new SaveSessionResp();
+        resp.setSessionId(chatSession.getId().toHexString());
+        resp.setVersion(chatSession.getVersion());
+        resp.setMessageCount(0);
+        return resp;
+    }
+
+    /**
+     * 更新会话
+     *
+     * @param chatSession
+     * @param userId
+     * @return
+     */
+    public SaveSessionResp updateSession(ChatSession chatSession, Long userId) {
+        ChatSession chatSessionDb = getChatSession(chatSession.getId(), userId);
+        BeanUtil.copyProperties(chatSession, chatSessionDb, "id", "userId", "createdAt", "delFlag", "version");
+        chatSession.setUserId(userId);
+        chatSession.setUpdatedAt(LocalDateTime.now());
+        chatSession.setDelFlag(0);
+        chatSession.setVersion(chatSessionDb.getVersion() + 1);
+        chatSessionRepository.save(chatSession);
+        log.info("Update chat session: {}", chatSession.getId());
+        SaveSessionResp resp = new SaveSessionResp();
+        resp.setSessionId(chatSession.getId().toHexString());
+        resp.setVersion(chatSession.getVersion());
+        // 统计message数量
+        Long messageCount = mongoTemplate.count(Query.query(
+                        Criteria
+                                .where("sessionId").is(chatSession.getId())
+                                .and("delFlag").is(0)
+                ), ChatMessage.class
+        );
+        resp.setMessageCount(messageCount.intValue());
+        return resp;
+    }
+
+    @NotNull
+    private ChatSession getChatSession(ObjectId sessionId, Long userId) {
+        Optional<ChatSession> chatSessionDbOpt = chatSessionRepository.findById(sessionId);
+        if (chatSessionDbOpt.isEmpty()) {
+            throw new ServiceException("未找到此会话");
+        }
+        ChatSession chatSessionDb = chatSessionDbOpt.get();
+
+        if (chatSessionDb.getDelFlag() != 0) {
+            throw new ServiceException("会话不存在或被删除");
+        }
+        if (!chatSessionDb.getUserId().equals(userId)) {
+            throw new ServiceException("无权操作此会话");
+        }
+        return chatSessionDb;
+    }
+
+    /**
+     * 重命名会话
+     *
+     * @param sessionId
+     * @param title
+     * @param userId
+     * @return
+     */
+    public SaveSessionResp renameSession(String sessionId, String title, Long userId) {
+        ChatSession chatSessionDb = getChatSession(new ObjectId(sessionId), userId);
+        chatSessionDb.setTitle(title);
+        SaveSessionResp resp = updateSession(chatSessionDb, userId);
+        log.info("Renamed chat session: {} to {}", sessionId, title);
+        return resp;
+    }
+
+    /**
+     * 删除会话
+     *
+     * @param sessionId
+     * @param userId
+     */
+    public void deleteSession(String sessionId, Long userId) {
+        ChatSession chatSession = getChatSession(new ObjectId(sessionId), userId);
+        chatSession.setDelFlag(1); // 设置为已删除
+        chatSession.setUpdatedAt(LocalDateTime.now());
+        chatSession.setVersion(chatSession.getVersion() + 1);
+        chatSessionRepository.save(chatSession);
+        log.info("Deleted chat session: {}", sessionId);
+    }
+
+    /**
+     * 获取所有会话
+     *
+     * @param userId
+     * @return
+     */
+    public List<ChatSession> getAllSessions(Long userId) {
+        Collection<ChatSession> chatSessions = mongoTemplate.find(Query.query(
+                Criteria.where("userId").is(userId)
+                        .and("delFlag").is(0)
+        ).with(Sort.by(Sort.Direction.DESC, "updatedAt")), ChatSession.class);
+        log.info("Retrieved {} chat sessions for user {}", chatSessions.size(), userId);
+        return new ArrayList<>(chatSessions);
+    }
+}

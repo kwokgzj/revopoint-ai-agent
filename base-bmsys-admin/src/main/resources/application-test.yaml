@@ -32,8 +32,15 @@ spring.data:
     timeout: 10s
     # 是否开启ssl
     ssl.enabled: false
-
-
+  mongodb:
+    host: 192.168.10.153
+    port: 27017
+    database: revopoint_revoai_messages
+    username: admin
+    password: RevoDb2025test
+    authentication-database: admin
+    # 开启自动创建索引
+    auto-index-creation: true
 --- # 数据源配置
 # 若使用sharding-jdbc请将下面取消注释并把sharding-jdbc配置文件放在resources目录下
 #spring.datasource:
@@ -47,15 +54,15 @@ spring.data:
 
 # 数据源配置（单数据源）Hikari
 spring.datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.10.153:3306/revopoint_ai_agent_test?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
-    username: test_ai_agent_bmsys
-    password: Revopoint_Test1234
-    hikari:
-      keepalive-time: 60000
-      max-lifetime: 1500000
-      maximum-pool-size: 10
-      minimum-idle: 1
+  driver-class-name: com.mysql.cj.jdbc.Driver
+  url: jdbc:mysql://192.168.10.153:3306/revopoint_ai_agent_test?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&characterEncoding=utf8
+  username: test_ai_agent_bmsys
+  password: Revopoint_Test1234
+  hikari:
+    keepalive-time: 60000
+    max-lifetime: 1500000
+    maximum-pool-size: 10
+    minimum-idle: 1
 
 --- # 一些自定义的配置
 revopoint:

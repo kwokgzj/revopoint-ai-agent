@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity;
+package com.revopoint.ai.agent.bmsys.client.domain.chat.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -27,8 +27,6 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.CompoundIndex;
-import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;

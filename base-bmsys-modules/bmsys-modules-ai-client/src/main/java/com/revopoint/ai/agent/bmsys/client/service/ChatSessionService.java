@@ -20,16 +20,15 @@
 package com.revopoint.ai.agent.bmsys.client.service;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.SaveSessionResp;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatMessage;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatSession;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.SaveSessionResp;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessage;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatSession;
 import com.revopoint.ai.agent.bmsys.client.repository.ChatMessageRepository;
 import com.revopoint.ai.agent.bmsys.client.repository.ChatSessionRepository;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
-import org.checkerframework.checker.units.qual.C;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -114,8 +113,14 @@ public class ChatSessionService {
         return resp;
     }
 
-    @NotNull
-    private ChatSession getChatSession(ObjectId sessionId, Long userId) {
+    /**
+     * 获取数据库中的会话，并校验用户的权限
+     *
+     * @param sessionId
+     * @param userId
+     * @return
+     */
+    public ChatSession getChatSession(ObjectId sessionId, Long userId) {
         Optional<ChatSession> chatSessionDbOpt = chatSessionRepository.findById(sessionId);
         if (chatSessionDbOpt.isEmpty()) {
             throw new ServiceException("未找到此会话");

@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity;
+package com.revopoint.ai.agent.bmsys.client.domain.chat.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -26,6 +26,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.IndexDirection;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -48,7 +49,7 @@ public class ChatMessage {
      * 消息ID
      */
     @Id
-    private ObjectId id;
+    private String id;
 
     /**
      * 如果为AI响应，表示对应的问题ID
@@ -79,6 +80,7 @@ public class ChatMessage {
     /**
      * 所属会话ID
      */
+    @JsonIgnore
     @Indexed(name = "idx_session_id", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     private ObjectId sessionId;
 
@@ -87,11 +89,6 @@ public class ChatMessage {
      */
     private String status;
 
-    /**
-     * 当前消息用量
-     */
-    private ChatModelUsage usage;
-
 
     /**
      * 创建时间
@@ -99,6 +96,7 @@ public class ChatMessage {
     @Indexed(name = "idx_created_at", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC+8")
     private LocalDateTime createAt;
+
     /**
      * 更新时间
      */
@@ -108,19 +106,19 @@ public class ChatMessage {
 
 
     /**
-     * 删除标识（0-正常，1-用户删除）
-     */
-    @Field("delFlag")
-    @JsonIgnore
-    @Indexed(name = "idx_del_flag", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
-    private Integer delFlag;
-
-    /**
      * 用户ID
      */
     @Field("userId")
     @JsonIgnore
     @Indexed(name = "idx_user_id", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     private Long userId;
+
+
+    /**
+     * 消息的顺序序号
+     */
+    @JsonIgnore
+    @Indexed(name = "idx_index", direction = IndexDirection.ASCENDING)
+    private Integer index;
 
 }

@@ -21,16 +21,15 @@ package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.hutool.core.util.StrUtil;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.RenameReq;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.SaveSessionResp;
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatSession;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.RenameReq;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.SaveSessionResp;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatSession;
 import com.revopoint.ai.agent.bmsys.client.service.ChatSessionService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.xmlbeans.impl.xb.xsdschema.Public;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

@@ -17,7 +17,7 @@
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.domain.chatsession;
+package com.revopoint.ai.agent.bmsys.client.domain.chat;
 
 import lombok.Data;
 

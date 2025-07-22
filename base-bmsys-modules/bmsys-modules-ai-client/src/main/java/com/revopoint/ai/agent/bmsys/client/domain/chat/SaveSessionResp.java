@@ -1,34 +1,49 @@
 /**********************************************************************************
  *   Copyright (C)2014-2025 Revopoint 3D Technologies Inc.All rights reserved.
  *
- *   @file ChatModelUsage.java
- *   @brief 大模型用量
+ *   @file CreateSessionResp.java
+ *   @brief 创建会话响应体
  *
  *   @author zhangjian
- *   @version 1.0.0
- *   @date 2025-07-21
+ *   @version 1.1.0
+ *   @date 2025-07-18
  *
  *----------------------------------------------------------------------------------
  *   Change History:
  *   <Date>      | <Version>  | <Author>     | <Description>
  *----------------------------------------------------------------------------------
- *  2025-07-21   | 1.0.0      | zhangjian    | Create File.
+ *  2025-07-18   | 1.1.0      | zhangjian    | Create File.
  *----------------------------------------------------------------------------------
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity;
+package com.revopoint.ai.agent.bmsys.client.domain.chat;
+
+import lombok.Data;
 
 /**
- * 大模型用量
+ * 创建会话响应体
  *
  * @author zhangjian
- * @date 2025/07/21 14:07
+ * @date 2025/07/18 15:19
  **/
-public class ChatModelUsage {
-    private long completionTokens;
-    private long inputTokens;
-    private long outputTokens;
-    private long promptTokens;
-    private long totalTokens;
+@Data
+public class SaveSessionResp {
+
+    /**
+     * 会话ID
+     */
+    private String sessionId;
+
+    /**
+     * 会话版本号
+     */
+    private Integer version;
+
+
+    /**
+     * 消息数量
+     */
+    private Integer messageCount;
+
 }

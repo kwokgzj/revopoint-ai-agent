@@ -1,49 +1,54 @@
 /**********************************************************************************
  *   Copyright (C)2014-2025 Revopoint 3D Technologies Inc.All rights reserved.
  *
- *   @file CreateSessionResp.java
- *   @brief 创建会话响应体
+ *   @file ChatMessageSyncReq.java
+ *   @brief 同步消息请求体
  *
  *   @author zhangjian
- *   @version 1.1.0
- *   @date 2025-07-18
+ *   @version 1.0.0
+ *   @date 2025-07-21
  *
  *----------------------------------------------------------------------------------
  *   Change History:
  *   <Date>      | <Version>  | <Author>     | <Description>
  *----------------------------------------------------------------------------------
- *  2025-07-18   | 1.1.0      | zhangjian    | Create File.
+ *  2025-07-21   | 1.0.0      | zhangjian    | Create File.
  *----------------------------------------------------------------------------------
  **********************************************************************************/
 
 
-package com.revopoint.ai.agent.bmsys.client.domain.chatsession;
+package com.revopoint.ai.agent.bmsys.client.domain.chat;
 
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessage;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessageBlock;
 import lombok.Data;
 
+import java.util.List;
+
 /**
- * 创建会话响应体
+ * 同步消息请求体
  *
  * @author zhangjian
- * @date 2025/07/18 15:19
+ * @date 2025/07/21 16:37
  **/
 @Data
-public class SaveSessionResp {
+public class ChatMessageVo {
 
     /**
-     * 会话ID
+     * 消息ID列表
      */
-    private String sessionId;
-
-    /**
-     * 会话版本号
-     */
-    private Integer version;
+    private List<ChatMessage> messages;
 
 
     /**
-     * 消息数量
+     * 消息块列表
      */
-    private Integer messageCount;
+    private List<ChatMessageBlock> messageBlocks;
+
+    /**
+     * 会话版本
+     */
+    private Integer sessionVersion;
+
 
 }

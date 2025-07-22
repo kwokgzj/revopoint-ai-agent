@@ -19,7 +19,7 @@
 
 package com.revopoint.ai.agent.bmsys.client.repository;
 
-import com.revopoint.ai.agent.bmsys.client.domain.chatsession.entity.ChatSession;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatSession;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;

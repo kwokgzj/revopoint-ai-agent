@@ -220,7 +220,15 @@ public interface ISysUserService {
     void syncUserFromDingtalk(Long deptId);
 
     /**
+     * 异步从钉钉同步用户（给API触发）
+     *
+     * @param deptId
+     */
+    void asyncUserFromDingtalk(Long deptId);
+
+    /**
      * 获取用户简要信息列表（userid/username/nickname）
+     *
      * @return
      */
     List<SysUserVo> selectBriefUserList();

@@ -218,6 +218,7 @@ public class DingtalkUserServiceImpl implements DingtalkUserService {
 
                 if (!rsp.isSuccess()) {
                     log.error("获取钉钉用户失败, 错误信息: {}", rsp.getBody());
+                    nextCursor = null;
                     continue;
                 }
 

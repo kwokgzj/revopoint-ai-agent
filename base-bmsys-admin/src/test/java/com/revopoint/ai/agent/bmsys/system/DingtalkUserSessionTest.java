@@ -37,7 +37,7 @@ import java.util.List;
  * @date 2025/03/27 14:22
  **/
 @SpringBootTest(classes = AiAgentBmsysApplication.class)
-public class DingtalkUserTest {
+public class DingtalkUserSessionTest {
 
     @Resource
     DingtalkUserService dingtalkUserService;

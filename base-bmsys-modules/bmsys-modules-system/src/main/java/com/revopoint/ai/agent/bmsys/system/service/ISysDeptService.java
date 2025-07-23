@@ -134,8 +134,17 @@ public interface ISysDeptService {
 
     /**
      * 从钉钉同步部门及下级部门的数据
+     *
      * @param deptId 部门ID
      * @return
      */
     boolean syncDeptFromDingtalk(Long deptId);
+
+    /**
+     * 异步从钉钉同步部门及下级部门的数据
+     *
+     * @param deptId 部门ID
+     * @return
+     */
+    void asyncDeptFromDingtalk(Long deptId);
 }

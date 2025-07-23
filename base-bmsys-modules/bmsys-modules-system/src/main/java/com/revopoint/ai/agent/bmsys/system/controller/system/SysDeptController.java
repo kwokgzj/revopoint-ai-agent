@@ -4,6 +4,7 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.convert.Convert;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
+import com.revopoint.ai.agent.bmsys.common.core.service.DeptService;
 import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
 import com.revopoint.ai.agent.bmsys.common.log.annotation.Log;
 import com.revopoint.ai.agent.bmsys.common.log.enums.BusinessType;
@@ -52,7 +53,7 @@ public class SysDeptController extends BaseController {
     public R<List<SysDeptVo>> excludeChild(@PathVariable(value = "deptId", required = false) Long deptId) {
         List<SysDeptVo> depts = deptService.selectDeptList(new SysDeptBo());
         depts.removeIf(d -> d.getDeptId().equals(deptId)
-            || StringUtils.splitList(d.getAncestors()).contains(Convert.toStr(deptId)));
+                || StringUtils.splitList(d.getAncestors()).contains(Convert.toStr(deptId)));
         return R.ok(depts);
     }
 
@@ -148,8 +149,13 @@ public class SysDeptController extends BaseController {
     @Log(title = "部门同步", businessType = BusinessType.IMPORT)
     @PostMapping("/sync/{deptId}")
     public R<Void> syncFromDingtalk(@PathVariable Long deptId) {
-        deptService.syncDeptFromDingtalk(deptId);
-        return R.ok();
+        if (!DeptService.isSyncing.get()) {
+            deptService.asyncDeptFromDingtalk(deptId);
+            return R.ok("已启动部门同步，请稍后查看同步结果");
+        } else {
+            return R.fail("部门同步任务正在进行中，请等待同步完成");
+        }
+
     }
 
 }

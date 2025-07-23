@@ -41,10 +41,12 @@ import com.revopoint.ai.agent.bmsys.system.util.UserDeptUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 /**
@@ -82,7 +84,7 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
                     deptIds.addAll(UserDeptUtils.getLongCollectDeptIds(idsStr));
                 }
             });
-            if (!deptIds.isEmpty()){
+            if (!deptIds.isEmpty()) {
                 List<SysDept> depts = deptMapper.selectBatchIds(deptIds);
                 Map<Long, String> deptMap = StreamUtils.toMap(depts, SysDept::getDeptId, SysDept::getDeptName);
                 records.forEach(userVo -> {
@@ -675,6 +677,33 @@ public class SysUserServiceImpl implements ISysUserService, UserService {
         List<SysUserRole> userRoles = userRoleMapper.selectList(
                 new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getRoleId, roleIds));
         return StreamUtils.toList(userRoles, SysUserRole::getUserId);
+    }
+
+    /**
+     * 异步从钉钉同步用户（给API触发）
+     *
+     * @param deptId
+     */
+    @Async
+    @Override
+    public void asyncUserFromDingtalk(Long deptId) {
+        if (isSyncing.compareAndSet(false, true)) {
+            try {
+                if (deptId == null) {
+                    // 填充根节点
+                    String rootIdStr = configService.selectConfigByKey("sys.dept.rootId");
+                    log.info("API触发-同步用户部门ID为空，填充根部门ID={}", rootIdStr);
+                    deptId = NumberUtil.parseLong(rootIdStr);
+                }
+                log.info("API触发-开始同步部门ID为{}的用户", deptId);
+                userSyncService.syncUserFromDingtalk(deptId);
+            } finally {
+                isSyncing.set(false);
+            }
+        } else {
+            log.warn("API触发-用户同步任务正在进行中，请稍后再试");
+            throw new ServiceException("用户同步任务正在进行中，请等待处理完成");
+        }
     }
 
     /**

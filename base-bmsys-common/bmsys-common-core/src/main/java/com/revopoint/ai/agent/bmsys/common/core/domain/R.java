@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.common.core.domain;
 
+import cn.hutool.json.JSONUtil;
 import com.revopoint.ai.agent.bmsys.common.core.constant.HttpStatus;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -28,6 +29,11 @@ public class R<T> implements Serializable {
      * 失败
      */
     public static final int FAIL = 500;
+
+    /**
+     * 踢下线
+     */
+    public static final int KICKOUT = 40010;
 
     private int code;
 
@@ -84,7 +90,7 @@ public class R<T> implements Serializable {
     /**
      * 返回警告消息
      *
-     * @param msg 返回内容
+     * @param msg  返回内容
      * @param data 数据对象
      * @return 警告消息
      */
@@ -106,5 +112,10 @@ public class R<T> implements Serializable {
 
     public static <T> Boolean isSuccess(R<T> ret) {
         return R.SUCCESS == ret.getCode();
+    }
+
+    @Override
+    public String toString() {
+        return JSONUtil.toJsonStr(this);
     }
 }

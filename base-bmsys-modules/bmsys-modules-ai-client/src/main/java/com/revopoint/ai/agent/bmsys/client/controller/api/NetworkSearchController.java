@@ -12,6 +12,7 @@
 
 package com.revopoint.ai.agent.bmsys.client.controller.api;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.revopoint.ai.agent.bmsys.client.domain.search.SearchRequest;
 import com.revopoint.ai.agent.bmsys.client.domain.search.SearchResult;
@@ -45,13 +46,27 @@ public class NetworkSearchController {
      * @param request 搜索请求
      * @return 搜索结果
      */
-    @SaIgnore
+    @SaCheckLogin
     @PostMapping("/api/search")
     public R<Collection<SearchResult>> search(@Valid @RequestBody SearchRequest request) {
         log.info("收到搜索请求，关键词: {}", request.getQuery());
         Collection<SearchResult> search = networkSearchService.search(request);
         log.info("搜索结果数量: {}", search.size());
         return R.ok(search);
+    }
 
+    /**
+     * 网络搜索(无鉴权版本)
+     *
+     * @param request 搜索请求
+     * @return 搜索结果
+     */
+    @SaIgnore
+    @PostMapping("/open-api/search")
+    public R<Collection<SearchResult>> noAuthSearch(@Valid @RequestBody SearchRequest request) {
+        log.info("【对外接口】收到搜索请求，关键词: {}", request.getQuery());
+        Collection<SearchResult> search = networkSearchService.search(request);
+        log.info("【对外接口】搜索结果数量: {}", search.size());
+        return R.ok(search);
     }
 }

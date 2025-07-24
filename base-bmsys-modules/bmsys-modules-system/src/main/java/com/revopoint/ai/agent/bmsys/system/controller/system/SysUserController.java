@@ -10,6 +10,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.revopoint.ai.agent.bmsys.common.core.constant.UserConstants;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.domain.model.LoginUser;
+import com.revopoint.ai.agent.bmsys.common.core.service.UserService;
 import com.revopoint.ai.agent.bmsys.common.core.utils.StreamUtils;
 import com.revopoint.ai.agent.bmsys.common.core.utils.StringUtils;
 import com.revopoint.ai.agent.bmsys.common.excel.core.ExcelResult;
@@ -39,6 +40,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * 用户信息
@@ -57,6 +59,7 @@ public class SysUserController extends BaseController {
     private final ISysDeptService deptService;
 
     private final SaTokenConfig tokenConfig;
+
     /**
      * 获取用户列表
      */
@@ -303,8 +306,16 @@ public class SysUserController extends BaseController {
     @Log(title = "用户同步", businessType = BusinessType.IMPORT)
     @PostMapping("/sync")
     public R<Void> syncUserFromDingtalk(@RequestParam(required = false) Long deptId) {
-        userService.syncUserFromDingtalk(deptId);
-        return R.ok();
+        if (!UserService.isSyncing.get()) {
+            try {
+                userService.asyncUserFromDingtalk(deptId);
+                return R.ok("用户同步任务已提交，请稍后查看同步结果");
+            } finally {
+                UserService.isSyncing.set(false);
+            }
+        } else {
+            return R.fail("用户同步任务正在进行中，等待同步任务结束");
+        }
     }
 
     /**

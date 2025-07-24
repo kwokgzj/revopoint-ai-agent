@@ -3,6 +3,7 @@ package com.revopoint.ai.agent.bmsys.common.core.service;
 import com.revopoint.ai.agent.bmsys.common.core.domain.dto.UserDTO;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * 通用 用户服务
@@ -10,6 +11,10 @@ import java.util.List;
  * @author Lion Li
  */
 public interface UserService {
+
+
+    // 防止重复同步用户数据
+    public final AtomicBoolean isSyncing = new AtomicBoolean(false);
 
     /**
      * 通过用户ID查询用户账户

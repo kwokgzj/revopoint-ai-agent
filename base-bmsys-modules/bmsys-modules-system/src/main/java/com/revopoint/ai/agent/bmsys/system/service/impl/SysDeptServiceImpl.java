@@ -32,12 +32,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * 部门管理 服务实现
@@ -353,6 +355,30 @@ public class SysDeptServiceImpl implements ISysDeptService, DeptService {
         return baseMapper.deleteById(deptId);
     }
 
+
+    /**
+     * 异步从钉钉同步部门及下级部门的数据
+     *
+     * @param deptId 部门ID
+     * @return
+     */
+    @Async
+    @Override
+    @CacheEvict(cacheNames = CacheNames.SYS_DEPT, allEntries = true)
+    @Transactional
+    public void asyncDeptFromDingtalk(Long deptId) {
+        if (isSyncing.compareAndSet(false, true)) {
+            try {
+                log.info("开始异步同步部门数据，部门ID: {}", deptId);
+                syncDeptFromDingtalk(deptId);
+            } finally {
+                isSyncing.set(false);
+                log.info("异步同步部门数据完成，部门ID: {}", deptId);
+            }
+        } else {
+            throw new ServiceException("部门数据同步任务正在进行中，请稍后再试");
+        }
+    }
 
     /**
      * 从钉钉同步部门及下级部门的数据

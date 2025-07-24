@@ -162,7 +162,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="归属部门" prop="deptId">
+            <el-form-item label="归属部门" prop="deptIds">
               <el-tree-select
                 v-model="form.deptIds"
                 multiple
@@ -398,6 +398,7 @@ const initData: PageData<UserForm, UserQuery> = {
       }
     ],
     nickName: [{ required: true, message: '用户姓名不能为空', trigger: 'blur' }],
+    deptIds: [{ required: true, message: '归属部门不能为空', trigger: 'blur' }],
     password: [
       { required: true, message: '用户密码不能为空', trigger: 'blur' },
       {
@@ -497,9 +498,9 @@ const handleSync = async () => {
   if (!err) {
     loading.value = true;
     try {
-      await api.syncUser();
+      const res = await api.syncUser();
       await getList();
-      proxy?.$modal.msgSuccess('同步完成');
+      proxy?.$modal.msgSuccess(res.msg);
     } finally {
       loading.value = false;
     }

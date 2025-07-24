@@ -37,6 +37,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -71,10 +72,10 @@ public class ChatSessionService {
     public SaveSessionResp createSession(ChatSession chatSession, Long userId) {
         chatSession.setUserId(userId);
         if (chatSession.getCreatedAt() == null) {
-            chatSession.setCreatedAt(LocalDateTime.now());
+            chatSession.setCreatedAt(getCurrentTime());
         }
         if (chatSession.getUpdatedAt() == null) {
-            chatSession.setUpdatedAt(LocalDateTime.now());
+            chatSession.setUpdatedAt(getCurrentTime());
         }
         chatSession.setDelFlag(0);
         chatSession.setVersion(0);
@@ -85,6 +86,10 @@ public class ChatSessionService {
         resp.setVersion(chatSession.getVersion());
         resp.setMessageCount(0);
         return resp;
+    }
+
+    private LocalDateTime getCurrentTime() {
+        return LocalDateTime.now(ZoneId.of("UTC"));
     }
 
     /**
@@ -98,7 +103,7 @@ public class ChatSessionService {
         ChatSession chatSessionDb = getChatSession(chatSession.getId(), userId);
         BeanUtil.copyProperties(chatSession, chatSessionDb, "id", "userId", "delFlag", "version");
         chatSession.setUserId(userId);
-        chatSession.setUpdatedAt(LocalDateTime.now());
+        chatSession.setUpdatedAt(getCurrentTime());
         chatSession.setDelFlag(0);
         chatSession.setVersion(chatSessionDb.getVersion() + 1);
         chatSessionRepository.save(chatSession);
@@ -165,7 +170,7 @@ public class ChatSessionService {
     public void deleteSession(String sessionId, Long userId) {
         ChatSession chatSession = getChatSession(new ObjectId(sessionId), userId);
         chatSession.setDelFlag(1); // 设置为已删除
-        chatSession.setUpdatedAt(LocalDateTime.now());
+        chatSession.setUpdatedAt(getCurrentTime());
         chatSession.setVersion(chatSession.getVersion() + 1);
         chatSessionRepository.save(chatSession);
         log.info("Deleted chat session: {}", sessionId);

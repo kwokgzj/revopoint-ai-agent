@@ -21,6 +21,8 @@ package com.revopoint.ai.agent.bmsys.client.domain.chat.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.revopoint.ai.agent.bmsys.client.domain.chat.FlexibleContentDeserializer;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -87,6 +89,7 @@ public class ChatMessageBlock {
     /**
      * 消息内容
      */
+    @JsonDeserialize(using = FlexibleContentDeserializer.class)
     private String content;
 
     /**

@@ -28,7 +28,10 @@ spring:
       fail_on_empty_beans: false
     deserialization:
       # 允许对象忽略json中不存在的属性
-      fail_on_unknown_properties: false
+      fail-on-unknown-properties: false
+      fail-on-invalid-subtype: false
+      accept-single-value-as-array: true
+
   # 资源信息
   messages:
     # 国际化资源文件路径

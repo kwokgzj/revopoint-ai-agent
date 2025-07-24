@@ -70,8 +70,12 @@ public class ChatSessionService {
      */
     public SaveSessionResp createSession(ChatSession chatSession, Long userId) {
         chatSession.setUserId(userId);
-        chatSession.setCreatedAt(LocalDateTime.now());
-        chatSession.setUpdatedAt(LocalDateTime.now());
+        if (chatSession.getCreatedAt() == null) {
+            chatSession.setCreatedAt(LocalDateTime.now());
+        }
+        if (chatSession.getUpdatedAt() == null) {
+            chatSession.setUpdatedAt(LocalDateTime.now());
+        }
         chatSession.setDelFlag(0);
         chatSession.setVersion(0);
         chatSessionRepository.save(chatSession);
@@ -92,7 +96,7 @@ public class ChatSessionService {
      */
     public SaveSessionResp updateSession(ChatSession chatSession, Long userId) {
         ChatSession chatSessionDb = getChatSession(chatSession.getId(), userId);
-        BeanUtil.copyProperties(chatSession, chatSessionDb, "id", "userId", "createdAt", "delFlag", "version");
+        BeanUtil.copyProperties(chatSession, chatSessionDb, "id", "userId", "delFlag", "version");
         chatSession.setUserId(userId);
         chatSession.setUpdatedAt(LocalDateTime.now());
         chatSession.setDelFlag(0);

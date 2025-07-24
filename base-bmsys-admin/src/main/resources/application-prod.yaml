@@ -33,6 +33,15 @@ spring.data:
     # 是否开启ssl
     ssl.enabled: false
 
+  mongodb:
+    database: revopoint_revoai_messages
+    host: 192.168.2.21
+    port: 27017
+    username: admin
+    password: RevoDb@2025Prod
+    authentication-database: admin
+    # 开启自动创建索引
+    auto-index-creation: true
 
 --- # 数据源配置
 # 数据源配置（单数据源）Hikari

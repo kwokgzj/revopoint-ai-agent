@@ -153,7 +153,7 @@ public class ChatMessageBlock {
      */
     @Indexed(name = "idx_created_at", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
     /**
      * 更新时间
      */

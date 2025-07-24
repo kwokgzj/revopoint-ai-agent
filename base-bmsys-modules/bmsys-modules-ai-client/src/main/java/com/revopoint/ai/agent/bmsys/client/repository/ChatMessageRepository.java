@@ -16,7 +16,6 @@
  *----------------------------------------------------------------------------------
  **********************************************************************************/
 
-
 package com.revopoint.ai.agent.bmsys.client.repository;
 
 import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessage;
@@ -29,5 +28,5 @@ import org.springframework.stereotype.Repository;
  * @date 2025/07/21 14:12
  **/
 @Repository
-public interface ChatMessageRepository extends MongoRepository<ChatMessage, ObjectId> {
+public interface ChatMessageRepository extends MongoRepository<ChatMessage, String> {
 }

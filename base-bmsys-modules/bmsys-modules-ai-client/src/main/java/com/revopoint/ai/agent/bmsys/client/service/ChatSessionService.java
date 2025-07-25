@@ -23,13 +23,11 @@ import cn.hutool.core.bean.BeanUtil;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.SaveSessionResp;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessage;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatSession;
-import com.revopoint.ai.agent.bmsys.client.repository.ChatMessageRepository;
 import com.revopoint.ai.agent.bmsys.client.repository.ChatSessionRepository;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -55,9 +53,6 @@ public class ChatSessionService {
 
     @Resource
     ChatSessionRepository chatSessionRepository;
-
-    @Resource
-    ChatMessageRepository chatMessageRepository;
 
     @Resource
     MongoTemplate mongoTemplate;

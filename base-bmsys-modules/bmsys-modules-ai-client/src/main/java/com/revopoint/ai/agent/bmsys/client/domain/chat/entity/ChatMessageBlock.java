@@ -57,15 +57,21 @@ import java.util.Map;
 })
 public class ChatMessageBlock {
 
+    @Id
+    @JsonIgnore
+    @Field("_id")
+    private ObjectId mongoId;
+
     /**
      * 消息块ID
      */
-    @Id
-    private String id;
+    @Indexed(name = "idx_block_id", direction = org.springframework.data.mongodb.core.index.IndexDirection.ASCENDING)
+    @JsonProperty("id")
+    private String blockId;
 
 
     /**
-     * 所属消息ID(对应chat_messages的ID字段)
+     * 所属消息ID(对应chat_messages的msgID字段)
      */
     @Indexed
     private String messageId;

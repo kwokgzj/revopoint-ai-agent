@@ -21,6 +21,7 @@ package com.revopoint.ai.agent.bmsys.client.domain.chat.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -45,11 +46,21 @@ import java.util.List;
 @AllArgsConstructor
 @Document(collection = "chat_messages")
 public class ChatMessage {
+
+    /**
+     * 主键ID
+     */
+    @Id
+    @JsonIgnore
+    @Field("_id")
+    private ObjectId mongoId;
+
     /**
      * 消息ID
      */
-    @Id
-    private String id;
+    @Indexed(name = "idx_msg_id", direction = IndexDirection.ASCENDING)
+    @JsonProperty("id")
+    private String msgId;
 
     /**
      * 如果为AI响应，表示对应的问题ID
@@ -80,7 +91,6 @@ public class ChatMessage {
     /**
      * 所属会话ID
      */
-    @JsonIgnore
     @Indexed(name = "idx_session_id", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     private ObjectId sessionId;
 

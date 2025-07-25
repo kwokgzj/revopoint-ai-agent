@@ -21,6 +21,7 @@ package com.revopoint.ai.agent.bmsys.client.domain.chat.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.FlexibleContentDeserializer;
 import lombok.AllArgsConstructor;
@@ -105,6 +106,7 @@ public class ChatMessageBlock {
     /**
      * 思考时间（type=thinking时）
      */
+    @JsonProperty("thinking_millsec")
     private Integer thinkingMillsec;
 
     /**

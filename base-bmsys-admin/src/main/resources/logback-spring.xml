@@ -113,22 +113,12 @@
     <logger name="com.revopoint.ai.agent.bmsys.client" level="DEBUG" additivity="true">
         <appender-ref ref="AI_CLIENT_ASYNC" />
     </logger>
-
-    <!-- 本地环境 -->
-    <springProfile name="default,local,dev,stage,test">
+j
+    <springProfile name="default">
         <root level="INFO">
             <appender-ref ref="STDOUT" />
             <appender-ref ref="ASYNC" />
             <appender-ref ref="ERROR_ASYNC" />
         </root>
     </springProfile>
-
-    <!-- 生产环境 -->
-    <springProfile name="prod">
-        <root level="INFO">
-            <appender-ref ref="ASYNC" />
-            <appender-ref ref="ERROR_ASYNC" />
-        </root>
-    </springProfile>
-
 </configuration>

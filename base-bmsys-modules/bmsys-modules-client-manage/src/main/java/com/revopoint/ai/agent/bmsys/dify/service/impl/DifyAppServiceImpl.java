@@ -319,14 +319,14 @@ public class DifyAppServiceImpl implements DifyAppService {
                 return;
             }
 
-            log.info("新增智能体: {}", app);
+            log.info("新增智能体:id: {}, appId: {}, appCode: {}, appName: {}", app.getId(),app.getAppId(), app.getAppCode(), app.getTitle());
             baseMapper.insert(app);
         } else {
             // 更新应用,保留原有的app_code和id
             app.setId(existingApp.getId());
             app.setTitle(difyApp.getName());
             // app.setStatus(existingApp.getStatus());
-            log.info("更新智能体: {}", app);
+            log.info("更新智能体:id: {}, appId: {}, appCode: {}, appName: {}", app.getId(),app.getAppId(), app.getAppCode(), app.getTitle());
             baseMapper.updateById(app);
         }
     }

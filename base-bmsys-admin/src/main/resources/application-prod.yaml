@@ -107,3 +107,8 @@ xxl:
       port: 10022
       logpath: ${logging.file.name}/../job-executor-logs
       logretentiondays: 30
+
+
+logging:
+  level:
+    com.revopoint.ai.agent.bmsys.dify.service.impl.DifyServiceImpl: info

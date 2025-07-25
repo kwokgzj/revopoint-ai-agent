@@ -144,7 +144,7 @@ public class ChatMessageBlock {
     /**
      * Citation引用id数组（type = main_text)
      */
-    private List<String> citationReferences;
+    private List<Object> citationReferences;
 
     /**
      * 工具调用内容（type=tool时）

@@ -1,18 +1,18 @@
 <configuration>
     <!-- 引用 Spring Boot 的 logback 基础配置 -->
-    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
 
     <!-- 从Spring环境中获取应用名称 -->
     <springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="ai-agent"/>
 
     <!-- 定义日志根目录 -->
-    <property name="LOG_HOME" value="/logs/${APP_NAME}" />
+    <property name="LOG_HOME" value="/logs/${APP_NAME}"/>
 
     <!-- 格式化输出 -->
     <property name="PATTERN_DEFAULT"
-              value="%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} | %highlight(${LOG_LEVEL_PATTERN:-%5p}) | %X{traceId} | %boldYellow(%thread) | %boldGreen(%logger{39}:%line) | %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}" />
+              value="%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} | %highlight(${LOG_LEVEL_PATTERN:-%5p}) | %X{traceId} | %boldYellow(%thread) | %boldGreen(%logger{39}:%line) | %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"/>
     <property name="FILE_PATTERN"
-              value="%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} | ${LOG_LEVEL_PATTERN:-%5p} | %X{traceId} | %thread | %logger{39}:%line | %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}" />
+              value="%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} | ${LOG_LEVEL_PATTERN:-%5p} | %X{traceId} | %thread | %logger{39}:%line | %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"/>
 
     <!-- 控制台 Appender -->
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
@@ -32,7 +32,9 @@
         <!-- 使用LOG_FILE变量，如果未定义则使用默认路径 -->
         <file>${LOG_FILE:-${LOG_HOME}/sys-all.log}</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>${LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN:-${LOG_HOME}/his/sys-all-%d{yyyy-MM-dd}.%i.log.gz}</fileNamePattern>
+            <fileNamePattern>
+                ${LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN:-${LOG_HOME}/his/sys-all-%d{yyyy-MM-dd}.%i.log.gz}
+            </fileNamePattern>
             <maxFileSize>${LOGBACK_ROLLINGPOLICY_MAX_FILE_SIZE:-20MB}</maxFileSize>
             <totalSizeCap>${LOGBACK_ROLLINGPOLICY_TOTAL_SIZE_CAP:-0}</totalSizeCap>
             <maxHistory>${LOGBACK_ROLLINGPOLICY_MAX_HISTORY:-90}</maxHistory>
@@ -90,7 +92,7 @@
         <discardingThreshold>0</discardingThreshold>
         <queueSize>256</queueSize>
         <includeCallerData>true</includeCallerData>
-        <appender-ref ref="FILE" />
+        <appender-ref ref="FILE"/>
     </appender>
 
     <!-- AI客户端模块异步日志 -->
@@ -98,7 +100,7 @@
         <discardingThreshold>0</discardingThreshold>
         <queueSize>256</queueSize>
         <includeCallerData>true</includeCallerData>
-        <appender-ref ref="AI_CLIENT_FILE" />
+        <appender-ref ref="AI_CLIENT_FILE"/>
     </appender>
 
     <!-- 错误日志异步写入 -->
@@ -106,19 +108,17 @@
         <discardingThreshold>0</discardingThreshold>
         <queueSize>256</queueSize>
         <includeCallerData>true</includeCallerData>
-        <appender-ref ref="ERROR_FILE" />
+        <appender-ref ref="ERROR_FILE"/>
     </appender>
 
     <!-- AI客户端模块专用logger -->
     <logger name="com.revopoint.ai.agent.bmsys.client" level="DEBUG" additivity="true">
-        <appender-ref ref="AI_CLIENT_ASYNC" />
+        <appender-ref ref="AI_CLIENT_ASYNC"/>
     </logger>
-j
-    <springProfile name="default">
-        <root level="INFO">
-            <appender-ref ref="STDOUT" />
-            <appender-ref ref="ASYNC" />
-            <appender-ref ref="ERROR_ASYNC" />
-        </root>
-    </springProfile>
+    j
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="ASYNC"/>
+        <appender-ref ref="ERROR_ASYNC"/>
+    </root>
 </configuration>

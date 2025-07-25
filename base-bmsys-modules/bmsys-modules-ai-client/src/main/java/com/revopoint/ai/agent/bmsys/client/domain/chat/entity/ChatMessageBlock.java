@@ -123,7 +123,7 @@ public class ChatMessageBlock {
     /**
      * 搜索结果（type=citation时）
      */
-    private SearchResponse response;
+    private Map<String, Object> response;
 
     /**
      * 错误内容（type=error时）
@@ -247,49 +247,49 @@ public class ChatMessageBlock {
          */
         private String type;
     }
-
-    /**
-     * 搜索响应内部类
-     */
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class SearchResponse {
-        /**
-         * 搜索参数
-         */
-        private String query;
-
-        /**
-         * 搜索结果数组
-         */
-        private List<SearchResult> result;
-    }
-
-    /**
-     * 搜索结果内部类
-     */
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class SearchResult {
-        /**
-         * 内容
-         */
-        private String content;
-
-        /**
-         * 标题
-         */
-        private String title;
-
-        /**
-         * 链接
-         */
-        private String url;
-    }
+//
+//    /**
+//     * 搜索响应内部类
+//     */
+//    @Data
+//    @Builder
+//    @NoArgsConstructor
+//    @AllArgsConstructor
+//    public static class SearchResponse {
+//        /**
+//         * 搜索参数
+//         */
+//        private String query;
+//
+//        /**
+//         * 搜索结果数组
+//         */
+//        private List<SearchResult> result;
+//    }
+//
+//    /**
+//     * 搜索结果内部类
+//     */
+//    @Data
+//    @Builder
+//    @NoArgsConstructor
+//    @AllArgsConstructor
+//    public static class SearchResult {
+//        /**
+//         * 内容
+//         */
+//        private String content;
+//
+//        /**
+//         * 标题
+//         */
+//        private String title;
+//
+//        /**
+//         * 链接
+//         */
+//        private String url;
+//    }
 
     /**
      * 工具信息内部类

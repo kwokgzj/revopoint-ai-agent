@@ -89,6 +89,10 @@ public class SysProfileController extends BaseController {
 //            return R.fail("新密码不能与旧密码相同");
 //        }
 
+        if (bo.getNewPassword().length() < 5 || bo.getNewPassword().length() > 20) {
+            return R.fail("新密码长度必须在5-20个字符之间");
+        }
+
         if (userService.resetUserPwd(user.getUserId(), BCrypt.hashpw(bo.getNewPassword())) > 0) {
             return R.ok();
         }

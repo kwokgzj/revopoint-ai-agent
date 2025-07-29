@@ -237,6 +237,7 @@ public class McpServerServiceImpl implements McpServerService {
     private MCPServerResp buildEmptyMcpServerResp(Long userId) {
         MCPServerResp mcpServerResp = new MCPServerResp();
         mcpServerResp.setMcpToken(mcpAuthService.generateMcpToken(userId + "", new ArrayList<>()));
+        mcpServerResp.setServers(new ArrayList<>());
         return mcpServerResp;
     }
 }

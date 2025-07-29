@@ -195,6 +195,7 @@ public class ChatMessageBlock {
         /**
          * 创建时间
          */
+        @JsonProperty("created_at")
         private String createdAt;
 
         /**
@@ -225,6 +226,7 @@ public class ChatMessageBlock {
         /**
          * 源名称
          */
+        @JsonProperty("origin_name")
         private String originName;
 
         /**
@@ -246,6 +248,11 @@ public class ChatMessageBlock {
          * 类型
          */
         private String type;
+
+        /**
+         * 文件数量
+         */
+        private Integer count;
     }
 //
 //    /**

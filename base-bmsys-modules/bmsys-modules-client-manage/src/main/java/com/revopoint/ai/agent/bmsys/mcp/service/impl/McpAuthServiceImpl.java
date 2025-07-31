@@ -125,7 +125,7 @@ public class McpAuthServiceImpl implements McpAuthService {
             payload.setPermissions(permissions);
             payload.setAud(mcpAuthProperties.getMcpJwtAudience());
 
-            String token = jwtHelper.createToken(payload, expireTime);
+            String token = jwtHelper.createToken(payload, expireTime * 1000L);
             log.info("Generated MCP token for user: {} with permissions: {}", userId, permissions);
             return token;
 

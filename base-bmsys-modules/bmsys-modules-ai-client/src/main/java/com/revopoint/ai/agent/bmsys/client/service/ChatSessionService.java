@@ -181,6 +181,7 @@ public class ChatSessionService {
         Collection<ChatSession> chatSessions = mongoTemplate.find(Query.query(
                 Criteria.where("userId").is(userId)
                         .and("delFlag").is(0)
+                        .and("temp").ne(false)
         ).with(Sort.by(Sort.Direction.DESC, "updatedAt")), ChatSession.class);
         log.info("Retrieved {} chat sessions for user {}", chatSessions.size(), userId);
         return new ArrayList<>(chatSessions);

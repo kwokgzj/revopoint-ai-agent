@@ -134,6 +134,14 @@ public class ChatSession {
     @Indexed(name = "idx_user_id", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
     private Long userId;
 
+
+    /**
+     * 是否为临时会话
+     */
+    @Field("temp")
+    @Indexed(name = "idx_temp", direction = org.springframework.data.mongodb.core.index.IndexDirection.DESCENDING)
+    private boolean temp;
+
     /**
      * 大模型会话参数设置内部类
      */

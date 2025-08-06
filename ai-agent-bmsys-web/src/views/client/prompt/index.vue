@@ -75,13 +75,25 @@
         <el-table-column label="标题" align="center" prop="title" />
         <el-table-column label="描述" align="center" prop="description" :show-overflow-tooltip="true" width="120" />
         <!-- <el-table-column label="提示词内容" align="center" prop="systemPrompt" /> -->
-        <el-table-column label="默认模型" align="center" prop="model" />
+        <el-table-column label="默认模型" align="center" prop="model">
+          <template #default="scope">
+            {{ getModelDisplayName(scope.row.model) }}
+          </template>
+        </el-table-column>
         <el-table-column label="推荐温度值" align="center" prop="temperature" />
+        <el-table-column label="MCP服务" align="center" prop="mcpServers" :show-overflow-tooltip="true" width="150">
+          <template #default="scope">
+            {{ getMcpServerDisplayNames(scope.row.mcpServers) }}
+          </template>
+        </el-table-column>
         <!-- <el-table-column label="topP参数" align="center" prop="topP" />
         <el-table-column label="频率惩罚" align="center" prop="frequencyPenalty" />
-        <el-table-column label="存在惩罚" align="center" prop="presencePenalty" />
-        <el-table-column label="是否开启联网搜索" align="center" prop="searchMode" />
-        <el-table-column label="mcp服务ID数组" align="center" prop="mcpServers" /> -->
+        <el-table-column label="存在惩罚" align="center" prop="presencePenalty" /> -->
+        <el-table-column label="是否开启联网搜索" align="center" prop="searchMode">
+          <template #default="scope">
+            {{ scope.row.searchMode === 'Y' ? '开启' : '不开启' }}
+          </template>
+        </el-table-column>
         <el-table-column label="排序" align="center" prop="sortOrder" />
         <el-table-column label="状态" align="center" prop="status">
           <template #default="scope">
@@ -115,33 +127,38 @@
           <el-input v-model="form.systemPrompt" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="推荐模型" prop="model">
-          <el-input v-model="form.model" placeholder="请输入推荐模型ID" />
+          <el-select v-model="form.model" placeholder="请选择推荐模型" clearable style="width: 100%">
+            <el-option v-for="model in modelList" :key="model.name" :label="model.displayName" :value="model.name" />
+          </el-select>
         </el-form-item>
         <el-form-item label="温度值" prop="temperature">
-          <el-input v-model="form.temperature" placeholder="请输入推荐温度值" />
+          <el-input v-model="form.temperature" type="number" min="0" max="1" step="0.1" placeholder="请输入推荐温度值" />
         </el-form-item>
         <el-form-item label="topP参数" prop="topP">
-          <el-input v-model="form.topP" placeholder="请输入topP参数" />
+          <el-input v-model="form.topP" type="number" min="0" max="1" step="0.1" placeholder="请输入topP参数" />
         </el-form-item>
         <el-form-item label="频率惩罚" prop="frequencyPenalty">
-          <el-input v-model="form.frequencyPenalty" placeholder="请输入频率惩罚" />
+          <el-input v-model="form.frequencyPenalty" type="number" min="0" max="1" step="0.1" placeholder="请输入频率惩罚" />
         </el-form-item>
         <el-form-item label="存在惩罚" prop="presencePenalty">
-          <el-input v-model="form.presencePenalty" placeholder="请输入存在惩罚" />
+          <el-input v-model="form.presencePenalty" type="number" min="0" max="1" step="0.1" placeholder="请输入存在惩罚" />
         </el-form-item>
-        <el-form-item label="是否开启联网搜索" prop="searchMode">
+        <el-form-item label="联网搜索" prop="searchMode">
           <!-- <el-input v-model="form.searchMode" placeholder="请输入是否开启联网搜索" /> -->
           <el-radio-group v-model="form.searchMode">
-            <el-radio label="N">否</el-radio>
-            <el-radio label="Y">是</el-radio>
+            <el-radio label="Y">开启</el-radio>
+            <el-radio label="N">不开启</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="mcp服务ID数组" prop="mcpServers">
-          <!-- 逗号分割 -->
-          <el-input v-model="form.mcpServers" placeholder="请输入mcp服务ID数组" />
+        <el-form-item label="MCP服务" prop="mcpServers">
+          <el-select v-model="mcpServerArray" placeholder="请选择需要开启MCP服务" multiple clearable style="width: 100%">
+            <el-option v-for="server in mcpServerList" :key="server.name" :label="server.displayName" :value="server.name" />
+          </el-select>
+          <!-- 加上提示 -->
+          <span>用户使用时，只会开启具备相应权限的MCP Server</span>
         </el-form-item>
-        <el-form-item label="排序，越小越靠前" prop="sortOrder">
-          <el-input v-model="form.sortOrder" placeholder="请输入排序，越小越靠前" />
+        <el-form-item label="排序" prop="sortOrder">
+          <el-input v-model="form.sortOrder" placeholder="请输入排序，数字越小越靠前" />
         </el-form-item>
         <!-- 状态status -->
         <el-form-item label="状态" prop="status">
@@ -165,14 +182,17 @@
 import { listPrompt, getPrompt, delPrompt, addPrompt, updatePrompt } from '@/api/client/prompt';
 import { listModelAll } from '@/api/client/model';
 import { listMcpServerAll } from '@/api/client/mcpserver';
+import { listAllPrompttag } from '@/api/client/prompttag';
 import { ModelVO } from '@/api/client/model/types';
 import { McpServerVO } from '@/api/client/mcpserver/types';
 import { PromptVO, PromptQuery, PromptForm } from '@/api/client/prompt/types';
-
+import { PrompttagVO } from '@/api/client/prompttag/types';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const modelList = ref<ModelVO[]>([]);
 const mcpServerList = ref<McpServerVO[]>([]);
+const prompttagList = ref<PrompttagVO[]>([]);
+
 const promptList = ref<PromptVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -203,8 +223,12 @@ const initFormData: PromptForm = {
   searchMode: undefined,
   mcpServers: undefined,
   sortOrder: undefined,
-  status: undefined
+  status: undefined,
+  tags: []
 };
+
+// 添加辅助属性用于多选处理
+const mcpServerArray = ref<string[]>([]);
 const data = reactive<PageData<PromptForm, PromptQuery>>({
   form: { ...initFormData },
   queryParams: {
@@ -229,19 +253,37 @@ const data = reactive<PageData<PromptForm, PromptQuery>>({
     title: [{ required: true, message: '提示词标题不能为空', trigger: 'blur' }],
     description: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
     systemPrompt: [{ required: true, message: '提示词内容不能为空', trigger: 'blur' }],
-    model: [{ required: true, message: '推荐模型ID不能为空', trigger: 'blur' }],
-    temperature: [{ required: true, message: '推荐温度值不能为空', trigger: 'blur' }],
-    topP: [{ required: true, message: 'topP参数不能为空', trigger: 'blur' }],
-    frequencyPenalty: [{ required: true, message: '频率惩罚不能为空', trigger: 'blur' }],
-    presencePenalty: [{ required: true, message: '存在惩罚不能为空', trigger: 'blur' }],
+    // model: [{ required: true, message: '推荐模型ID不能为空', trigger: 'blur' }],
+    // temperature: [{ required: true, message: '推荐温度值不能为空', trigger: 'blur' }],
+    // topP: [{ required: true, message: 'topP参数不能为空', trigger: 'blur' }],
+    // frequencyPenalty: [{ required: true, message: '频率惩罚不能为空', trigger: 'blur' }],
+    // presencePenalty: [{ required: true, message: '存在惩罚不能为空', trigger: 'blur' }],
     searchMode: [{ required: true, message: '是否开启联网搜索不能为空', trigger: 'blur' }],
-    mcpServers: [{ required: true, message: 'mcp服务ID数组不能为空', trigger: 'blur' }],
+    // mcpServers: [{ required: true, message: 'mcp服务ID数组不能为空', trigger: 'blur' }],
     sortOrder: [{ required: true, message: '排序，越小越靠前不能为空', trigger: 'blur' }],
     status: [{ required: true, message: '状态，N-正常，D-禁用不能为空', trigger: 'change' }]
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+/** 获取模型显示名称 */
+const getModelDisplayName = (modelName: string) => {
+  if (!modelName) return '-';
+  const model = modelList.value.find((item) => item.name === modelName);
+  return model ? model.displayName : modelName;
+};
+
+/** 获取MCP服务显示名称 */
+const getMcpServerDisplayNames = (mcpServers: string) => {
+  if (!mcpServers) return '-';
+  const serverNames = mcpServers.split(',').filter((item) => item.trim());
+  const displayNames = serverNames.map((name) => {
+    const server = mcpServerList.value.find((item) => item.name === name.trim());
+    return server ? server.displayName : name.trim();
+  });
+  return displayNames.join(', ');
+};
 
 /** 查询提示词模版列表 */
 const getList = async () => {
@@ -261,6 +303,7 @@ const cancel = () => {
 /** 表单重置 */
 const reset = () => {
   form.value = { ...initFormData };
+  mcpServerArray.value = [];
   promptFormRef.value?.resetFields();
 };
 
@@ -296,6 +339,14 @@ const handleUpdate = async (row?: PromptVO) => {
   const _id = row?.id || ids.value[0];
   const res = await getPrompt(_id);
   Object.assign(form.value, res.data);
+
+  // 将MCP服务字符串转换为数组
+  if (res.data.mcpServers) {
+    mcpServerArray.value = res.data.mcpServers.split(',').filter((item) => item.trim());
+  } else {
+    mcpServerArray.value = [];
+  }
+
   dialog.visible = true;
   dialog.title = '修改提示词模版';
 };
@@ -305,10 +356,15 @@ const submitForm = () => {
   promptFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+
+      // 将MCP服务数组转换为字符串
+      const submitData = { ...form.value };
+      submitData.mcpServers = mcpServerArray.value.join(',');
+
       if (form.value.id) {
-        await updatePrompt(form.value).finally(() => (buttonLoading.value = false));
+        await updatePrompt(submitData).finally(() => (buttonLoading.value = false));
       } else {
-        await addPrompt(form.value).finally(() => (buttonLoading.value = false));
+        await addPrompt(submitData).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;

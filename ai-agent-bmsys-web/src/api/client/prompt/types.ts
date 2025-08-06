@@ -63,7 +63,6 @@ export interface PromptVO {
    * 状态，N-正常，D-禁用
    */
   status: string;
-
 }
 
 export interface PromptForm extends BaseEntity {
@@ -132,10 +131,13 @@ export interface PromptForm extends BaseEntity {
    */
   status?: string;
 
+  /**
+   * 标签ID数组
+   */
+  tags?: string[] | number[];
 }
 
 export interface PromptQuery extends PageQuery {
-
   /**
    * 提示词标题
    */
@@ -196,11 +198,13 @@ export interface PromptQuery extends PageQuery {
    */
   status?: string;
 
-    /**
-     * 日期范围参数
-     */
-    params?: any;
+  /**
+   * 日期范围参数
+   */
+  params?: any;
+
+  /**
+   * 标签ID数组
+   */
+  tags?: string[] | number[];
 }
-
-
-

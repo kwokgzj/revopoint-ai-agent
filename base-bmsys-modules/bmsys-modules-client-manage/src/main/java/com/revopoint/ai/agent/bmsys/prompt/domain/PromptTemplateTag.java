@@ -1,11 +1,13 @@
 package com.revopoint.ai.agent.bmsys.prompt.domain;
 
-import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * 模版与标签关联表
@@ -13,18 +15,22 @@ import lombok.Data;
  */
 @TableName(value ="prompt_template_tag")
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class PromptTemplateTag implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     /**
      * 模版ID
      */
-    @TableId
-    private Long template_id;
+    private Long templateId;
 
     /**
      * 标签ID
      */
-    private Long tag_id;
+    private Long tagId;
 
-    @TableField(exist = false)
-    private static final long serialVersionUID = 1L;
+
 }

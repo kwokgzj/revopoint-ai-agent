@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="dev_ai_agent_bmsys@192.168.10.152" uuid="8c617267-b514-4377-a995-315bcf4b496a">
+    <data-source source="LOCAL" name="revopoint_ai_agent_test@192.168.10.153" uuid="9e337acd-47e5-4bee-a238-6c351b5d83ef">
       <driver-ref>mysql.8</driver-ref>
       <synchronize>true</synchronize>
-      <imported>true</imported>
       <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>
-      <jdbc-url>jdbc:mysql://192.168.10.152:3306/dev_ai_agent_bmsys?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;nullCatalogMeansCurrent=true&amp;characterEncoding=utf8</jdbc-url>
+      <jdbc-url>jdbc:mysql://192.168.10.153:3306/revopoint_ai_agent_test?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;nullCatalogMeansCurrent=true&amp;characterEncoding=utf8</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>

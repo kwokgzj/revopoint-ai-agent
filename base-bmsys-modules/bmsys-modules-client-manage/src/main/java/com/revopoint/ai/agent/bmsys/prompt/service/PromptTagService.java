@@ -65,4 +65,12 @@ public interface PromptTagService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
+
+    /**
+     * 根据ID列表批量查询标签
+     *
+     * @param ids 标签ID列表
+     * @return 标签列表
+     */
+    List<PromptTagVo> queryByIds(Collection<Long> ids);
 }

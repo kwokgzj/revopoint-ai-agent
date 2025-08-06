@@ -13,12 +13,15 @@ import com.revopoint.ai.agent.bmsys.prompt.domain.bo.PromptTagBo;
 import com.revopoint.ai.agent.bmsys.prompt.domain.vo.PromptTagVo;
 import com.revopoint.ai.agent.bmsys.prompt.domain.PromptTag;
 import com.revopoint.ai.agent.bmsys.prompt.mapper.PromptTagMapper;
+import com.revopoint.ai.agent.bmsys.prompt.mapper.PromptTemplateTagMapper;
 import com.revopoint.ai.agent.bmsys.prompt.service.PromptTagService;
+import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
 
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
+import java.util.ArrayList;
 
 /**
  * 提示词标签管理Service业务层处理
@@ -31,6 +34,7 @@ import java.util.Collection;
 public class PromptTagServiceImpl implements PromptTagService {
 
     private final PromptTagMapper baseMapper;
+    private final PromptTemplateTagMapper promptTemplateTagMapper;
 
     /**
      * 查询提示词标签管理
@@ -134,8 +138,31 @@ public class PromptTagServiceImpl implements PromptTagService {
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if(isValid){
-            //TODO 做一些业务上的校验,判断是否需要校验
+            // 检查标签是否被模板使用
+            for (Long tagId : ids) {
+                int count = promptTemplateTagMapper.countByTagId(tagId);
+                if (count > 0) {
+                    PromptTagVo tag = queryById(tagId);
+                    String tagName = tag != null ? tag.getTagName() : "ID:" + tagId;
+                    throw new ServiceException("标签[" + tagName + "]正在被" + count + "个模板使用，无法删除");
+                }
+            }
         }
         return baseMapper.deleteBatchIds(ids) > 0;
+    }
+
+    /**
+     * 根据ID列表批量查询标签
+     *
+     * @param ids 标签ID列表
+     * @return 标签列表
+     */
+    @Override
+    public List<PromptTagVo> queryByIds(Collection<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return baseMapper.selectVoList(Wrappers.lambdaQuery(PromptTag.class)
+            .in(PromptTag::getId, ids));
     }
 }

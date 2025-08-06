@@ -1,6 +1,7 @@
 package com.revopoint.ai.agent.bmsys.prompt.domain.vo;
 
 import com.revopoint.ai.agent.bmsys.prompt.domain.PromptTemplate;
+import com.revopoint.ai.agent.bmsys.prompt.domain.vo.PromptTagVo;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.revopoint.ai.agent.bmsys.common.excel.annotation.ExcelDictFormat;
@@ -13,6 +14,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -107,5 +109,21 @@ public class PromptTemplateVo implements Serializable {
     @ExcelProperty(value = "状态，N-正常，D-禁用")
     private String status;
 
+    /**
+     * 关联的标签列表
+     */
+    private List<PromptTagVo> tags;
+
+    /**
+     * 创建时间
+     */
+    @ExcelProperty(value = "创建时间")
+    private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    @ExcelProperty(value = "更新时间")
+    private Date updateTime;
 
 }

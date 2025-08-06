@@ -98,9 +98,8 @@ public class PromptTemplateBo extends BaseEntity {
 
 
     /**
-     * 标签ID
+     * 标签ID（用于新增、修改时的标签关联）
      */
     private List<Long> tags;
-
 
 }

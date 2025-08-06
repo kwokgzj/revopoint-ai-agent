@@ -475,9 +475,9 @@ public class SysRoleServiceImpl implements ISysRoleService {
         if (CollUtil.isNotEmpty(list)) {
             rows = userRoleMapper.insertBatch(list) ? list.size() : 0;
         }
-        if (rows > 0) {
-            cleanOnlineUserByRole(roleId);
-        }
+//        if (rows > 0) {
+//            cleanOnlineUserByRole(roleId);
+//        }
         return rows;
     }
 

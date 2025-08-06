@@ -37,6 +37,12 @@
             <el-form-item label="排序，越小越靠前" prop="sortOrder">
               <el-input v-model="queryParams.sortOrder" placeholder="请输入排序，越小越靠前" clearable @keyup.enter="handleQuery" />
             </el-form-item> -->
+            <!-- 通过tags标签多选查询 -->
+            <el-form-item label="标签" prop="tags">
+              <el-select v-model="queryParams.tags" placeholder="请选择标签" multiple clearable>
+                <el-option v-for="tag in prompttagList" :key="tag.id" :label="tag.tagName" :value="tag.id" />
+              </el-select>
+            </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -62,9 +68,9 @@
               >删除</el-button
             >
           </el-col>
-          <el-col :span="1.5">
+          <!-- <el-col :span="1.5">
             <el-button v-hasPermi="['client:prompt:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
+          </el-col> -->
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
@@ -309,8 +315,8 @@ const getTagDisplayNames = (tags: string[] | number[] | string) => {
       .filter((item) => item.trim())
       .map((item) => item.trim());
   } else if (Array.isArray(tags)) {
-    // 如果是数组，直接使用
-    tagIds = tags;
+    // 如果是数组，读取id属性
+    tagIds = tags.map((item) => item.id);
   }
 
   const displayNames = tagIds.map((id) => {
@@ -393,7 +399,7 @@ const handleUpdate = async (row?: PromptVO) => {
         .map((item) => item.trim());
     } else if (Array.isArray(res.data.tags)) {
       // 如果已经是数组，直接使用
-      form.value.tags = res.data.tags;
+      form.value.tags = res.data.tags.map((item) => item.id);
     }
   } else {
     form.value.tags = [];

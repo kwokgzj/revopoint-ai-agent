@@ -86,6 +86,11 @@
             {{ getMcpServerDisplayNames(scope.row.mcpServers) }}
           </template>
         </el-table-column>
+        <el-table-column label="标签" align="center" prop="tags" :show-overflow-tooltip="true" width="120">
+          <template #default="scope">
+            {{ getTagDisplayNames(scope.row.tags) }}
+          </template>
+        </el-table-column>
         <!-- <el-table-column label="topP参数" align="center" prop="topP" />
         <el-table-column label="频率惩罚" align="center" prop="frequencyPenalty" />
         <el-table-column label="存在惩罚" align="center" prop="presencePenalty" /> -->
@@ -156,6 +161,11 @@
           </el-select>
           <!-- 加上提示 -->
           <span>用户使用时，只会开启具备相应权限的MCP Server</span>
+        </el-form-item>
+        <el-form-item label="标签" prop="tags">
+          <el-select v-model="form.tags" placeholder="请选择标签" multiple clearable style="width: 100%">
+            <el-option v-for="tag in prompttagList" :key="tag.id" :label="tag.tagName" :value="tag.id" />
+          </el-select>
         </el-form-item>
         <el-form-item label="排序" prop="sortOrder">
           <el-input v-model="form.sortOrder" placeholder="请输入排序，数字越小越靠前" />
@@ -285,6 +295,32 @@ const getMcpServerDisplayNames = (mcpServers: string) => {
   return displayNames.join(', ');
 };
 
+/** 获取标签显示名称 */
+const getTagDisplayNames = (tags: string[] | number[] | string) => {
+  if (!tags) return '-';
+
+  let tagIds: (string | number)[] = [];
+
+  // 处理不同的数据格式
+  if (typeof tags === 'string') {
+    // 如果是字符串，按逗号分割
+    tagIds = tags
+      .split(',')
+      .filter((item) => item.trim())
+      .map((item) => item.trim());
+  } else if (Array.isArray(tags)) {
+    // 如果是数组，直接使用
+    tagIds = tags;
+  }
+
+  const displayNames = tagIds.map((id) => {
+    const tag = prompttagList.value.find((item) => item.id == id);
+    return tag ? tag.tagName : id.toString();
+  });
+
+  return displayNames.join(', ');
+};
+
 /** 查询提示词模版列表 */
 const getList = async () => {
   loading.value = true;
@@ -347,6 +383,22 @@ const handleUpdate = async (row?: PromptVO) => {
     mcpServerArray.value = [];
   }
 
+  // 处理标签数据转换
+  if (res.data.tags) {
+    if (typeof res.data.tags === 'string') {
+      // 如果是字符串，按逗号分割转为数组
+      form.value.tags = res.data.tags
+        .split(',')
+        .filter((item) => item.trim())
+        .map((item) => item.trim());
+    } else if (Array.isArray(res.data.tags)) {
+      // 如果已经是数组，直接使用
+      form.value.tags = res.data.tags;
+    }
+  } else {
+    form.value.tags = [];
+  }
+
   dialog.visible = true;
   dialog.title = '修改提示词模版';
 };
@@ -402,6 +454,10 @@ onMounted(() => {
   listMcpServerAll().then((res) => {
     mcpServerList.value = res.data;
     console.log(mcpServerList.value);
+  });
+  listAllPrompttag().then((res) => {
+    prompttagList.value = res.data;
+    console.log(prompttagList.value);
   });
 });
 </script>

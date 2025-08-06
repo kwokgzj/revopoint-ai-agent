@@ -63,6 +63,11 @@ export interface PromptVO {
    * 状态，N-正常，D-禁用
    */
   status: string;
+
+  /**
+   * 标签ID数组
+   */
+  tags?: string[] | number[] | string;
 }
 
 export interface PromptForm extends BaseEntity {

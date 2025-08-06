@@ -190,7 +190,7 @@ const initData: PageData<DeptForm, DeptQuery> = {
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     deptName: undefined,
     deptCategory: undefined,
     status: undefined

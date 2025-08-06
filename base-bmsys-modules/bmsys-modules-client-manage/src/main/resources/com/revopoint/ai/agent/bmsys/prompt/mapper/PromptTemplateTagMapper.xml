@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.revopoint.ai.agent.bmsys.prompt.mapper.PromptTemplateTagMapper">
+
+    <resultMap id="BaseResultMap" type="com.revopoint.ai.agent.bmsys.prompt.domain.PromptTemplateTag">
+            <id property="template_id" column="template_id" />
+            <id property="tag_id" column="tag_id" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        template_id,tag_id
+    </sql>
+</mapper>

@@ -30,6 +30,7 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
       proxy: {
         [env.VITE_APP_BASE_API]: {
           target: 'http://localhost:19885/ai-agent-bmsys-api',
+          // target: 'http://192.168.2.21/ai-agent-bmsys-api',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp('^' + env.VITE_APP_BASE_API), '')

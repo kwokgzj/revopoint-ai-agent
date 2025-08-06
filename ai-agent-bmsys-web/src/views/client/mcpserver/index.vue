@@ -512,7 +512,7 @@ const data = reactive<PageData<McpserverForm, McpserverQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     id: undefined,
     name: undefined,
     displayName: undefined,

@@ -60,6 +60,15 @@ public class McpServerController extends BaseAuthorizationController<McpServerVo
     }
 
     /**
+     * 查询MCP Server列表
+     */
+    @SaCheckPermission("client:mcpserver:list")
+    @GetMapping("/list/all")
+    public R<Collection<McpServerVo>> listAll(McpServerBo bo) {
+        return R.ok(mcpServerService.queryList(bo));
+    }
+
+    /**
      * 导出MCP Server列表
      */
     @SaCheckPermission("client:mcpserver:export")

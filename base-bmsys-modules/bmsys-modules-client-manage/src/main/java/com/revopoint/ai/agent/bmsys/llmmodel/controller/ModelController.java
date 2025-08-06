@@ -1,5 +1,6 @@
 package com.revopoint.ai.agent.bmsys.llmmodel.controller;
 
+import java.util.Collection;
 import java.util.List;
 
 import com.revopoint.ai.agent.bmsys.llmmodel.service.LlmModelService;
@@ -43,6 +44,15 @@ public class ModelController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo<ModelVo> list(ModelBo bo, PageQuery pageQuery) {
         return modelService.queryPageList(bo, pageQuery);
+    }
+
+    /**
+     * 查询模型管理列表全部
+     */
+    @SaCheckPermission("system:model:list")
+    @GetMapping("/list/all")
+    public R<Collection<ModelVo>> listAll(ModelBo bo) {
+        return R.ok(modelService.queryList(bo));
     }
 
     /**

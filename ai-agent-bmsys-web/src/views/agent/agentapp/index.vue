@@ -475,7 +475,7 @@ const data = reactive<PageData<AgentappForm, AgentappQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     appId: undefined,
     appSecret: undefined,
     appJwtPubKey: undefined,

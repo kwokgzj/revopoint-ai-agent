@@ -380,7 +380,7 @@ const initData: PageData<UserForm, UserQuery> = {
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     userName: '',
     phonenumber: '',
     status: '',

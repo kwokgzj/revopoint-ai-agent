@@ -65,7 +65,7 @@ const userIds = ref<Array<string | number>>([]);
 
 const queryParams = reactive<UserQuery>({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 50,
   roleId: undefined,
   userName: undefined,
   phonenumber: undefined

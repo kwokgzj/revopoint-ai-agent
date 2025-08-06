@@ -237,7 +237,7 @@ const data = reactive<PageData<ModelForm, ModelQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     name: undefined,
     displayName: undefined,
     icon: undefined,

@@ -149,7 +149,7 @@ const userIds = ref<Array<number | string>>([]);
 const multiInstance = ref('');
 const queryParams = ref<Record<string, any>>({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 50,
   userName: '',
   nickName: '',
   taskId: ''

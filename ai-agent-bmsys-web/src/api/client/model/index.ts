@@ -17,6 +17,18 @@ export const listModel = (query?: ModelQuery): AxiosPromise<ModelVO[]> => {
 };
 
 /**
+ * 查询模型管理列表全部
+ * @returns {*}
+ */
+
+export const listModelAll = (): AxiosPromise<ModelVO[]> => {
+  return request({
+    url: '/client/models/list/all',
+    method: 'get'
+  });
+};
+
+/**
  * 查询模型管理详细
  * @param id
  */

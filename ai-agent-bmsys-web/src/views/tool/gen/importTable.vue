@@ -52,7 +52,7 @@ const queryFormRef = ref<ElFormInstance>();
 
 const queryParams = reactive<DbTableQuery>({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 50,
   dataName: '',
   tableName: '',
   tableComment: ''

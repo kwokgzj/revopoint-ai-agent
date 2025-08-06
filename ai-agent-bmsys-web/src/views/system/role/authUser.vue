@@ -87,7 +87,7 @@ const selectRef = ref<InstanceType<typeof SelectUser>>();
 
 const queryParams = reactive<UserQuery>({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 50,
   roleId: route.params.roleId as string,
   userName: undefined,
   phonenumber: undefined

@@ -177,7 +177,7 @@ const data = reactive<PageData<DictDataForm, DictDataQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 50,
     dictName: '',
     dictType: '',
     dictLabel: ''

@@ -16,6 +16,18 @@ export const listMcpServer = (query?: McpServerQuery): AxiosPromise<McpServerVO[
 };
 
 /**
+ * 查询MCP Server列表
+ * @param query
+ * @returns {*}
+ */
+export const listMcpServerAll = (): AxiosPromise<McpServerVO[]> => {
+  return request({
+    url: '/client/mcpserver/list/all',
+    method: 'get'
+  });
+};
+
+/**
  * 查询MCP Server详细信息（包含权限信息）
  * @param id
  */

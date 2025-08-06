@@ -111,7 +111,7 @@ const tableRef = ref<VxeTableInstance<RoleVO>>();
 
 const queryParams = ref<RoleQuery>({
   pageNum: 1,
-  pageSize: 10,
+  pageSize: 50,
   roleName: '',
   roleKey: '',
   status: ''

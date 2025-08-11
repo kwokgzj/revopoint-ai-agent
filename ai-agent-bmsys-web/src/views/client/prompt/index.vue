@@ -1,6 +1,7 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
+      :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -11,7 +12,8 @@
               <el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="内容" prop="systemPrompt">
-              <el-input v-model="queryParams.systemPrompt" placeholder="请输入提示词内容" clearable @keyup.enter="handleQuery" />
+              <el-input v-model="queryParams.systemPrompt" placeholder="请输入提示词内容" clearable
+                @keyup.enter="handleQuery" />
             </el-form-item>
             <!-- <el-form-item label="推荐模型ID" prop="model">
               <el-input v-model="queryParams.model" placeholder="请输入推荐模型ID" clearable @keyup.enter="handleQuery" />
@@ -56,17 +58,20 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:prompt:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['client:prompt:add']" type="primary" plain icon="Plus"
+              @click="handleAdd">新增</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:prompt:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
-              >修改</el-button
-            >
+            <el-button v-hasPermi="['client:prompt:edit']" type="success" plain icon="Edit" :disabled="single"
+              @click="handleUpdate()">修改</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:prompt:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"
-              >删除</el-button
-            >
+            <el-button v-hasPermi="['client:prompt:grant']" type="primary" plain icon="User" :disabled="multiple"
+              @click="handleBatchAuth">批量授权</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button v-hasPermi="['client:prompt:remove']" type="danger" plain icon="Delete" :disabled="multiple"
+              @click="handleDelete()">删除</el-button>
           </el-col>
           <!-- <el-col :span="1.5">
             <el-button v-hasPermi="['client:prompt:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
@@ -108,22 +113,30 @@
         <el-table-column label="排序" align="center" prop="sortOrder" />
         <el-table-column label="状态" align="center" prop="status">
           <template #default="scope">
-            <el-tag :type="scope.row.status === 'N' ? 'success' : 'danger'">{{ scope.row.status === 'N' ? '正常' : '禁用' }}</el-tag>
+            <el-tag :type="scope.row.status === 'N' ? 'success' : 'danger'">{{ scope.row.status === 'N' ? '正常' : '禁用'
+              }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['client:prompt:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:prompt:edit']" link type="primary" icon="Edit"
+                @click="handleUpdate(scope.row)"></el-button>
+            </el-tooltip>
+            <el-tooltip content="授权" placement="top">
+              <el-button v-hasPermi="['client:prompt:grant']" link type="success" icon="User"
+                @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['client:prompt:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:prompt:remove']" link type="primary" icon="Delete"
+                @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+        :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改提示词模版对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -163,7 +176,8 @@
         </el-form-item>
         <el-form-item label="MCP服务" prop="mcpServers">
           <el-select v-model="mcpServerArray" placeholder="请选择需要开启MCP服务" multiple clearable style="width: 100%">
-            <el-option v-for="server in mcpServerList" :key="server.name" :label="server.displayName" :value="server.name" />
+            <el-option v-for="server in mcpServerList" :key="server.name" :label="server.displayName"
+              :value="server.name" />
           </el-select>
           <!-- 加上提示 -->
           <span>用户使用时，只会开启具备相应权限的MCP Server</span>
@@ -191,11 +205,72 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 批量授权对话框 -->
+    <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
+      <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
+        <el-form-item label="部门权限" prop="departmentPrivileges">
+          <el-tree-select v-model="batchAuthForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
+        </el-form-item>
+        <el-form-item label="个人权限" prop="personalPrivileges">
+          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitBatchAuth">确 定</el-button>
+          <el-button @click="cancelBatchAuth">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
+
+    <!-- 单个授权对话框 -->
+    <el-dialog v-model="authDialog.visible" :title="authDialog.title" width="500px" append-to-body>
+      <el-form ref="authFormRef" :model="authForm" label-width="80px">
+        <el-form-item label="提示词名称">
+          <el-input v-model="authForm.appTitle" disabled />
+        </el-form-item>
+        <el-form-item label="部门权限" prop="departmentPrivileges">
+          <el-tree-select v-model="authForm.departmentPrivileges" multiple :data="deptOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
+            check-strictly filterable @filter-method="handleDepartmentFilter" />
+        </el-form-item>
+        <el-form-item label="个人权限" prop="personalPrivileges">
+          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户"
+            @filter-method="handleUserFilter">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`"
+              :value="item.userId" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitAuth">确 定</el-button>
+          <el-button @click="cancelAuth">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup name="Prompt" lang="ts">
-import { listPrompt, getPrompt, delPrompt, addPrompt, updatePrompt } from '@/api/client/prompt';
+import {
+  listPrompt,
+  getPrompt,
+  delPrompt,
+  addPrompt,
+  updatePrompt,
+  queryPromptDepartmentPrivileges,
+  queryPromptPersonalPrivileges,
+  updatePromptAuthorization,
+  batchAuthPrompt
+} from '@/api/client/prompt';
 import { listModelAll } from '@/api/client/model';
 import { listMcpServerAll } from '@/api/client/mcpserver';
 import { listAllPrompttag } from '@/api/client/prompttag';
@@ -203,6 +278,9 @@ import { ModelVO } from '@/api/client/model/types';
 import { McpServerVO } from '@/api/client/mcpserver/types';
 import { PromptVO, PromptQuery, PromptForm } from '@/api/client/prompt/types';
 import { PrompttagVO } from '@/api/client/prompttag/types';
+import { DeptVO } from '@/api/system/dept/types';
+import { UserVO } from '@/api/system/user/types';
+import api from '@/api/system/user';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const modelList = ref<ModelVO[]>([]);
@@ -225,6 +303,36 @@ const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
+
+const deptOptions = ref<DeptVO[]>([]);
+const userOptions = ref<UserVO[]>([]);
+
+const batchAuthDialog = reactive<DialogOption>({
+  visible: false,
+  title: '批量授权'
+});
+
+const batchAuthForm = reactive({
+  agentIds: [] as Array<string | number>,
+  departmentPrivileges: [] as Array<string | number>,
+  personalPrivileges: [] as Array<string | number>
+});
+
+const batchAuthFormRef = ref<ElFormInstance>();
+
+const authDialog = reactive<DialogOption>({
+  visible: false,
+  title: '提示词授权'
+});
+
+const authForm = reactive({
+  appCode: '',
+  appTitle: '',
+  departmentPrivileges: [] as Array<string | number>,
+  personalPrivileges: [] as Array<string | number>
+});
+
+const authFormRef = ref<ElFormInstance>();
 
 const initFormData: PromptForm = {
   id: undefined,
@@ -451,8 +559,117 @@ const handleExport = () => {
   );
 };
 
-onMounted(() => {
+/** 查询部门下拉树结构 */
+const getDeptTreeSelect = async () => {
+  const res = await api.deptTreeSelect();
+  deptOptions.value = res.data;
+};
+
+/** 查询用户列表 */
+const getUserListSelect = async () => {
+  const res = await api.listUserBrief();
+  userOptions.value = res.data;
+};
+
+/** 过滤用户下拉框数据 */
+const handleUserFilter = (value: string, option: any) => {
+  return option.props.label.toLowerCase().indexOf(value.toLowerCase()) !== -1;
+};
+
+/** 过滤部门树结构的下拉框数据 */
+const handleDepartmentFilter = (value: string, option: any) => {
+  if (value) {
+    return option.props.label.toLowerCase().indexOf(value.toLowerCase()) !== -1;
+  } else {
+    return true;
+  }
+};
+
+/** 批量授权按钮操作 */
+const handleBatchAuth = () => {
+  if (ids.value.length === 0) {
+    proxy?.$modal.msgError('请选择需要授权的提示词');
+    return;
+  }
+  batchAuthForm.agentIds = [...ids.value];
+  batchAuthForm.departmentPrivileges = [];
+  batchAuthForm.personalPrivileges = [];
+  batchAuthDialog.visible = true;
+};
+
+/** 取消批量授权 */
+const cancelBatchAuth = () => {
+  batchAuthDialog.visible = false;
+  batchAuthForm.agentIds = [];
+  batchAuthForm.departmentPrivileges = [];
+  batchAuthForm.personalPrivileges = [];
+};
+
+/** 提交批量授权 */
+const submitBatchAuth = async () => {
+  buttonLoading.value = true;
+  try {
+    await batchAuthPrompt(batchAuthForm);
+    proxy?.$modal.msgSuccess('批量授权成功');
+    batchAuthDialog.visible = false;
+    await getList();
+  } catch (error) {
+    console.error('批量授权失败:', error);
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+
+/** 单个授权按钮操作 */
+const handleAuth = async (row: PromptVO) => {
+  authForm.appCode = String(row.id);
+  authForm.appTitle = row.title;
+
+  // 查询当前提示词的权限信息
+  try {
+    const [deptRes, userRes] = await Promise.all([
+      queryPromptDepartmentPrivileges(String(row.id)),
+      queryPromptPersonalPrivileges(String(row.id))
+    ]);
+    authForm.departmentPrivileges = deptRes.data || [];
+    authForm.personalPrivileges = userRes.data || [];
+  } catch (error) {
+    console.error('查询权限信息失败:', error);
+    authForm.departmentPrivileges = [];
+    authForm.personalPrivileges = [];
+  }
+
+  authDialog.visible = true;
+};
+
+/** 取消单个授权 */
+const cancelAuth = () => {
+  authDialog.visible = false;
+  authForm.appCode = '';
+  authForm.appTitle = '';
+  authForm.departmentPrivileges = [];
+  authForm.personalPrivileges = [];
+};
+
+/** 提交单个授权 */
+const submitAuth = async () => {
+  buttonLoading.value = true;
+  try {
+    await updatePromptAuthorization(authForm.appCode, authForm.departmentPrivileges, authForm.personalPrivileges);
+    proxy?.$modal.msgSuccess('授权成功');
+    authDialog.visible = false;
+    await getList();
+  } catch (error) {
+    console.error('授权失败:', error);
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+
+onMounted(async () => {
   getList();
+  getDeptTreeSelect();
+  getUserListSelect();
   listModelAll().then((res) => {
     modelList.value = res.data;
     console.log(modelList.value);

@@ -45,6 +45,6 @@ public class PromptListResp {
     /**
      * 大模型提示词列表
      */
-    private Collection<PromptTemplateVo> prompts;
+    private Collection<PromptItemVo> prompts;
 
 }

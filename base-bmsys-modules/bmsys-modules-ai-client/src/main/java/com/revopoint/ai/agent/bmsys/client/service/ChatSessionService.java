@@ -20,6 +20,7 @@
 package com.revopoint.ai.agent.bmsys.client.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.SaveSessionResp;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatMessage;
 import com.revopoint.ai.agent.bmsys.client.domain.chat.entity.ChatSession;
@@ -36,10 +37,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户对话会话服务
@@ -185,5 +184,24 @@ public class ChatSessionService {
         ).with(Sort.by(Sort.Direction.DESC, "updatedAt")), ChatSession.class);
         log.info("Retrieved {} chat sessions for user {}", chatSessions.size(), userId);
         return new ArrayList<>(chatSessions);
+    }
+
+    /**
+     * 获取所有已删除的会话ID
+     *
+     * @param userId
+     * @return
+     */
+    public Set<String> getDeletedSessionIds(Long userId) {
+        Collection<ChatSession> deletedChatSessions = mongoTemplate.find(Query.query(
+                Criteria.where("userId").is(userId)
+                        .and("delFlag").ne(0)
+                        .and("temp").ne(false)
+        ), ChatSession.class);
+
+        return deletedChatSessions.stream()
+                .map(ChatSession::getId)
+                .map(StrUtil::toString)
+                .collect(Collectors.toSet());
     }
 }

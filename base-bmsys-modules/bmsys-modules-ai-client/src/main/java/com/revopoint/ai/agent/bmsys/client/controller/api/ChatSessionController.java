@@ -32,7 +32,9 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 聊天会话控制器
@@ -109,6 +111,19 @@ public class ChatSessionController {
         Long userId = LoginHelper.getUserId();
         List<ChatSession> sessions = chatSessionService.getAllSessions(userId);
         return R.ok(sessions);
+    }
+
+
+    /**
+     * 获取当前用户的所有已删除的会话ID列表
+     *
+     * @return
+     */
+    @GetMapping("/deleted")
+    public R<Collection<String>> getDeletedSessionIds() {
+        Long userId = LoginHelper.getUserId();
+        Set<String> ids = chatSessionService.getDeletedSessionIds(userId);
+        return R.ok(ids);
     }
 
 }

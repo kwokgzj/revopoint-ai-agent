@@ -19,6 +19,9 @@
 
 package com.revopoint.ai.agent.bmsys.client.service;
 
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
+import com.revopoint.ai.agent.bmsys.client.domain.prompt.PromptItemVo;
 import com.revopoint.ai.agent.bmsys.client.domain.prompt.PromptListResp;
 import com.revopoint.ai.agent.bmsys.prompt.domain.bo.PromptTagBo;
 import com.revopoint.ai.agent.bmsys.prompt.domain.bo.PromptTemplateBo;
@@ -71,9 +74,15 @@ public class PromptService {
         for (PromptTemplateVo vo : promptTemplateVos) {
             vo.setSystemPrompt(null);
         }
-        ArrayList<PromptTemplateVo> promptTemplateVosSorted = new ArrayList<>(promptTemplateVos);
-        promptTemplateVosSorted.sort(Comparator.comparing(PromptTemplateVo::getSortOrder));
-        resp.setPrompts(promptTemplateVosSorted);
+        ArrayList<PromptItemVo> promptItemVos = new ArrayList<>();
+        for (PromptTemplateVo vo : promptTemplateVos) {
+            PromptItemVo itemVo = new PromptItemVo();
+            BeanUtil.copyProperties(vo, itemVo);
+            itemVo.setMcpServers(StrUtil.split(vo.getMcpServers(), ","));
+            promptItemVos.add(itemVo);
+        }
+        promptItemVos.sort(Comparator.comparing(PromptItemVo::getSortOrder));
+        resp.setPrompts(promptItemVos);
         log.info("获取到提示词数量：{}", promptTemplateVos.size());
         return resp;
     }

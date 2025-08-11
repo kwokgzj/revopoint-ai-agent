@@ -13,6 +13,7 @@ import lombok.Data;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
@@ -125,5 +126,17 @@ public class PromptTemplateVo implements Serializable {
      */
     @ExcelProperty(value = "更新时间")
     private Date updateTime;
+
+
+    /**
+     * 部门权限列表
+     */
+    private Collection<Long> departmentPrivileges;
+
+    /**
+     * 个人权限列表
+     */
+    private Collection<Long> personalPrivileges;
+
 
 }

@@ -1,7 +1,12 @@
 package com.revopoint.ai.agent.bmsys.prompt.controller;
 
+import java.util.Collection;
 import java.util.List;
 
+import com.revopoint.ai.agent.bmsys.agent.controller.BaseAuthorizationController;
+import com.revopoint.ai.agent.bmsys.agent.domain.bo.BatchAuthBo;
+import com.revopoint.ai.agent.bmsys.agent.service.BaseAuthorizationService;
+import com.revopoint.ai.agent.bmsys.prompt.service.PromptAuthorizationService;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
@@ -32,9 +37,11 @@ import com.revopoint.ai.agent.bmsys.common.mybatis.core.page.TableDataInfo;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/client/prompt")
-public class PromptTemplateController extends BaseController {
+public class PromptTemplateController extends BaseAuthorizationController<PromptTemplateVo> {
 
     private final PromptTemplateService promptTemplateService;
+    private final PromptAuthorizationService promptAuthorizationService;
+
 
     /**
      * 查询提示词模版列表
@@ -61,11 +68,11 @@ public class PromptTemplateController extends BaseController {
      *
      * @param id 主键
      */
+    @Override
     @SaCheckPermission("client:prompt:query")
-    @GetMapping("/{id}")
-    public R<PromptTemplateVo> getInfo(@NotNull(message = "主键不能为空")
+    public R<PromptTemplateVo> getAuthorizationInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable Long id) {
-        return R.ok(promptTemplateService.queryById(id));
+        return super.getAuthorizationInfo(id);
     }
 
     /**
@@ -101,5 +108,44 @@ public class PromptTemplateController extends BaseController {
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] ids) {
         return toAjax(promptTemplateService.deleteWithValidByIds(List.of(ids), true));
+    }
+
+    /**
+     * 获取授权服务实例
+     * 子类需要实现此方法
+     *
+     * @return 授权服务实例
+     */
+    @Override
+    protected BaseAuthorizationService<PromptTemplateVo> getAuthorizationService() {
+        return promptAuthorizationService;
+    }
+
+    /**
+     * 单个应用授权
+     *
+     * @param appCode              应用编码
+     * @param departmentPrivileges 部门权限ID列表
+     * @param personalPrivileges   个人权限ID列表
+     * @return 是否成功
+     */
+    @Override
+    @Log(title = "批量授权:提示词", businessType = BusinessType.UPDATE)
+    @SaCheckPermission("client:prompt:grant")
+    @RepeatSubmit()
+    public R<Void> updateAuthorization(String appCode, Collection<Long> departmentPrivileges, Collection<Long> personalPrivileges) {
+        return super.updateAuthorization(appCode, departmentPrivileges, personalPrivileges);
+    }
+
+    /**
+     * 批量授权应用
+     *
+     * @param batchAuthBo
+     */
+    @Override
+    @Log(title = "授权:提示词", businessType = BusinessType.UPDATE)
+    @SaCheckPermission("client:prompt:grant")
+    public R<Void> batchAuthorization(BatchAuthBo batchAuthBo) {
+        return super.batchAuthorization(batchAuthBo);
     }
 }

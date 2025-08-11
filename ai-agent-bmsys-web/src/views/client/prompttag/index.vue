@@ -1,22 +1,22 @@
 <template>
   <div class="p-2">
-    <!-- <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="标签ID" prop="id">
+            <!-- <el-form-item label="标签ID" prop="id">
               <el-input v-model="queryParams.id" placeholder="请输入标签ID" clearable @keyup.enter="handleQuery" />
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item label="标签名称" prop="tagName">
               <el-input v-model="queryParams.tagName" placeholder="请输入标签名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="排序值，越小越靠前" prop="sortOrder">
+            <!-- <el-form-item label="排序值，越小越靠前" prop="sortOrder">
               <el-input v-model="queryParams.sortOrder" placeholder="请输入排序值，越小越靠前" clearable @keyup.enter="handleQuery" />
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item label="状态，N-正常，D-禁用" prop="status">
               <el-input v-model="queryParams.status" placeholder="请输入状态，N-正常，D-禁用" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="创建时间" style="width: 308px">
+            <!-- <el-form-item label="创建时间" style="width: 308px">
               <el-date-picker
                 v-model="dateRangeCreateTime"
                 value-format="YYYY-MM-DD HH:mm:ss"
@@ -37,7 +37,7 @@
                 end-placeholder="结束日期"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -45,7 +45,7 @@
           </el-form>
         </el-card>
       </div>
-    </transition> -->
+    </transition>
 
     <el-card shadow="never">
       <template #header>

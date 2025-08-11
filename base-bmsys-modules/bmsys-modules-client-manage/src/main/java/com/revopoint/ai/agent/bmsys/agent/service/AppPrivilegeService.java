@@ -16,6 +16,8 @@ public interface AppPrivilegeService {
     public static String APP_TYPE_DIFY = "dify";
     public static String APP_TYPE_AGENT = "agent";
     public static String APP_TYPE_MCP = "mcp";
+    // 提示词
+    public static String APP_TYPE_PROMPT = "prompt";
 
     /**
      * 查询智能体所有权限

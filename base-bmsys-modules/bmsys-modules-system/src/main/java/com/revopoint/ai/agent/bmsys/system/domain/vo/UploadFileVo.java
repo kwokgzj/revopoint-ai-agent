@@ -4,29 +4,28 @@
  *   @file UploadFileVo.java
  *   @brief 上传文件成功的VO
  *
- *   @author zhangjian
- *   @version 1.1.0
- *   @date 2025-07-04
+ *   @author AI Assistant
+ *   @version 1.0.0
+ *   @date 2025-01-27
  *
  *----------------------------------------------------------------------------------
  *   Change History:
  *   <Date>      | <Version>  | <Author>     | <Description>
  *----------------------------------------------------------------------------------
- *  2025-07-04   | 1.1.0      | zhangjian    | Create File.
+ *  2025-01-27   | 1.0.0      | AI Assistant | Create File.
  *----------------------------------------------------------------------------------
  **********************************************************************************/
 
-
-package com.revopoint.ai.agent.bmsys.client.domain.file;
+package com.revopoint.ai.agent.bmsys.system.domain.vo;
 
 import lombok.Data;
 
 /**
  * 上传文件成功的VO
  *
- * @author zhangjian
- * @date 2025/07/04 14:23
- **/
+ * @author AI Assistant
+ * @date 2025/01/27
+ */
 @Data
 public class UploadFileVo {
     /**

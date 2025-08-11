@@ -19,7 +19,7 @@
 
 package com.revopoint.ai.agent.bmsys.client.service;
 
-import com.revopoint.ai.agent.bmsys.client.domain.file.UploadFileVo;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.UploadFileVo;
 import org.springframework.web.multipart.MultipartFile;
 
 /**

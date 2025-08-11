@@ -20,7 +20,7 @@
 package com.revopoint.ai.agent.bmsys.client.controller.api;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.revopoint.ai.agent.bmsys.client.domain.file.UploadFileVo;
+import com.revopoint.ai.agent.bmsys.system.domain.vo.UploadFileVo;
 import com.revopoint.ai.agent.bmsys.client.service.ClientFileService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;

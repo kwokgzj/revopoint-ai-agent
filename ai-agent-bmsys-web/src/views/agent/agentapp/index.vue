@@ -182,7 +182,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="logo" prop="logo">
-          <image-upload v-model="form.logo" />
+          <ImageUpload v-model="form.logo" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
@@ -240,6 +240,7 @@ import { UserVO } from '@/api/system/user/types';
 import api from '@/api/system/user';
 import { t } from 'vxe-table';
 import { BatchAuthDialog, SingleAuthDialog } from '@/components/Authorization';
+import ImageUpload from '@/components/ImageUpload/index.vue';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 

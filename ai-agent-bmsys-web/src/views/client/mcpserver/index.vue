@@ -1,6 +1,7 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
+      :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -89,25 +90,24 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['client:mcpserver:add']" type="primary" plain icon="Plus"
+              @click="handleAdd">新增</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
-              >修改</el-button
-            >
+            <el-button v-hasPermi="['client:mcpserver:edit']" type="success" plain icon="Edit" :disabled="single"
+              @click="handleUpdate()">修改</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"
-              >删除</el-button
-            >
+            <el-button v-hasPermi="['client:mcpserver:remove']" type="danger" plain icon="Delete" :disabled="multiple"
+              @click="handleDelete()">删除</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['client:mcpserver:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['client:mcpserver:export']" type="warning" plain icon="Download"
+              @click="handleExport">导出</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['agent:manage:grant']" type="info" plain icon="UserFilled" :disabled="multiple" @click="handleBatchAuth"
-              >批量授权</el-button
-            >
+            <el-button v-hasPermi="['client:mcpserver:grant']" type="info" plain icon="UserFilled" :disabled="multiple"
+              @click="handleBatchAuth">批量授权</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -191,19 +191,23 @@
         <el-table-column label="操作" align="center" width="180" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['client:mcpserver:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:mcpserver:edit']" link type="primary" icon="Edit"
+                @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="授权" placement="top">
-              <el-button v-hasPermi="['agent:manage:grant']" link type="success" icon="UserFilled" @click="handleAuth(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:mcpserver:grant']" link type="success" icon="UserFilled"
+                @click="handleAuth(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['client:mcpserver:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
+              <el-button v-hasPermi="['client:mcpserver:remove']" link type="primary" icon="Delete"
+                @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+        :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改MCP Server对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -287,67 +291,16 @@
     </el-dialog>
 
     <!-- 批量授权对话框 -->
-    <el-dialog v-model="batchAuthDialog.visible" :title="batchAuthDialog.title" width="500px" append-to-body>
-      <el-form ref="batchAuthFormRef" :model="batchAuthForm" label-width="80px">
-        <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select
-            v-model="batchAuthForm.departmentPrivileges"
-            multiple
-            :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            value-key="id"
-            placeholder="请选择归属部门"
-            check-strictly
-            filterable
-            @filter-method="handleDepartmentFilter"
-          />
-        </el-form-item>
-        <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="batchAuthForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitBatchAuth">确 定</el-button>
-          <el-button @click="cancelBatchAuth">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <BatchAuthDialog v-model:visible="batchAuthDialog.visible" :title="batchAuthDialog.title"
+      :batch-auth-form="batchAuthForm" :dept-options="deptOptions" :user-options="userOptions"
+      :button-loading="buttonLoading" @submit="submitBatchAuth" @cancel="cancelBatchAuth"
+      @user-filter="handleUserFilter" @department-filter="handleDepartmentFilter" />
 
     <!-- 单个授权对话框 -->
-    <el-dialog v-model="authDialog.visible" :title="authDialog.title" width="500px" append-to-body>
-      <el-form ref="authFormRef" :model="authForm" label-width="80px">
-        <el-form-item label="应用名称">
-          <el-input v-model="authForm.appTitle" disabled />
-        </el-form-item>
-        <el-form-item label="部门权限" prop="departmentPrivileges">
-          <el-tree-select
-            v-model="authForm.departmentPrivileges"
-            multiple
-            :data="deptOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            value-key="id"
-            placeholder="请选择归属部门"
-            check-strictly
-            filterable
-            @filter-method="handleDepartmentFilter"
-          />
-        </el-form-item>
-        <el-form-item label="个人权限" prop="personalPrivileges">
-          <el-select v-model="authForm.personalPrivileges" filterable multiple placeholder="请选择用户" @filter-method="handleUserFilter">
-            <el-option v-for="item in userOptions" :key="item.userId" :label="`${item.nickName}（${item.userName}）`" :value="item.userId" />
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitAuth">确 定</el-button>
-          <el-button @click="cancelAuth">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <SingleAuthDialog v-model:visible="authDialog.visible" :title="authDialog.title" entity-name="MCP Server"
+      :auth-form="authForm" :dept-options="deptOptions" :user-options="userOptions" :button-loading="buttonLoading"
+      @submit="submitAuth" @cancel="cancelAuth" @user-filter="handleUserFilter"
+      @department-filter="handleDepartmentFilter" />
 
     <!-- 详情对话框 -->
     <el-dialog v-model="detailDialog.visible" :title="detailDialog.title" width="800px" append-to-body>
@@ -432,6 +385,8 @@ import { DeptVO } from '@/api/system/dept/types';
 import { UserVO } from '@/api/system/user/types';
 import api from '@/api/system/user';
 import { getCurrentInstance, ComponentInternalInstance, ref, reactive, toRefs, onMounted } from 'vue';
+import { BatchAuthDialog, SingleAuthDialog } from '@/components/Authorization';
+import { parseTime } from '@/utils/ruoyi';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -488,7 +443,7 @@ const authForm = reactive({
 const deptOptions = ref<DeptVO[]>([]);
 const userOptions = ref<UserVO[]>([]);
 
-const initFormData: McpserverForm = {
+const initFormData: McpServerForm = {
   id: undefined,
   name: undefined,
   displayName: undefined,
@@ -508,7 +463,7 @@ const initFormData: McpserverForm = {
   createTime: undefined,
   updateTime: undefined
 };
-const data = reactive<PageData<McpserverForm, McpserverQuery>>({
+const data = reactive<PageData<McpServerForm, McpServerQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
@@ -584,7 +539,7 @@ const resetQuery = () => {
 };
 
 /** 多选框选中数据 */
-const handleSelectionChange = (selection: McpserverVO[]) => {
+const handleSelectionChange = (selection: McpServerVO[]) => {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
@@ -598,7 +553,7 @@ const handleAdd = () => {
 };
 
 /** 修改按钮操作 */
-const handleUpdate = async (row?: McpserverVO) => {
+const handleUpdate = async (row?: McpServerVO) => {
   reset();
   const _id = row?.id || ids.value[0];
   const res = await getMcpServer(_id);
@@ -625,7 +580,7 @@ const submitForm = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: McpserverVO) => {
+const handleDelete = async (row?: McpServerVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除MCP Server编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
   await delMcpServer(_ids);
@@ -645,7 +600,7 @@ const handleExport = () => {
 };
 
 /** 查看详情按钮操作 */
-const handleViewDetail = (row: McpserverVO) => {
+const handleViewDetail = (row: McpServerVO) => {
   detailData.value = { ...row };
   detailDialog.visible = true;
   detailDialog.title = `MCP Server详情 - ${row.name}`;
@@ -691,7 +646,7 @@ const submitBatchAuth = async () => {
 };
 
 /** 单个授权按钮操作 */
-const handleAuth = async (row: McpserverVO) => {
+const handleAuth = async (row: McpServerVO) => {
   // 获取部门和用户数据
   await loadDeptAndUserOptions();
 

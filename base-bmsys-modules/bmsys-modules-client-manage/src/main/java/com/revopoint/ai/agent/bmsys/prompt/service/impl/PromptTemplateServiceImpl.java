@@ -87,10 +87,10 @@ public class PromptTemplateServiceImpl implements PromptTemplateService {
     private LambdaQueryWrapper<PromptTemplate> buildQueryWrapper(PromptTemplateBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<PromptTemplate> lqw = Wrappers.lambdaQuery();
-        lqw.eq(StringUtils.isNotBlank(bo.getTitle()), PromptTemplate::getTitle, bo.getTitle());
-        lqw.eq(StringUtils.isNotBlank(bo.getDescription()), PromptTemplate::getDescription, bo.getDescription());
-        lqw.eq(StringUtils.isNotBlank(bo.getSystemPrompt()), PromptTemplate::getSystemPrompt, bo.getSystemPrompt());
-        lqw.eq(StringUtils.isNotBlank(bo.getModel()), PromptTemplate::getModel, bo.getModel());
+        lqw.like(StringUtils.isNotBlank(bo.getTitle()), PromptTemplate::getTitle, bo.getTitle());
+        lqw.like(StringUtils.isNotBlank(bo.getDescription()), PromptTemplate::getDescription, bo.getDescription());
+        lqw.like(StringUtils.isNotBlank(bo.getSystemPrompt()), PromptTemplate::getSystemPrompt, bo.getSystemPrompt());
+        lqw.like(StringUtils.isNotBlank(bo.getModel()), PromptTemplate::getModel, bo.getModel());
         lqw.eq(bo.getTemperature() != null, PromptTemplate::getTemperature, bo.getTemperature());
         lqw.eq(bo.getTopP() != null, PromptTemplate::getTopP, bo.getTopP());
         lqw.eq(bo.getFrequencyPenalty() != null, PromptTemplate::getFrequencyPenalty, bo.getFrequencyPenalty());

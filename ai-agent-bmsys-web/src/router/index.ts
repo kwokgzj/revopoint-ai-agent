@@ -184,6 +184,20 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: { title: '修改生成配置', activeMenu: '/tool/gen', icon: '' }
       }
     ]
+  },
+  {
+    path: '/client/prompt-edit',
+    component: Layout,
+    hidden: true,
+    permissions: ['client:prompt:add', 'client:prompt:edit'],
+    children: [
+      {
+        path: ':id',
+        component: () => import('@/views/client/prompt/edit.vue'),
+        name: 'PromptEdit',
+        meta: { title: '提示词编辑', activeMenu: '/client/prompt', icon: '' }
+      }
+    ]
   }
 ];
 

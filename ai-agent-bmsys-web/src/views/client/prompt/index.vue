@@ -138,73 +138,7 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
         :total="total" @pagination="getList" />
     </el-card>
-    <!-- 添加或修改提示词模版对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-      <el-form ref="promptFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入提示词标题" />
-        </el-form-item>
-        <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="内容" prop="systemPrompt">
-          <el-input v-model="form.systemPrompt" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="推荐模型" prop="model">
-          <el-select v-model="form.model" placeholder="请选择推荐模型" clearable style="width: 100%">
-            <el-option v-for="model in modelList" :key="model.name" :label="model.displayName" :value="model.name" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="温度值" prop="temperature">
-          <el-input v-model="form.temperature" type="number" min="0" max="1" step="0.1" placeholder="请输入推荐温度值" />
-        </el-form-item>
-        <el-form-item label="topP参数" prop="topP">
-          <el-input v-model="form.topP" type="number" min="0" max="1" step="0.1" placeholder="请输入topP参数" />
-        </el-form-item>
-        <el-form-item label="频率惩罚" prop="frequencyPenalty">
-          <el-input v-model="form.frequencyPenalty" type="number" min="0" max="1" step="0.1" placeholder="请输入频率惩罚" />
-        </el-form-item>
-        <el-form-item label="存在惩罚" prop="presencePenalty">
-          <el-input v-model="form.presencePenalty" type="number" min="0" max="1" step="0.1" placeholder="请输入存在惩罚" />
-        </el-form-item>
-        <el-form-item label="联网搜索" prop="searchMode">
-          <!-- <el-input v-model="form.searchMode" placeholder="请输入是否开启联网搜索" /> -->
-          <el-radio-group v-model="form.searchMode">
-            <el-radio label="Y">开启</el-radio>
-            <el-radio label="N">不开启</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="MCP服务" prop="mcpServers">
-          <el-select v-model="mcpServerArray" placeholder="请选择需要开启MCP服务" multiple clearable style="width: 100%">
-            <el-option v-for="server in mcpServerList" :key="server.name" :label="server.displayName"
-              :value="server.name" />
-          </el-select>
-          <!-- 加上提示 -->
-          <span>用户使用时，只会开启具备相应权限的MCP Server</span>
-        </el-form-item>
-        <el-form-item label="标签" prop="tags">
-          <el-select v-model="form.tags" placeholder="请选择标签" multiple clearable style="width: 100%">
-            <el-option v-for="tag in prompttagList" :key="tag.id" :label="tag.tagName" :value="tag.id" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="排序" prop="sortOrder">
-          <el-input v-model="form.sortOrder" placeholder="请输入排序，数字越小越靠前" />
-        </el-form-item>
-        <!-- 状态status -->
-        <el-form-item label="状态" prop="status">
-          <el-radio-group v-model="form.status">
-            <el-radio label="N">正常</el-radio>
-            <el-radio label="D">禁用</el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+
 
     <!-- 批量授权对话框 -->
     <BatchAuthDialog v-model:visible="batchAuthDialog.visible" :title="batchAuthDialog.title"
@@ -221,12 +155,11 @@
 </template>
 
 <script setup name="Prompt" lang="ts">
+import { ref, reactive, onMounted, onActivated, getCurrentInstance, ComponentInternalInstance } from 'vue';
+import { FormInstance } from 'element-plus';
 import {
   listPrompt,
-  getPrompt,
   delPrompt,
-  addPrompt,
-  updatePrompt,
   queryPromptDepartmentPrivileges,
   queryPromptPersonalPrivileges,
   updatePromptAuthorization,
@@ -237,12 +170,18 @@ import { listMcpServerAll } from '@/api/client/mcpserver';
 import { listAllPrompttag } from '@/api/client/prompttag';
 import { ModelVO } from '@/api/client/model/types';
 import { McpServerVO } from '@/api/client/mcpserver/types';
-import { PromptVO, PromptQuery, PromptForm } from '@/api/client/prompt/types';
+import { PromptVO, PromptQuery } from '@/api/client/prompt/types';
 import { PrompttagVO } from '@/api/client/prompttag/types';
 import { DeptVO } from '@/api/system/dept/types';
 import { UserVO } from '@/api/system/user/types';
 import api from '@/api/system/user';
 import { BatchAuthDialog, SingleAuthDialog } from '@/components/Authorization';
+
+interface DialogOption {
+  visible: boolean;
+  title: string;
+}
+
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const modelList = ref<ModelVO[]>([]);
@@ -258,13 +197,10 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 
-const queryFormRef = ref<ElFormInstance>();
-const promptFormRef = ref<ElFormInstance>();
+const queryFormRef = ref<FormInstance>();
 
-const dialog = reactive<DialogOption>({
-  visible: false,
-  title: ''
-});
+
+
 
 const deptOptions = ref<DeptVO[]>([]);
 const userOptions = ref<UserVO[]>([]);
@@ -280,7 +216,7 @@ const batchAuthForm = reactive({
   personalPrivileges: [] as Array<string | number>
 });
 
-const batchAuthFormRef = ref<ElFormInstance>();
+const batchAuthFormRef = ref<FormInstance>();
 
 const authDialog = reactive<DialogOption>({
   visible: false,
@@ -294,10 +230,14 @@ const authForm = reactive({
   personalPrivileges: [] as Array<string | number>
 });
 
-const authFormRef = ref<ElFormInstance>();
+const authFormRef = ref<FormInstance>();
 
-const initFormData: PromptForm = {
-  id: undefined,
+
+
+
+const queryParams = ref<PromptQuery>({
+  pageNum: 1,
+  pageSize: 50,
   title: undefined,
   description: undefined,
   systemPrompt: undefined,
@@ -310,48 +250,10 @@ const initFormData: PromptForm = {
   mcpServers: undefined,
   sortOrder: undefined,
   status: undefined,
-  tags: []
-};
-
-// 添加辅助属性用于多选处理
-const mcpServerArray = ref<string[]>([]);
-const data = reactive<PageData<PromptForm, PromptQuery>>({
-  form: { ...initFormData },
-  queryParams: {
-    pageNum: 1,
-    pageSize: 50,
-    title: undefined,
-    description: undefined,
-    systemPrompt: undefined,
-    model: undefined,
-    temperature: undefined,
-    topP: undefined,
-    frequencyPenalty: undefined,
-    presencePenalty: undefined,
-    searchMode: undefined,
-    mcpServers: undefined,
-    sortOrder: undefined,
-    status: undefined,
-    params: {}
-  },
-  rules: {
-    id: [{ required: true, message: '提示词ID，ID编号不能为空', trigger: 'blur' }],
-    title: [{ required: true, message: '提示词标题不能为空', trigger: 'blur' }],
-    description: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
-    systemPrompt: [{ required: true, message: '提示词内容不能为空', trigger: 'blur' }],
-    // model: [{ required: true, message: '推荐模型ID不能为空', trigger: 'blur' }],
-    // temperature: [{ required: true, message: '推荐温度值不能为空', trigger: 'blur' }],
-    // topP: [{ required: true, message: 'topP参数不能为空', trigger: 'blur' }],
-    // frequencyPenalty: [{ required: true, message: '频率惩罚不能为空', trigger: 'blur' }],
-    // presencePenalty: [{ required: true, message: '存在惩罚不能为空', trigger: 'blur' }],
-    searchMode: [{ required: true, message: '是否开启联网搜索不能为空', trigger: 'blur' }],
-    // mcpServers: [{ required: true, message: 'mcp服务ID数组不能为空', trigger: 'blur' }],
-    sortOrder: [{ required: true, message: '排序，越小越靠前不能为空', trigger: 'blur' }],
-    status: [{ required: true, message: '状态，N-正常，D-禁用不能为空', trigger: 'change' }]
-  }
+  params: {}
 });
 
-const { queryParams, form, rules } = toRefs(data);
+
 
 /** 获取模型显示名称 */
 const getModelDisplayName = (modelName: string) => {
@@ -406,18 +308,7 @@ const getList = async () => {
   loading.value = false;
 };
 
-/** 取消按钮 */
-const cancel = () => {
-  reset();
-  dialog.visible = false;
-};
 
-/** 表单重置 */
-const reset = () => {
-  form.value = { ...initFormData };
-  mcpServerArray.value = [];
-  promptFormRef.value?.resetFields();
-};
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -440,66 +331,16 @@ const handleSelectionChange = (selection: PromptVO[]) => {
 
 /** 新增按钮操作 */
 const handleAdd = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '添加提示词模版';
+  proxy?.$tab.openPage('/client/prompt-edit/add', '新增提示词');
 };
 
 /** 修改按钮操作 */
 const handleUpdate = async (row?: PromptVO) => {
-  reset();
   const _id = row?.id || ids.value[0];
-  const res = await getPrompt(_id);
-  Object.assign(form.value, res.data);
-
-  // 将MCP服务字符串转换为数组
-  if (res.data.mcpServers) {
-    mcpServerArray.value = res.data.mcpServers.split(',').filter((item) => item.trim());
-  } else {
-    mcpServerArray.value = [];
-  }
-
-  // 处理标签数据转换
-  if (res.data.tags) {
-    if (typeof res.data.tags === 'string') {
-      // 如果是字符串，按逗号分割转为数组
-      form.value.tags = res.data.tags
-        .split(',')
-        .filter((item) => item.trim())
-        .map((item) => item.trim());
-    } else if (Array.isArray(res.data.tags)) {
-      // 如果已经是数组，直接使用
-      form.value.tags = res.data.tags.map((item) => item.id);
-    }
-  } else {
-    form.value.tags = [];
-  }
-
-  dialog.visible = true;
-  dialog.title = '修改提示词模版';
+  proxy?.$tab.openPage(`/client/prompt-edit/${_id}`, '编辑提示词');
 };
 
-/** 提交按钮 */
-const submitForm = () => {
-  promptFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
 
-      // 将MCP服务数组转换为字符串
-      const submitData = { ...form.value };
-      submitData.mcpServers = mcpServerArray.value.join(',');
-
-      if (form.value.id) {
-        await updatePrompt(submitData).finally(() => (buttonLoading.value = false));
-      } else {
-        await addPrompt(submitData).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
 
 /** 删除按钮操作 */
 const handleDelete = async (row?: PromptVO) => {
@@ -629,6 +470,7 @@ const submitAuth = async () => {
 };
 
 onMounted(async () => {
+  console.log('onMounted');
   getList();
   getDeptTreeSelect();
   getUserListSelect();
@@ -644,5 +486,11 @@ onMounted(async () => {
     prompttagList.value = res.data;
     console.log(prompttagList.value);
   });
+});
+
+onActivated(() => {
+  console.log('onActivated');
+  // 当从其他页面返回时刷新列表
+  getList();
 });
 </script>

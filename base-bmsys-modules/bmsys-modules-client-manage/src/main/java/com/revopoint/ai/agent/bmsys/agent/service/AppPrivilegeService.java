@@ -19,6 +19,11 @@ public interface AppPrivilegeService {
     // 提示词
     public static String APP_TYPE_PROMPT = "prompt";
 
+
+
+    // 权限控制
+    public static final String HAS_PRIVILEGE = "Y";
+    public static final String NO_PRIVILEGE = "N";
     /**
      * 查询智能体所有权限
      *

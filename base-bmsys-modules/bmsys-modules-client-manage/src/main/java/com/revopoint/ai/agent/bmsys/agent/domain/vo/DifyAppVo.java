@@ -3,8 +3,10 @@ package com.revopoint.ai.agent.bmsys.agent.domain.vo;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.revopoint.ai.agent.bmsys.agent.domain.DifyApp;
+import com.revopoint.ai.agent.bmsys.agent.domain.PrivilegeStatusVO;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -21,7 +23,8 @@ import java.util.Date;
 @Data
 @ExcelIgnoreUnannotated
 @AutoMapper(target = DifyApp.class)
-public class DifyAppVo implements Serializable {
+@EqualsAndHashCode(callSuper = true)
+public class DifyAppVo extends PrivilegeStatusVO implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

@@ -35,6 +35,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -83,9 +84,11 @@ public class DifyAgentServiceImpl implements DifyAgentService {
         }
 
         // 3. 收集所有可用的智能体
-        return enableApps.stream()
+        List<DifyAppVo> hasPrivApps = enableApps.stream()
                 .filter(app -> checkUserAgentAccess(userId, user.getDeptId(), app.getAppCode()))
                 .collect(Collectors.toList());
+
+        return hasPrivApps;
     }
 
     /**

@@ -73,3 +73,5 @@ const form = reactive({
 2. 图片预览使用外网地址，表单提交使用内网地址
 3. 支持的图片格式：jpg、jpeg、png、gif、webp等
 4. 默认最大文件大小为 5MB
+
+

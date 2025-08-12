@@ -36,3 +36,5 @@ public interface IBmsysFileService {
      */
     UploadFileVo uploadFile(MultipartFile file);
 }
+
+

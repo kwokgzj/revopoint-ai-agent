@@ -72,3 +72,5 @@ public interface IFileInfoService {
      */
     Boolean deleteWithValidByIds(Long[] ids);
 }
+
+

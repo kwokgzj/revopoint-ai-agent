@@ -30,3 +30,5 @@ import com.revopoint.ai.agent.bmsys.system.domain.vo.FileInfoVo;
  */
 public interface FileInfoMapper extends BaseMapperPlus<FileInfo, FileInfoVo> {
 }
+
+

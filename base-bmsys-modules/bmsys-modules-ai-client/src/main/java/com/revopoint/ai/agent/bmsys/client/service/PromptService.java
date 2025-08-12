@@ -70,7 +70,7 @@ public class PromptService {
         PromptTemplateBo promptTemplateBo = new PromptTemplateBo();
         promptTemplateBo.setStatus("N");
         Collection<PromptTemplateVo> promptTemplateVos = promptTemplateService.queryList(promptTemplateBo);
-        // 清楚详情
+        // 清除详情
         for (PromptTemplateVo vo : promptTemplateVos) {
             vo.setSystemPrompt(null);
         }

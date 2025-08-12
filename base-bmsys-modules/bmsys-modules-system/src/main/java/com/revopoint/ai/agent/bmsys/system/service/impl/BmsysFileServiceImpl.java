@@ -152,3 +152,5 @@ public class BmsysFileServiceImpl implements IBmsysFileService {
         return filename.substring(lastDotIndex + 1).toLowerCase();
     }
 }
+
+

@@ -107,3 +107,5 @@ public class FileInfoServiceImpl implements IFileInfoService {
         return baseMapper.deleteBatchIds(List.of(ids)) > 0;
     }
 }
+
+

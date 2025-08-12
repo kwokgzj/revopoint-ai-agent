@@ -24,8 +24,10 @@ import com.revopoint.ai.agent.bmsys.client.domain.prompt.PromptListResp;
 import com.revopoint.ai.agent.bmsys.client.service.PromptService;
 import com.revopoint.ai.agent.bmsys.common.core.domain.R;
 import com.revopoint.ai.agent.bmsys.common.core.exception.ServiceException;
+import com.revopoint.ai.agent.bmsys.common.satoken.utils.LoginHelper;
 import com.revopoint.ai.agent.bmsys.prompt.domain.vo.PromptTemplateVo;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -34,6 +36,7 @@ import org.springframework.web.bind.annotation.*;
  * @author zhangjian
  * @date 2025/08/06 14:00
  **/
+@Slf4j
 @RestController
 @RequestMapping("/api/prompt")
 public class PromptController {
@@ -50,7 +53,10 @@ public class PromptController {
     @SaCheckLogin
     @GetMapping
     public R<PromptListResp> getPromptList() {
-        PromptListResp resp = promptService.getPromptList();
+        Long userId = LoginHelper.getUserId();
+        boolean superAdmin = LoginHelper.isSuperAdmin();
+        log.info("userId: {}, superAdmin: {}", userId, superAdmin);
+        PromptListResp resp = promptService.getPromptList(userId, superAdmin);
         return R.ok(resp);
     }
 
@@ -63,7 +69,10 @@ public class PromptController {
     @SaCheckLogin
     @GetMapping("/{promptId}")
     public R<PromptTemplateVo> getPromptDetail(@PathVariable Long promptId) {
-        PromptTemplateVo vo = promptService.getPromptDetail(promptId);
+        Long userId = LoginHelper.getUserId();
+        boolean superAdmin = LoginHelper.isSuperAdmin();
+//        log.info("userId: {}, superAdmin: {}", userId, superAdmin);
+        PromptTemplateVo vo = promptService.getPromptDetail(promptId, userId, superAdmin);
         if (!"N".equals(vo.getStatus())) {
             throw new ServiceException("Prompt not found!");
         }
